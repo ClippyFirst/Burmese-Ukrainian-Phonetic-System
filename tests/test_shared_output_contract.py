@@ -11,7 +11,7 @@ def test_shared_strictness_vocabulary_maps_to_existing_modes():
     assert '<option value="strict">Strict ·' in html
     assert '<option value="balanced">Soft ·' in html
     assert '<option value="exploratory" selected>Super-soft ·' in html
-        assert 'level==="exploratory"' in app
+    assert 'level==="exploratory"' in app
     assert 'level==="strict"' in app
     assert "Confidence tiers A–D are evidence categories" in policy
 
