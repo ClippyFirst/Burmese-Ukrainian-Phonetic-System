@@ -230,3 +230,12 @@ PR #144 merged as `690266b72979df2758e89992e635b2e39ad95196`. Source registry no
 - Post-merge tests [49301369112](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49301369112) passed: 335 Python tests + 68 subtests, 56 Node tests and 80 Chromium tests.
 - Post-merge GitHub Pages deployment [49301369153](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49301369153) succeeded.
 - Final status: exploratory candidate visibility DONE_VERIFIED. The `???` marker remains an explicit uncertainty boundary for incomplete prosody; medials, kinzi, codas and tone coverage remain PARTIAL / evidence-limited. No unreferenced pronunciation rules were added.
+
+
+## Live main reconciliation — 2026-12-14 20:31 UTC+2
+
+- Verified default branch \`main\` at \`749b79d360ef9f7e19b1cb18a0b778751655414a\`. Exact push workflows: tests [49304126545](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49304126545) and Pages deployment [49304126603](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49304126603) both completed successfully. No local tests are claimed in this connector-only pass.
+- PR [#129](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/pull/129) closed unmerged as superseded after current-main reconciliation. Main already contains the Google WFST raw-output harness/tests, optional Epitran benchmark workflow, external renderer registry, hybrid provider implementation and evidence-gated diagnostic behavior. The historical branch is preserved; no wholesale merge or branch deletion.
+- The 14 December exploratory-default branch is not needed: current main already selects \`exploratory\` by default and tests the provisional provider display. The stress-diagnosis branch duplicates the diagnosis now present in main. Both branches are preserved untouched.
+- Canonical full IPA remains withheld for medial, stacked-consonant, kinzi, coda and tone/prosody contexts without Yangon-profile source-located evidence. Undermind's completed review did not identify a complete medial realization inventory or exact-locator lexical IPA pairs; no new rule or gold row is justified. \`???\` remains a correct unresolved marker. Independent Yangon-profile adjudicated IPA gold remains 0.
+- \`main\` branch protection was reported disabled by GitHub; no repository settings were changed. Preserve this as a release-control risk.
