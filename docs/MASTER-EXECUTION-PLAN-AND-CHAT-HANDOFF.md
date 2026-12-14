@@ -3983,3 +3983,10 @@ The subsequent documentation-only main checkpoint before this closeout was 071a9
 - The Ukrainian practical transcription is now the primary result card with direct copy. IPA, Epitran/Google WFST candidates, MLCTS, structural analysis, and candidate previews are grouped under the collapsed native `details#research-details` disclosure (“Докладний аналіз”). The beta/evidence notice is collapsed but retains the full original methodological and provenance statements.
 - Existing engine-facing DOM IDs and `data-method-panel` hooks were preserved. No phonology, IPA, Ukrainian adaptation, romanization, or uncertainty semantics were changed.
 - Playwright browser suite on the merged main commit passed: [run #45062752751](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/45062752751). GitHub Pages deployment for this commit: [run #45062752768](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/45062752768) — pending at handoff update; do not call the UI published until it completes.
+
+
+## Adversarial stress-test continuation — 2026-12-14
+
+- Added `docs/audits/current/ADVERSARIAL-STRESS-TEST-DIAGNOSIS-2026-12-14.md` with code-path findings, exact unresolved areas, existing test coverage, PR reconciliation and acceptance criteria.
+- No unsupported phonological rules were added. The observed unresolved markers are evidence-gated; see the diagnosis for the specific parser/phonology/adapter boundary and next acceptance requirement.
+- No local tests were executed in this connector-only pass. Existing workflow results are distinguished from local execution; no new pass is claimed.
