@@ -184,3 +184,40 @@ The shared cross-runtime contract now explicitly withholds multi-sign vowel sequ
 - Exact code-head Pages build [43959491968](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System-/actions/runs/43959491968) SUCCESS: new action setup, Google Burmese WFST/OpenFst build, IPA symbol-table and input-alphabet checks, upstream `thrax_g2p` parity, site build, 73 browser tests and Pages artifact upload. Deployment skipped for PR event.
 - The Node.js 20 deprecation warning is resolved. A non-fatal GCC `-Wstringop-overflow` warning remains in the legacy upstream native build; it did not affect the successful build/tests.
 - This is CI maintenance only. No source phonological value, IPA label, Ukrainian mapping, dialect assertion or gold-corpus entry changed. Independent profile-matched adjudicated IPA gold remains 0; empirical accuracy remains unmeasured. The language-coverage statuses above remain unchanged.
+
+
+## Comprehensive phonetic IPA coverage expansion — 2026-12-15
+
+**Target profile:** careful/standard Yangon Burmese as the primary profile. Southern varieties and colloquial/discourse styles must remain explicitly separate.
+
+### Newly consolidated source evidence
+
+- Watkins's IPA illustration is a broad transcription of one male Rangoon speaker reading slowly and deliberately. It is a valuable source-located baseline, not a population-level or conversational norm. It distinguishes voiced, voiceless unaspirated and aspirated stops, and reports dental affrication, partly devoiced sonorants and medial-related secondary articulation. [Wat01]
+- Burmese tone categories are multi-cue: pitch, phonation, duration and coda/syllable type interact. Mooney & Repetti-Ludlow report that isolation-vs-sentence context changes duration and F0 patterns; Gruber's perception study shows listeners weight phonation, F0 and duration differently. Do not encode the traditional low/high/creaky/killed labels as four invariant pitch contours. [Moo21, Gru11]
+- Standard-vs-southern comparison indicates different cue weighting, with voice-quality correlates more important in standard speech and F0 more prominent in the southern sample. Do not port those southern targets into Yangon. [Del20]
+- Connected-speech coverage must include checked/glottal coda behaviour at juncture, consonant lengthening, compound-specific reduction, voicing/deaspiration, and the distinction between lexical creaky tone and grammatically induced creaky tone. Compound reduction is tone- and construction-sensitive; induced creaky tone has syntactic/pragmatic and prosodic conditioning. [Wat01, Bur20, Lee13b, Tia18]
+- Accentual phrasing, focus, quotation and phrase-final position affect pitch/duration. A 2025 breathy-phonation study is preliminary (four speakers, restricted open syllables) and reports that sentence-level phonation patterns need not match isolated lexical tones; it is not a full Yangon gold corpus. [Oze20, Tia19, Kur25]
+- The Yangon speech corpus described by Oo et al. contains 2,528 segmented utterances from 20 female speakers and is a potential audio source, but its transcripts/G2P grammar are not IPA gold and speaker dialect/style screening plus licence lineage must be checked before reuse. [Oo20]
+
+### Verified implementation comparison
+
+- The current phonology layer deliberately withholds full phonologization for unresolved medials, conjuncts, kinzi, codas, tone marks, multi-vowel sequences and inherent-vowel cases. The existing `_PROSODIC_GAPS` diagnostics already identify tone, phonation, quantity and profile adjudication as unresolved. This fail-closed behaviour is correct and must not be weakened by filling gaps with orthographic guesses.
+- Existing source-label engines and renderer candidates are useful diagnostic sources, not independent phonetic adjudication. Do not promote teacher outputs, dictionary IPA or external G2P agreement to gold.
+
+### Task ledger
+
+| Work item | Status | Acceptance evidence |
+|---|---|---|
+| Yangon segmental baseline | PARTIAL | Watkins baseline exists; require source-located onset/medial/rime examples and explicit transcription conventions |
+| Medial × onset × rime × tone interactions | PARTIAL / BLOCKED | Resolve only with Yangon-profile audio/source evidence, independent adjudication and cross-runtime tests |
+| Multi-cue tone and phonation | PARTIAL | Separate tone category, measured F0, duration, phonation and coda fields; collect isolated/phrase-medial/final contrasts |
+| Compound reduction and juncture | TODO | Minimal/near-minimal paradigms tagged by compound type, tone, boundary and style; independently annotated audio |
+| Induced creaky tone | TODO | Grammatical paradigms with syntactic/pragmatic/prosodic conditioning; distinguish from lexical creaky tone |
+| Focus, quotation, questions and accentual phrases | TODO | Profile-controlled audio set and source-located broad/narrow annotations |
+| Independent Yangon IPA gold | BLOCKED | No complete independently adjudicated Yangon IPA gold set; current independent gold count remains 0 |
+
+### Implementation policy
+
+Preserve orthographic decomposition, phonological analysis and phonetic realization as separate layers. Kinzi is an orthographic/G2P structural handling problem unless a source establishes an additional phonetic contrast. Store the four traditional tone labels independently from measured F0, phonation and duration. Mark all allophones with conditioning and profile; do not convert preliminary findings into categorical universal rules. Add deterministic output only when source-located rules and independent audio annotation support it; otherwise keep typed unresolved/provisional output.
+
+**Next acceptance batch:** inspect Watkins and Mooney full text for exact source-located examples; audit the Yangon speech-corpus archive metadata and rights; build an audio annotation manifest stratified by rime/coda, tone, compound type and prosodic position; then adjudicate a speaker-held-out pilot before expanding deterministic rules.
