@@ -214,7 +214,6 @@ PR #144 merged as `690266b72979df2758e89992e635b2e39ad95196`. Source registry no
 - **Task ledger:** DONE_VERIFIED — exact-main hosted engineering CI, Pages deployment and deployed-asset smoke; PARTIAL — Yangon phonological coverage, MLCTS primary-source conformity and independent-gold parity; BLOCKED — primary MLC notation/entry evidence and rights verification; TODO — remaining manual accessibility QA; DEFERRED — independent IPA annotation/pilot and stale PR #129 integration.
 - **Readiness:** deployed engineering/research prototype; **not linguistically release-ready** and not WCAG-conformance-certified. No runtime, linguistic registry, IPA labels, Ukrainian mappings, gold data, license decision, release, or production setting changed in this checkpoint.
 
-
 ## Adversarial IPA-output follow-up — 2026-12-14
 
 - Starting `main`: `4087fd2a56c5ecff379e2e2e57d34e37694754c1`. Dedicated branch: `fix/burmese-best-effort-default-20261214`; draft PR [#208](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/pull/208). Exact code/test head: `e9bd683a83b19b4407c09877fae4a04a78ee7e04`.

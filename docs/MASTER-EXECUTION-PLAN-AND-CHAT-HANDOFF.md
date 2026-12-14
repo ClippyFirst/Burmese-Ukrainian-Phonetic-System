@@ -3985,6 +3985,12 @@ The subsequent documentation-only main checkpoint before this closeout was 071a9
 - Playwright browser suite on the merged main commit passed: [run #45062752751](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/45062752751). GitHub Pages deployment for this commit: [run #45062752768](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/45062752768) — pending at handoff update; do not call the UI published until it completes.
 
 
+## Adversarial stress-test continuation — 2026-12-14
+
+- Added `docs/audits/current/ADVERSARIAL-STRESS-TEST-DIAGNOSIS-2026-12-14.md` with code-path findings, exact unresolved areas, existing test coverage, PR reconciliation and acceptance criteria.
+- No unsupported phonological rules were added. The observed unresolved markers are evidence-gated; see the diagnosis for the specific parser/phonology/adapter boundary and next acceptance requirement.
+- No local tests were executed in this connector-only pass. Existing workflow results are distinguished from local execution; no new pass is claimed.
+
 ## Adversarial IPA-output follow-up — 2026-12-14
 
 - Starting `main`: `4087fd2a56c5ecff379e2e2e57d34e37694754c1`. Dedicated branch: `fix/burmese-best-effort-default-20261214`; draft PR [#208](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/pull/208). Exact code/test head: `e9bd683a83b19b4407c09877fae4a04a78ee7e04`.

@@ -3448,6 +3448,11 @@ The subsequent documentation-only main checkpoint before this closeout was 071a9
 - Independent Yangon-profile gold remains 0; accuracy remains NOT_ASSESSED. Burmese B inventory remains four source-traceable segmental examples.
 
 
+## Adversarial stress-test status — 2026-12-14
+
+- **BURMESE-STRESS-IPA-001 — PARTIAL:** structural parser coverage for medials, kinzi, conjuncts and asat codas is present and tested; full IPA is intentionally withheld for these contexts by the evidence-gated phonology layer. Acceptance: Yangon-profile source-located positional phonetic evidence for each promoted context, plus positive/negative regression fixtures.
+- **BURMESE-PROSODY-001 — BLOCKED:** tone, phonation, quantity and profile adjudication remain unresolved for the adversarial contexts. Acceptance: source-backed, profile-specific prosody model with traceable rules; no automatic medial-to-glide mapping.
+
 ## Adversarial IPA-output follow-up — 2026-12-14
 
 - Starting `main`: `4087fd2a56c5ecff379e2e2e57d34e37694754c1`. Dedicated branch: `fix/burmese-best-effort-default-20261214`; draft PR [#208](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/pull/208). Exact code/test head: `e9bd683a83b19b4407c09877fae4a04a78ee7e04`.
