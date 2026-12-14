@@ -15,3 +15,10 @@ def test_ipa_output_has_explicit_language_and_display_fallback():
     assert "unicode-bidi: isolate" in css
     assert "@import" not in css.lower()
     assert "url(http" not in css.lower()
+
+def test_default_phonetic_view_exposes_all_available_provisional_candidates():
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    app = (ROOT / "src" / "web" / "app.js").read_text(encoding="utf-8")
+    assert '<option value="exploratory" selected>' in html
+    assert 'const level=outputLevel?.value||"exploratory"' in app
+    assert '["PROJECT_RULES_SEGMENTAL","EPITRAN_PORT","GOOGLE_WFST"]' in app

@@ -3990,3 +3990,12 @@ The subsequent documentation-only main checkpoint before this closeout was 071a9
 - Added `docs/audits/current/ADVERSARIAL-STRESS-TEST-DIAGNOSIS-2026-12-14.md` with code-path findings, exact unresolved areas, existing test coverage, PR reconciliation and acceptance criteria.
 - No unsupported phonological rules were added. The observed unresolved markers are evidence-gated; see the diagnosis for the specific parser/phonology/adapter boundary and next acceptance requirement.
 - No local tests were executed in this connector-only pass. Existing workflow results are distinguished from local execution; no new pass is claimed.
+
+## Adversarial IPA-output follow-up — 2026-12-14
+
+- Starting `main`: `4087fd2a56c5ecff379e2e2e57d34e37694754c1`. Dedicated branch: `fix/burmese-best-effort-default-20261214`; draft PR [#208](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/pull/208). Exact code/test head: `e9bd683a83b19b4407c09877fae4a04a78ee7e04`.
+- The observed word-final `???` markers are the engine's explicit uncertainty boundary: the segmental candidate can be present while tone, phonation, quantity or the requested profile remains unestablished. They must not be stripped or re-labelled as IPA phones.
+- Usability correction: the default browser view now selects Super-soft / exploratory and exposes all available local candidates, including Google WFST diagnostics, alongside project/Epitran candidates. Candidate adaptations remain `PROVISIONAL`; no external candidate is promoted to canonical IPA and no source-language phonological rule was added.
+- Evidence review: the existing Burmese research workpack did not yield additional orthography–IPA lexical pairs with exact item/page locators suitable for adding new tier-B entries. The current medials, conjuncts, kinzi, coda and prosody blockers therefore remain explicit.
+- Exact-head tests [49298623516 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49298623516): 335 Python tests + 68 subtests and 80 browser tests passed; wheel build/install, canonical IPA registry verification, npm build, generated-data check and built-browser smoke passed. Pages deployment run [49298623346](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49298623346) was still in progress at this documentation checkpoint.
+- Status: default candidate visibility DONE_VERIFIED; broad Burmese segmental/prosodic coverage PARTIAL / evidence-limited. Do not remove uncertainty markers or synthesize unreferenced pronunciations.
