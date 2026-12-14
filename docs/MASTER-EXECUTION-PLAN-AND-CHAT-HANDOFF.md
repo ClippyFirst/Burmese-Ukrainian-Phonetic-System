@@ -4016,3 +4016,15 @@ The subsequent documentation-only main checkpoint before this closeout was 071a9
 - The 14 December exploratory-default branch is not needed: current main already selects \`exploratory\` by default and tests the provisional provider display. The stress-diagnosis branch duplicates the diagnosis now present in main. Both branches are preserved untouched.
 - Canonical full IPA remains withheld for medial, stacked-consonant, kinzi, coda and tone/prosody contexts without Yangon-profile source-located evidence. Undermind's completed review did not identify a complete medial realization inventory or exact-locator lexical IPA pairs; no new rule or gold row is justified. \`???\` remains a correct unresolved marker. Independent Yangon-profile adjudicated IPA gold remains 0.
 - \`main\` branch protection was reported disabled by GitHub; no repository settings were changed. Preserve this as a release-control risk.
+
+
+## Phonetic IPA coverage expansion — 2026-12-15
+
+- New research audit appended to `docs/audits/current/PHONOLOGY-COVERAGE-AUDIT-2026-10-20.md`. It distinguishes the single-speaker careful Rangoon baseline [Wat01], multi-cue tone/phonation and syllable-structure effects [Moo21, Gru11], dialect cue differences [Del20], compound reduction and grammatical induced creaky tone [Bur20, Lee13b, Tia18], and discourse prosody [Oze20, Tia19], with the preliminary 2025 Kurabe & Lee workshop study linked in the audit.
+- Current code correctly withholds unsupported medials, conjuncts, kinzi, codas, tone and inherent-vowel combinations; retain this fail-closed contract. Teacher/renderer agreement is not independent IPA validation.
+- Status: Yangon segmental baseline PARTIAL; structural interaction matrix PARTIAL/BLOCKED; multi-cue tone/phonation PARTIAL; compounds, induced creaky tone and discourse prosody TODO; independent Yangon IPA gold BLOCKED (0 adjudicated records).
+- Verification in this research pass: current source, audit, master handoff and workflow history inspected; main tests run 49370727058 SUCCESS and Pages deploy 49370727078 SUCCESS on `fcd2c196b7bd8f468d62c1c57441efc826c69632`. No local test commands were run. Runtime behaviour/data were not changed.
+
+- Full-text checks confirm Watkins's broad single-speaker transcription has two conditioned vowel subsets and tone marks bundle pitch/phonation/length; Mooney & Repetti-Ludlow's acoustic study is also one Yangon speaker, with duration/voice-quality distinctions stronger in isolation and F0 more robust in sentence frames. Oo et al.'s SLR80 metadata records 2,528 read utterances from 20 Yangon-recorded women (48 kHz; CC BY-SA 4.0), but the existing source registry explicitly excludes SLR80 from active work by prior owner direction: no audio acquisition, processing or IPA acceptance. See the audit addendum; no IPA was generated from text-only transcripts.
+
+- Source registry reconciliation: Kurabe & Lee's 2025 preliminary study is now added to data/burmese/sources.csv with its four-speaker and sentence-level limitations; SLR80 remains excluded by the existing owner instruction.

@@ -184,3 +184,49 @@ The shared cross-runtime contract now explicitly withholds multi-sign vowel sequ
 - Exact code-head Pages build [43959491968](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System-/actions/runs/43959491968) SUCCESS: new action setup, Google Burmese WFST/OpenFst build, IPA symbol-table and input-alphabet checks, upstream `thrax_g2p` parity, site build, 73 browser tests and Pages artifact upload. Deployment skipped for PR event.
 - The Node.js 20 deprecation warning is resolved. A non-fatal GCC `-Wstringop-overflow` warning remains in the legacy upstream native build; it did not affect the successful build/tests.
 - This is CI maintenance only. No source phonological value, IPA label, Ukrainian mapping, dialect assertion or gold-corpus entry changed. Independent profile-matched adjudicated IPA gold remains 0; empirical accuracy remains unmeasured. The language-coverage statuses above remain unchanged.
+
+
+## Comprehensive phonetic IPA coverage expansion — 2026-12-15
+
+**Target profile:** careful/standard Yangon Burmese as the primary profile. Southern varieties and colloquial/discourse styles must remain explicitly separate.
+
+### Newly consolidated source evidence
+
+- Watkins's IPA illustration is a broad transcription of one male Rangoon speaker reading slowly and deliberately. It is a valuable source-located baseline, not a population-level or conversational norm. It distinguishes voiced, voiceless unaspirated and aspirated stops, and reports dental affrication, partly devoiced sonorants and medial-related secondary articulation. [Wat01]
+- Burmese tone categories are multi-cue: pitch, phonation, duration and coda/syllable type interact. Mooney & Repetti-Ludlow report that isolation-vs-sentence context changes duration and F0 patterns; Gruber's perception study shows listeners weight phonation, F0 and duration differently. Do not encode the traditional low/high/creaky/killed labels as four invariant pitch contours. [Moo21, Gru11]
+- Standard-vs-southern comparison indicates different cue weighting, with voice-quality correlates more important in standard speech and F0 more prominent in the southern sample. Do not port those southern targets into Yangon. [Del20]
+- Connected-speech coverage must include checked/glottal coda behaviour at juncture, consonant lengthening, compound-specific reduction, voicing/deaspiration, and the distinction between lexical creaky tone and grammatically induced creaky tone. Compound reduction is tone- and construction-sensitive; induced creaky tone has syntactic/pragmatic and prosodic conditioning. [Wat01, Bur20, Lee13b, Tia18]
+- Accentual phrasing, focus, quotation and phrase-final position affect pitch/duration. A 2025 preliminary study by Keita Kurabe and Seunghun J. Lee, “Breathy Phonation in Burmese,” uses four speakers and restricted sentence materials; it supports treating phonation as context-sensitive, but is not a full Yangon gold corpus ([Proceedings of the 39th General Meeting of the Phonetic Society of Japan, pp. 19–22](https://conference.wdc-jp.com/psj/2025/contents/common/doc/ALL.pdf#page=21)). [Oze20, Tia19]
+- Oo et al.'s SLR80 corpus metadata reports 2,528 read-speech utterances from 20 Yangon-recorded women and CC BY-SA 4.0; however, the existing source registry explicitly records the owner's prior direction to exclude SLR80 from active text-only research and prohibits acquiring, processing, annotating or using its audio for G2P/IPA acceptance. This exclusion remains in force. Its transcripts are not IPA gold. [Oo20]
+
+### Verified implementation comparison
+
+- The current phonology layer deliberately withholds full phonologization for unresolved medials, conjuncts, kinzi, codas, tone marks, multi-vowel sequences and inherent-vowel cases. The existing `_PROSODIC_GAPS` diagnostics already identify tone, phonation, quantity and profile adjudication as unresolved. This fail-closed behaviour is correct and must not be weakened by filling gaps with orthographic guesses.
+- Existing source-label engines and renderer candidates are useful diagnostic sources, not independent phonetic adjudication. Do not promote teacher outputs, dictionary IPA or external G2P agreement to gold.
+
+### Task ledger
+
+| Work item | Status | Acceptance evidence |
+|---|---|---|
+| Yangon segmental baseline | PARTIAL | Watkins baseline exists; require source-located onset/medial/rime examples and explicit transcription conventions |
+| Medial × onset × rime × tone interactions | PARTIAL / BLOCKED | Resolve only with Yangon-profile audio/source evidence, independent adjudication and cross-runtime tests |
+| Multi-cue tone and phonation | PARTIAL | Separate tone category, measured F0, duration, phonation and coda fields; collect isolated/phrase-medial/final contrasts |
+| Compound reduction and juncture | TODO | Minimal/near-minimal paradigms tagged by compound type, tone, boundary and style; independently annotated audio |
+| Induced creaky tone | TODO | Grammatical paradigms with syntactic/pragmatic/prosodic conditioning; distinguish from lexical creaky tone |
+| Focus, quotation, questions and accentual phrases | TODO | Profile-controlled audio set and source-located broad/narrow annotations |
+| Independent Yangon IPA gold | BLOCKED | No complete independently adjudicated Yangon IPA gold set; current independent gold count remains 0 |
+
+### Implementation policy
+
+Preserve orthographic decomposition, phonological analysis and phonetic realization as separate layers. Kinzi is an orthographic/G2P structural handling problem unless a source establishes an additional phonetic contrast. Store the four traditional tone labels independently from measured F0, phonation and duration. Mark all allophones with conditioning and profile; do not convert preliminary findings into categorical universal rules. Add deterministic output only when source-located rules and independent audio annotation support it; otherwise keep typed unresolved/provisional output.
+
+**Next acceptance batch:** inspect Watkins and Mooney full text for exact source-located examples; audit the Yangon speech-corpus archive metadata and rights; build an audio annotation manifest stratified by rime/coda, tone, compound type and prosodic position; then adjudicate a speaker-held-out pilot before expanding deterministic rules.
+
+
+### Full-text verification addendum — Watkins, Mooney & Repetti-Ludlow, and Oo et al.
+
+- Watkins's 2001 IPA illustration gives a broad consonant chart including aspirated stop/affricate contrasts, voiced/voiceless sonorants, dental fricatives often realized as [t̪θ d̪ð], partly voiced realizations of voiceless sonorants, and optional /ɹ/ → /j/ in some Pali loans. Its vowel account separates open-syllable vowels from a second set in glottal-closed and nasalized syllables; it does not reduce to one unconditioned vowel lookup. Four traditional tone labels are represented jointly through pitch, phonation and length. The killed-tone /ʔ/ may be replaced at compound juncture by lengthening the following consonant. The source's sample is one 30-year-old Rangoon man reading slowly and deliberately; its transcription is broad, not narrow. Exact locators: Watkins 2001, PDF pp.1–4.
+- Mooney & Repetti-Ludlow (2021) is also a one-consultant acoustic study (one female native Yangon speaker, late 20s), not a multi-speaker standard. It measures F0, duration, CPP, H1*–H2* and H1*–A1* in isolation and sentence frames. In isolation, duration and voice-quality measures distinguish tone categories; F0 alone does not distinguish all four as a group. In sentence contexts, syllables shorten and duration contrasts largely neutralize, while F0 is significant in declarative, contrastive-focus and polar-question conditions. The study also finds nasalization/rime context changes contours. It does not provide a complete vowel inventory. Exact locators: §2.1–2.2, PDF pp.4–6; figures 2–3, PDF pp.5–6.
+- Oo et al. (2020) report 2,528 read-speech utterances from 20 native Burmese women aged 25–35 recorded in Yangon, 48 kHz mono 16-bit PCM, with word-segmented Burmese text (22,443 tokens; 9,941 unique words). The paper states CC BY-SA 4.0 and OpenSLR SLR80. These recordings are a viable audio-annotation candidate after manifest and metadata inspection, but their released transcripts are not IPA. The separate Thrax G2P outputs IPA from Unicode and has no quantitative accuracy evaluation in the paper. Do not treat the grammar as gold. Exact locators: Oo et al. 2020, §4.4–5, PDF pp.5–7.
+
+**Implementation consequence:** the current withheld states for medial/kinzi/coda/tone combinations remain appropriate. A practical next step is a reproducible SLR80 audio manifest and annotation sample stratified by rime, tone, compound boundary and sentence condition; no new lexical IPA labels should be inferred from the text transcript alone.
