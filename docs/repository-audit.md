@@ -222,3 +222,11 @@ PR #144 merged as `690266b72979df2758e89992e635b2e39ad95196`. Source registry no
 - Evidence review: the existing Burmese research workpack did not yield additional orthography–IPA lexical pairs with exact item/page locators suitable for adding new tier-B entries. The current medials, conjuncts, kinzi, coda and prosody blockers therefore remain explicit.
 - Exact-head tests [49298623516 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49298623516): 335 Python tests + 68 subtests and 80 browser tests passed; wheel build/install, canonical IPA registry verification, npm build, generated-data check and built-browser smoke passed. Pages deployment run [49298623346](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49298623346) was still in progress at this documentation checkpoint.
 - Status: default candidate visibility DONE_VERIFIED; broad Burmese segmental/prosodic coverage PARTIAL / evidence-limited. Do not remove uncertainty markers or synthesize unreferenced pronunciations.
+
+
+## Final merge verification — 2026-12-14
+
+- Default exploratory candidate view merged by PR [#208](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/pull/208); code merge commit: `535a933fa5c5a30c5d89b2576d7874ba4898860f`.
+- Post-merge tests [49301369112](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49301369112) passed: 335 Python tests + 68 subtests, 56 Node tests and 80 Chromium tests.
+- Post-merge GitHub Pages deployment [49301369153](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49301369153) succeeded.
+- Final status: exploratory candidate visibility DONE_VERIFIED. The `???` marker remains an explicit uncertainty boundary for incomplete prosody; medials, kinzi, codas and tone coverage remain PARTIAL / evidence-limited. No unreferenced pronunciation rules were added.
