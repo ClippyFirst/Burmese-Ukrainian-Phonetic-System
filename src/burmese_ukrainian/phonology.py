@@ -177,10 +177,47 @@ def phonologize_syllable(
 
     complete_segmental = bool(segmental_ipa) and not blocking
     provisional_ipa = None
+    rule_ids: list[str] = []
     if (provisional_onset_ipa and len(provisional_vowel_ipa) == 1
         and set(blocking).issubset({"onset_realization", "vowel_realization"})
         and any(item["status"] == "analysis_dependent" for item in provisional_segments)):
         provisional_ipa = provisional_onset_ipa + provisional_vowel_ipa[0]
+
+    # Ishida's descriptive account gives YA/RA a default /j/ realization,
+    # while explicitly conditioning palatalized outcomes after velars. Keep
+    # the non-velar default as a provisional segmental candidate only; do not
+    # promote it to canonical IPA or apply it to velar/WA/HA/multi-medial cases.
+    medials = syllable.get("medials") or []
+    medial_ids = [item.get("id") for item in medials if isinstance(item, dict)]
+    if (
+        len(medials) == 1
+        and medial_ids == ["medial_ya"] or False
+    ):
+        pass
+    medial_candidate = (
+        len(medials) == 1
+        and len(medial_ids) == 1
+        and medial_ids[0] in {"medial_ya", "medial_ra"}
+        and provisional_onset_ipa is not None
+        and len(provisional_vowel_ipa) == 1
+        and onset_row is not None
+        and onset_row.get("ipa") not in {"k", "kʰ", "ɡ", "ŋ"}
+        and not syllable.get("conjunct")
+        and not syllable.get("kinzi")
+        and not syllable.get("coda")
+        and set(blocking).issubset({"medial", "onset_realization", "vowel_realization", "prosody"})
+    )
+    if medial_candidate:
+        provisional_segments.insert(1, {
+            "kind": "medial",
+            "source": medial_ids[0],
+            "ipa": "j",
+            "status": "analysis_dependent",
+            "evidence": ["ISHIDA2026"],
+            "source_locator": "Onsets > Medial YA and RA; default non-velar context; examples ပျော် and ပြည်",
+        })
+        provisional_ipa = provisional_onset_ipa + "j" + provisional_vowel_ipa[0]
+        rule_ids.append("MEDIAL_YA_RA_DEFAULT_J")
     # Retain the legacy onset-plus-question-mark diagnostic for adjacent bare
     # Myanmar consonant clusters. It is explicitly incomplete and is withheld
     # at isolated-token boundaries by to_ipa().
@@ -190,7 +227,7 @@ def phonologize_syllable(
         "ipa": segmental_ipa if complete_segmental or partial_inherent else None,
         "segments": segments,
         "unresolved_features": unresolved,
-        "rule_ids": [],
+        "rule_ids": rule_ids,
     }
     if provisional_ipa:
         result["provisional_ipa"] = provisional_ipa
