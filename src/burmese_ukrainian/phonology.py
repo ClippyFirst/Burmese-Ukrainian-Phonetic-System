@@ -240,6 +240,52 @@ def phonologize_syllable(
         })
         provisional_ipa = provisional_onset_ipa + "j" + provisional_vowel_ipa[0]
         rule_ids.append("MEDIAL_YA_RA_DEFAULT_J")
+    medial_wa_candidate = len(medials) == 1 and medial_ids == ["medial_wa"]
+    wa_open_glide_candidate = (
+        medial_wa_candidate
+        and provisional_onset_ipa is not None
+        and len(provisional_vowel_ipa) == 1
+        and not syllable.get("coda")
+        and not syllable.get("conjunct")
+        and not syllable.get("kinzi")
+        and not syllable.get("asat")
+        and set(blocking).issubset({"medial", "onset_realization", "vowel_realization", "prosody"})
+    )
+    coda = syllable.get("coda") or {}
+    wa_closed_inherent_candidate = (
+        medial_wa_candidate
+        and provisional_onset_ipa is not None
+        and not vowel_signs
+        and isinstance(coda, dict)
+        and bool(coda.get("character"))
+        and coda.get("marker") == "asat"
+        and not syllable.get("conjunct")
+        and not syllable.get("kinzi")
+        and set(blocking).issubset({"medial", "coda", "inherent_vowel", "onset_realization", "prosody"})
+    )
+    if wa_open_glide_candidate:
+        provisional_segments.insert(1, {
+            "kind": "medial",
+            "source": "medial_wa",
+            "ipa": "w",
+            "status": "analysis_dependent",
+            "evidence": ["ISHIDA2026"],
+            "source_locator": "Medial WA; w-glide realization; example သွား",
+        })
+        provisional_ipa = provisional_onset_ipa + "w" + provisional_vowel_ipa[0]
+        rule_ids.append("MEDIAL_WA_OPEN_W_GLIDE")
+    elif wa_closed_inherent_candidate:
+        provisional_segments.insert(1, {
+            "kind": "vowel",
+            "source": "medial_wa",
+            "ipa": "ʊ",
+            "status": "analysis_dependent",
+            "evidence": ["ISHIDA2026"],
+            "source_locator": "Vowel sounds mapped to characters; closed syllable, medial WA without following vowel sign; example နွမ်း",
+        })
+        provisional_ipa = provisional_onset_ipa + "ʊ"
+        rule_ids.append("MEDIAL_WA_CLOSED_INHERENT_U")
+
     # Retain the legacy onset-plus-question-mark diagnostic for adjacent bare
     # Myanmar consonant clusters. It is explicitly incomplete and is withheld
     # at isolated-token boundaries by to_ipa().
