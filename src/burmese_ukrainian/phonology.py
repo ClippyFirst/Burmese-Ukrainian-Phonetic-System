@@ -225,7 +225,7 @@ def phonologize_syllable(
             "ipa": "ʃ",
             "status": "analysis_dependent",
             "evidence": ["ISHIDA2026"],
-            "source_locator": "Medial HA; exact sibilant outcomes ရှ and လျှ; examples ရှီ and လျှီ",
+            "source_locator": "Medial HA; exact sibilant outcomes; source examples ရှိတယ် and လျှ",
         }, *vowel_segments]
         provisional_ipa = "ʃ" + provisional_vowel_ipa[0]
         rule_ids.append("MEDIAL_HA_SIBILANT_FUSION")
