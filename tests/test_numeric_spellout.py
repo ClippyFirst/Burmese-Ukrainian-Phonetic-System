@@ -1,6 +1,6 @@
 import pytest
 
-from burmese_ukrainian.numeric import spellout_cardinal, NumericContextRequired
+from burmese_ukrainian import to_ipa, spellout_cardinal, NumericContextRequired
 
 
 def test_myanmar_and_ascii_digits_share_cardinal_rules():
@@ -30,3 +30,17 @@ def test_date_like_token_requires_context_instead_of_guessing_cardinal():
 def test_invalid_grouping_is_rejected():
     with pytest.raises(ValueError):
         spellout_cardinal("12,34")
+
+
+def test_numeric_input_enters_the_normal_ipa_first_analysis_pipeline():
+    result = to_ipa("၁၁")
+    assert result["numeric_expansion"]["spoken_form"] == "ဆယ့်တစ်"
+    assert result["input"] == "၁၁"
+    assert result["syllables"]
+    assert "ipa" in result
+
+
+def test_date_like_input_is_not_silently_treated_as_cardinal():
+    result = to_ipa("၂၀၂၆-၁၂-၁၅")
+    assert result["numeric_expansion"]["status"] == "CONTEXT_REQUIRED"
+    assert result["ipa"] == "?"
