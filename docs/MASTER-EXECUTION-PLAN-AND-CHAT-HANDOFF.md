@@ -4129,3 +4129,11 @@ This section supersedes the earlier closeout sentence saying that no runtime cod
 - Exact PR-head tests [49591462343 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49591462343) and Pages build [49591462311 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49591462311). Exact post-merge main tests [49592993166 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49592993166) and Pages build/deploy [49592993249 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49592993249).
 - **DONE_VERIFIED (bounded provisional behavior):** one YA or RA medial in a non-velar onset context with one recognized vowel sign produces a separately typed /j/ segment candidate. Canonical IPA remains null; the medial remains unresolved; the Ukrainian target adapter cannot treat it as established. Velar contexts, WA/HA, multiple medials, conjuncts, kinzi and codas remain withheld.
 - Full medial × onset × rime × prosody coverage remains PARTIAL. PR #217 separately adds two exact HA sibilant-fusion candidates and is pending exact-head CI.
+
+
+## HA sibilant-fusion PR #217 — exact-head verification — 2026-12-15
+
+- PR [#217](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/pull/217) merged as `294c6ad829e3e0c4d6c4fdbf3ccacd10bf876585`.
+- Exact PR-head tests [49595149170 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49595149170); post-merge main tests [49595573395 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49595573395).
+- The Pages build/deploy for this exact merge commit [49595573349](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49595573349) was still building the pinned Google Burmese WFST/OpenFst model at this documentation update. Runtime/test status is DONE_VERIFIED; post-merge deployment remains IN_PROGRESS and must not be reported as passed yet.
+- The two exact sibilant-fusion candidates are Python/browser mirrored, source-linked to ISHIDA2026 / CLM-MED-H-001, and remain PROVISIONAL_SEGMENTAL_ONLY. Canonical IPA remains null. The full medial matrix remains PARTIAL.
