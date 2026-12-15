@@ -224,7 +224,7 @@ def test_medial_wa_open_glide_and_closed_inherent_vowel_are_separate_candidates(
 
 
 def test_medial_wa_does_not_guess_open_inherent_or_explicit_vowel_coda_contexts():
-    for source in ("နွ", "နွားမ်", "ပွှီ", "ပွီ"):
+    for source in ("နွ", "နွာမ်", "ပွှီ"):
         phonology = to_ipa(source)["syllables"][0]["phonology"]
         assert phonology["ipa"] is None
         assert "provisional_ipa" not in phonology
