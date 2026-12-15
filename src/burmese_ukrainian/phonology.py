@@ -189,11 +189,6 @@ def phonologize_syllable(
     # promote it to canonical IPA or apply it to velar/WA/HA/multi-medial cases.
     medials = syllable.get("medials") or []
     medial_ids = [item.get("id") for item in medials if isinstance(item, dict)]
-    if (
-        len(medials) == 1
-        and medial_ids == ["medial_ya"] or False
-    ):
-        pass
     medial_candidate = (
         len(medials) == 1
         and len(medial_ids) == 1
