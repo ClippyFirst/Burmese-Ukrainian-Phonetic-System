@@ -4102,3 +4102,13 @@ This section supersedes the earlier closeout sentence saying that no runtime cod
 - **DONE_VERIFIED:** deterministic Burmese cardinal number expansion for supported ASCII/Myanmar digits, locale-specific decimal/negative forms and place-value boundaries; Python/browser tests, source registry and IPA-first integration are merged and verified. Context-dependent dates, times, identifiers, currency, percentages, ordinals and measurements remain withheld.
 - This verifies numeric preprocessing, not full Burmese IPA coverage or pronunciation accuracy. Medial × onset × rime × tone remains PARTIAL; compound reduction and induced creaky tone remain TODO/evidence-limited. Independent Yangon IPA gold remains DEFERRED / OUT OF SCOPE.
 - Local shell commands were not run in this connector-only session; the cited hosted checks are the verification evidence.
+
+
+## Bounded YA/RA medial segmental preview — 2026-12-15
+
+- **Implementation:** Python and browser phonology adapters now expose a source-backed PROVISIONAL_SEGMENTAL_ONLY candidate for exactly one U+103B YA or U+103C RA medial in a non-velar onset context with one recognized vowel sign and no conjunct, kinzi or coda. The candidate inserts broad /j/ between the onset and vowel and carries rule ID MEDIAL_YA_RA_DEFAULT_J, evidence ISHIDA2026, and a source locator.
+- **Fail-closed boundaries:** velar onsets (IPA /k, kʰ, ɡ, ŋ/), WA, HA, multiple medials, conjuncts, kinzi, codas and unresolved vowel combinations do not receive this candidate. This is not a general grapheme-name-to-IPA rule.
+- **Canonical output:** canonical ipa remains null and the unresolved medial feature remains present. The candidate is diagnostic only and cannot be treated as IPA gold or sent as an established result to the Ukrainian adapter.
+- **Evidence scope:** Ishida 2026 describes YA/RA as normally /j/ and documents palatalized outcomes in velar contexts. This implementation deliberately excludes those contexts rather than guessing their outputs. It does not implement WA/HA or tone/phonation/quantity.
+- **Verification:** added Python pipeline and browser phonology regression tests, including non-velar YA/RA candidate parity and explicit withholding for velar YA/RA and WA/HA. Exact-head CI is pending; keep this item PARTIAL until all required jobs pass.
+- **Status:** bounded source-backed provisional preview — PARTIAL pending CI; full medial × onset × rime × prosody matrix remains PARTIAL. Independent audio/IPA adjudication remains DEFERRED / OUT OF SCOPE per owner instruction.
