@@ -4,7 +4,7 @@
 
 ## Supported behavior
 
-`burmese_ukrainian.spellout_cardinal()` expands a single unambiguous cardinal token written with Myanmar digits U+1040–U+1049 or ASCII digits. It supports integers, decimal fractions (fractional digits read individually), negative values, and correctly grouped thousands. `burmese_ukrainian.to_ipa()` routes numeric-only input through the spellout and then the ordinary Burmese structural analysis → phonology → typed IPA pipeline. The returned dictionary preserves the original input and a `numeric_expansion` record with the spoken Burmese form, ruleset and pinned source revision.
+`burmese_ukrainian.spellout_cardinal()` expands a single unambiguous cardinal token written with Myanmar digits U+1040–U+1049 or ASCII digits. It supports integers, decimal fractions whose fractional tail is rendered as a cardinal, following the locale's CLDR `>>` rule (so leading zeros in the fractional tail are not preserved), negative values, and correctly grouped thousands. `burmese_ukrainian.to_ipa()` routes numeric-only input through the spellout and then the ordinary Burmese structural analysis → phonology → typed IPA pipeline. The returned dictionary preserves the original input and a `numeric_expansion` record with the spoken Burmese form, ruleset and pinned source revision.
 
 ## Evidence and data provenance
 
