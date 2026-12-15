@@ -52,6 +52,6 @@ export function spelloutBurmeseCardinal(token) {
   try { integer = BigInt(integerPart.replace(/,/gu, "")); } catch { throw new NumericContextRequired("invalid cardinal integer"); }
   if (integer >= 1000000000000000000n) throw new NumericContextRequired("number exceeds the pinned Burmese CLDR spellout range");
   let result = cardinal(integer);
-  if (fraction !== undefined) result += "ဒသမ" + [...fraction].map((digit) => ONES[Number(digit)]).join("");
+  if (fraction !== undefined) result += "ဒသမ" + cardinal(BigInt(fraction));
   return (negative ? "အနုတ်" : "") + result;
 }
