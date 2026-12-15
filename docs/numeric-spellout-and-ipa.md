@@ -1,28 +1,24 @@
 # Numeric input → Burmese words → IPA
 
-**Status:** PARTIAL implementation; engineering tests are running on the feature branch.
+**Status:** PARTIAL; numeric normalization is implemented in Python and browser JavaScript. It is not a complete number-reading system.
 
 ## Supported behavior
 
-`burmese_ukrainian.spellout_cardinal()` expands unambiguous standalone cardinal tokens, including tokens embedded in mixed text when separated from letters by punctuation or whitespace written with Myanmar digits U+1040–U+1049 or ASCII digits. It supports integers, decimal fractions whose fractional tail is rendered as a cardinal, following the locale's CLDR `>>` rule (so leading zeros in the fractional tail are not preserved), negative values, and correctly grouped thousands. `burmese_ukrainian.to_ipa()` routes numeric-only input through the spellout and then the ordinary Burmese structural analysis → phonology → typed IPA pipeline. The returned dictionary preserves the original input and a `numeric_expansion` record with source spans, spoken Burmese forms, ruleset and pinned source revision. The browser runtime uses the same rules; its source offsets are marked as UTF-16 code units.
+The Burmese numeric adapter expands standalone and embedded cardinal tokens bounded by non-letter boundaries. It accepts Myanmar digits U+1040–U+1049 and ASCII digits, signed integers, CLDR decimal forms, and valid comma-grouped integers. It preserves the original source token, source span, spoken Burmese form, token status, ruleset, and pinned CLDR revision. Browser offsets are UTF-16 code units; Python offsets are Unicode code points.
 
-## Evidence and data provenance
+The locale RBNF includes special linker forms such as 11, 101, and 1001. Decimal fractions follow the locale's x.x rule; they are not automatically treated as digit-by-digit identifiers, and leading zeroes in a fractional tail are not a separate guaranteed reading mode. The spoken Burmese orthography is passed through structural analysis → source phonology → typed IPA. This does not make unresolved medials, kinzi, codas, tone, phonation, or dialect profile IPA magically known.
 
-The number-spelling rules are taken from Unicode CLDR Rule-Based Number Formatting, locale `my`, `common/rbnf/my.xml`, pinned at commit `dcd3a6bf709b98824148aac44e2417e3fc12ce94`. Source: [CLDR RBNF file](https://github.com/unicode-org/cldr/blob/dcd3a6bf709b98824148aac44e2417e3fc12ce94/common/rbnf/my.xml). The special linker in forms such as 1001/2026 follows the CLDR 1001 rule; it is not an independently invented spelling.
+## Evidence and licensing
 
-## Deliberate non-guesses
+Source: [CLDR Burmese RBNF](https://github.com/unicode-org/cldr/blob/dcd3a6bf709b98824148aac44e2417e3fc12ce94/common/rbnf/my.xml), pinned commit dcd3a6bf709b98824148aac44e2417e3fc12ce94. The same-revision [CLDR LICENSE](https://github.com/unicode-org/cldr/blob/dcd3a6bf709b98824148aac44e2417e3fc12ce94/LICENSE) identifies Unicode License v3 / SPDX Unicode-3.0. The source is registered as CLDR_RBNF_MY_2026 in data/burmese/sources.csv.
 
-The mixed-text tokenizer also withholds dates, times, ranges and separator-based phone-like strings; currency symbols and a bounded set of currency codes; percentages; URLs, email addresses, social handles and hashtags; English ordinal suffixes; common measurement-unit suffixes; mathematical expressions; malformed thousands grouping; and digit scripts not supported by the locale. These are marked as context-required or invalid rather than assigned a guessed pronunciation. Punctuation and symbols remain structural/non-linguistic unless a dedicated reading mode is selected.
+## Explicitly withheld forms
 
-Date/time/range/identifier-like forms (for example `၂၀၂၆-၁၂-၁၅`) are marked `CONTEXT_REQUIRED` rather than read as cardinals. Currency, percentages, ordinals, telephone numbers, and alphanumeric identifiers or numbers attached to words (for example `ABC-123` or `word123`) are not expanded automatically. A spellout result does not establish the IPA of a Burmese syllable whose medial, coda, tone, phonation or profile realization remains unresolved.
+Dates, times, ranges, phone-like strings, currency and percentage expressions, URLs, email addresses, handles, hashtags, ordinals, measurement expressions, mathematical expressions, malformed grouping, unsupported digit scripts, and attached/alphanumeric identifiers are not guessed as cardinals. They receive context-required/invalid metadata and retain their source text. Dedicated modes are required before these forms can be pronounced deterministically.
 
-## IPA limitations
+## Remaining work
 
-Spellout produces Burmese orthography, not IPA. The spoken form then enters the existing conservative IPA engine. Existing evidence gates remain active; unresolved units stay `?`/partial rather than being guessed. Number normalization does not promote provider output to independent gold and does not claim pronunciation accuracy.
-
-## Next acceptance work
-
-- Add explicit modes for dates, times, currency, percentages, ordinals, and digit-by-digit identifiers; align Python code-point offsets with browser UTF-16 offsets.
-- Add explicit date, time, currency, percentage, ordinal and digit-by-digit identifier modes.
-- Exhaustively test Myanmar and ASCII digit graphemes, decimal/grouping/sign boundaries and malformed forms.
-- Complete independently sourced medial/rime/tone/phonation coverage separately from numeric spellout.
+- Add explicit, separately tested reading modes for dates, times, years, currencies, percentages, ordinals, phone numbers, identifiers, and mathematical expressions.
+- Unify Python code-point and JavaScript UTF-16 span contracts, or make offset units explicit in every consumer.
+- Extend exhaustive digit-token property tests across long inputs, signs, decimals, grouping, mixed scripts, and all protected contexts.
+- Complete source-grounded Yangon segmental, rime, tone, phonation, compound, and phrase-prosody coverage separately from number spellout.
