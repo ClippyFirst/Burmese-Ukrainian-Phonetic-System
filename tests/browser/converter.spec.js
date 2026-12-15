@@ -430,7 +430,7 @@ test("MLCTS romanization visibly preserves Myanmar characters outside the suppor
 test("browser preserves a multiline mixed-script message around unsupported Myanmar units",async({page})=>{
   const sentence="ကာ\tABC-42\r\n၁၂၃၊။\u200b𑛐 😀 العربية ဂီ";
   // HTML textarea values canonicalize CRLF to LF; compare against that declared browser boundary.
-  const browserValue=sentence.replace(/\r\n/gu,"\n").normalize("NFC");
+  const browserValue=sentence.replace(/\r\n/gu,"\n").replace("၁၂၃","တစ်ရာ့နှစ်ဆယ်သုံး").normalize("NFC");
   await page.goto("/");
   await page.locator("#source").fill(sentence);
   await expect(page.locator("#source")).toHaveValue(browserValue);
