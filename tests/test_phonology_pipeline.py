@@ -160,11 +160,35 @@ def test_non_velar_ya_ra_medials_expose_only_source_backed_provisional_segmental
         assert "medial" in phonology["unresolved_features"]
 
 
-def test_velar_ya_ra_and_wa_ha_medials_remain_withheld_without_context_rule():
-    for source in ("ကျီ", "ကြီ", "ကှီ", "ပျွီ"):
+def test_exact_ishida_velar_ya_ra_pairs_expose_only_provisional_onset_candidates():
+    cases = (
+        ("ကျီ", "tɕi", "U+1000 U+103B"),
+        ("ကြီ", "tɕi", "U+1000 U+103C"),
+        ("ချီ", "tɕʰi", "U+1001 U+103B"),
+        ("ခြီ", "tɕʰi", "U+1001 U+103C"),
+        ("ဂျီ", "dʑi", "U+1002 U+103B"),
+        ("ဂြီ", "dʑi", "U+1002 U+103C"),
+        ("ငြီ", "ɲi", "U+1004 U+103C"),
+    )
+    for source, expected, sequence in cases:
+        phonology = to_ipa(source)["syllables"][0]["phonology"]
+        assert phonology["ipa"] is None, source
+        assert phonology["status"] == "NOT_ESTABLISHED", source
+        assert phonology["provisional_ipa"] == expected, source
+        assert phonology["provisional_status"] == "PROVISIONAL_SEGMENTAL_ONLY"
+        assert phonology["rule_ids"] == ["MEDIAL_YA_RA_VELAR_PALATALIZATION"]
+        fusion = phonology["provisional_segments"][0]
+        assert fusion["kind"] == "onset_fusion"
+        assert fusion["source"] == sequence
+        assert fusion["ipa"] == expected[:-1]
+        assert fusion["evidence"] == ["ISHIDA2026"]
+
+
+def test_velar_ya_ra_rule_does_not_generalize_to_codas_or_unlisted_sequences():
+    for source in ("ကျိတ်", "ကှီ", "ပျွီ"):
         phonology = to_ipa(source)["syllables"][0]["phonology"]
         assert phonology["ipa"] is None
-        assert "provisional_ipa" not in phonology
+        assert phonology.get("rule_ids") != ["MEDIAL_YA_RA_VELAR_PALATALIZATION"]
 
 
 def test_exact_ishida_sibilant_fusions_expose_provisional_onset_candidates_only():
