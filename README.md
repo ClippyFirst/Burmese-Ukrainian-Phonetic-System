@@ -282,3 +282,7 @@ The beta distinguishes A (independently adjudicated profile-matched gold), B (so
 ## Public output detail levels (2026-11-21)
 
 The browser offers three display levels for the phonetic path: **Careful** shows only the evidence-gated canonical result; **Balanced** (default) shows that result alongside available segmental and external IPA candidates; **Exploratory** exposes all available diagnostic candidates for comparison. These settings change presentation only: they do not promote Epitran/Google/provider output, fill missing tone or dialect evidence, or change the canonical IPA-first result. Candidate Ukrainian forms remain explicitly PROVISIONAL. Romanization remains a separate orthographic path and is not used as a phonetic fallback. A missing canonical result therefore remains marked as unresolved, with the reason and available candidates visible in the selected level.
+
+## Numeric input → Burmese words → IPA
+
+Myanmar and ASCII decimal digits are expanded with the pinned CLDR Burmese spellout rules before the IPA-first pipeline, including cardinal tokens embedded in mixed text. Context-dependent dates, ranges, currency, percentages, identifiers and similar forms remain explicit unresolved inputs rather than guessed readings. Details, provenance and limits: [numeric spellout and IPA](docs/numeric-spellout-and-ipa.md). Number expansion does not bypass unresolved Burmese medial, coda, tone, phonation or profile evidence.
