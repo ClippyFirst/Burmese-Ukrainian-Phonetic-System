@@ -4137,3 +4137,12 @@ This section supersedes the earlier closeout sentence saying that no runtime cod
 - Exact PR-head tests [49595149170 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49595149170); post-merge main tests [49595573395 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49595573395).
 - The Pages build/deploy for this exact merge commit [49595573349](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49595573349) was still building the pinned Google Burmese WFST/OpenFst model at this documentation update. Runtime/test status is DONE_VERIFIED; post-merge deployment remains IN_PROGRESS and must not be reported as passed yet.
 - The two exact sibilant-fusion candidates are Python/browser mirrored, source-linked to ISHIDA2026 / CLM-MED-H-001, and remain PROVISIONAL_SEGMENTAL_ONLY. Canonical IPA remains null. The full medial matrix remains PARTIAL.
+
+
+## Bounded medial-WA candidates — 2026-12-15
+
+- Added source-backed provisional /w/ and /ʊ/ candidates from Ishida 2026. The open /w/ path requires exactly one U+103D, one recognized dependent-vowel sign, and no coda/conjunct/kinzi. The closed /ʊ/ path requires exactly one U+103D, no dependent-vowel sign, and a written base+asat coda.
+- Python and browser adapters remain mirrored. Both candidates are typed as analysis-dependent and carry ISHIDA2026 source locators; canonical IPA remains null, medial remains unresolved, and the closed candidate does not invent a coda realization.
+- Evidence is registered as CLM-MED-WA-001, MED-WA-OPEN-001, MED-WA-CLOSED-001, MEDIAL_WA_OPEN_W_GLIDE and MEDIAL_WA_CLOSED_INHERENT_U. Tests cover the exact examples သွား and နွမ်း plus negative contexts.
+- This is bounded provisional behavior, not a complete Burmese medial system or pronunciation-accuracy claim. Tone, phonation, quantity, codas, velar YA/RA contexts, multi-medial forms, WA/HA combinations and connected-speech rules remain PARTIAL/TODO as appropriate. Independent audio/IPA adjudication remains DEFERRED / OUT OF SCOPE.
+- Branch: agent/burmese-medial-wa-context-2026-12-15; exact-head CI has not yet run at the time of this handoff update.
