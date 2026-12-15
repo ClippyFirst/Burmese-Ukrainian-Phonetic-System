@@ -109,17 +109,44 @@ export function phonologizeSyllable(syllable) {
   const partialInherent = Boolean(onsetIpa) && !vowelSigns.length
     && blocking.length === 1 && blocking[0] === "inherent_vowel";
   if (partialInherent) ipa = onsetIpa + "?";
-  const provisionalIpa = provisionalOnsetIpa && provisionalVowelIpa.length === 1
+  let provisionalIpa = provisionalOnsetIpa && provisionalVowelIpa.length === 1
     && blocking.every(feature => ["onset_realization", "vowel_realization"].includes(feature))
     && provisionalSegments.some(item => item.status === "analysis_dependent")
     ? provisionalOnsetIpa + provisionalVowelIpa[0] : null;
+  const ruleIds = [];
+
+  // Ishida describes YA/RA as /j/ by default, with context-conditioned
+  // palatalized outcomes after velars. Expose only a provisional segmental
+  // candidate for one YA/RA on a non-velar onset; never canonical IPA.
+  const medials = syllable.medials || [];
+  const medialId = medials.length === 1
+    ? (typeof medials[0] === "string" ? ({ "ျ": "medial_ya", "ြ": "medial_ra" }[medials[0]]) : medials[0]?.id)
+    : null;
+  const medialCandidate = medials.length === 1
+    && ["medial_ya", "medial_ra"].includes(medialId)
+    && provisionalOnsetIpa
+    && provisionalVowelIpa.length === 1
+    && !["k", "kʰ", "ɡ", "ŋ"].includes(onsetRow?.ipa)
+    && !syllable.conjunct?.length
+    && !syllable.kinzi && !syllable.kinziCoda
+    && !syllable.coda && !syllable.asat
+    && blocking.every(feature => ["medial", "onset_realization", "vowel_realization", "prosody"].includes(feature));
+  if (medialCandidate) {
+    provisionalSegments.splice(1, 0, {
+      kind: "medial", source: medialId, ipa: "j", status: "analysis_dependent",
+      evidence: ["ISHIDA2026"],
+      source_locator: "Onsets > Medial YA and RA; default non-velar context; examples ပျော် and ပြည်",
+    });
+    provisionalIpa = provisionalOnsetIpa + "j" + provisionalVowelIpa[0];
+    ruleIds.push("MEDIAL_YA_RA_DEFAULT_J");
+  }
 
   const result = {
     status: ipa && blocking.length === 0 ? "SEGMENTAL_ONLY" : "NOT_ESTABLISHED",
     ipa: ipa && (blocking.length === 0 || partialInherent) ? ipa : null,
     segments,
     unresolved_features: unresolved,
-    rule_ids: [],
+    rule_ids: ruleIds,
   };
   if (provisionalIpa) {
     result.provisional_ipa = provisionalIpa;
