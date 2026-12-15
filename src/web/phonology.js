@@ -125,13 +125,20 @@ export function phonologizeSyllable(syllable) {
   const medialIds = medials.map(item => typeof item === "string"
     ? ({ "ျ": "medial_ya", "ြ": "medial_ra", "ွ": "medial_wa", "ှ": "medial_ha" }[item])
     : item?.id);
-  let fusionSource = null;
-  if (syllable.onset === "ရ" && medialIds.length === 1 && medialIds[0] === "medial_ha") {
-    fusionSource = "U+101B U+103E";
-  } else if (syllable.onset === "လ" && medialIds.join("|") === "medial_ya|medial_ha") {
-    fusionSource = "U+101C U+103B U+103E";
-  }
-  const fusionCandidate = Boolean(fusionSource)
+  const haFusionCandidates = new Map([
+    ["ရ|medial_ha", { ipa: "ʃ", ruleId: "MEDIAL_HA_SIBILANT_FUSION", source: "U+101B U+103E", locator: "Consonant sounds to characters; onset ရှ /ʃ/" }],
+    ["ယ|medial_ha", { ipa: "ʃ", ruleId: "MEDIAL_HA_SIBILANT_FUSION", source: "U+101A U+103E", locator: "Consonant sounds to characters; onset ယှ /ʃ/" }],
+    ["သ|medial_ya|medial_ha", { ipa: "ʃ", ruleId: "MEDIAL_HA_SIBILANT_FUSION", source: "U+101E U+103B U+103E", locator: "Consonant sounds to characters; onset သျှ /ʃ/" }],
+    ["လ|medial_ya|medial_ha", { ipa: "ʃ", ruleId: "MEDIAL_HA_SIBILANT_FUSION", source: "U+101C U+103B U+103E", locator: "Consonant sounds to characters; onset လျှ /ʃ/; open-syllable-only candidate" }],
+    ["မ|medial_ha", { ipa: "m̥", ruleId: "MEDIAL_HA_VOICELESS_SONORANT", source: "U+1019 U+103E", locator: "Aspirated consonants; onset မှ /m̥/" }],
+    ["န|medial_ha", { ipa: "n̥", ruleId: "MEDIAL_HA_VOICELESS_SONORANT", source: "U+1014 U+103E", locator: "Aspirated consonants; onset နှ /n̥/" }],
+    ["ည|medial_ha", { ipa: "ɲ̥", ruleId: "MEDIAL_HA_VOICELESS_SONORANT", source: "U+100A U+103E", locator: "Aspirated consonants; onset ညှ /ɲ̥/" }],
+    ["င|medial_ha", { ipa: "ŋ̊", ruleId: "MEDIAL_HA_VOICELESS_SONORANT", source: "U+1004 U+103E", locator: "Aspirated consonants; onset ငှ /ŋ̊/" }],
+    ["ဝ|medial_ha", { ipa: "ʍ", ruleId: "MEDIAL_HA_VOICELESS_APPROXIMANT", source: "U+101D U+103E", locator: "Consonant sounds to characters; onset ဝှ /ʍ/" }],
+    ["လ|medial_ha", { ipa: "ɬ", ruleId: "MEDIAL_HA_VOICELESS_LATERAL", source: "U+101C U+103E", locator: "Consonant sounds to characters; onset လှ /ɬ/" }],
+  ]);
+  const haFusion = haFusionCandidates.get([syllable.onset || "", ...medialIds].join("|"));
+  const fusionCandidate = Boolean(haFusion)
     && provisionalOnsetIpa && provisionalVowelIpa.length === 1
     && !syllable.conjunct?.length
     && !syllable.kinzi && !syllable.kinziCoda
@@ -149,12 +156,12 @@ export function phonologizeSyllable(syllable) {
   if (fusionCandidate) {
     const vowelSegments = provisionalSegments.filter(item => item.kind === "vowel");
     provisionalSegments.splice(0, provisionalSegments.length, {
-      kind: "onset_fusion", source: fusionSource, ipa: "ʃ", status: "analysis_dependent",
+      kind: "onset_fusion", source: haFusion.source, ipa: haFusion.ipa, status: "analysis_dependent",
       evidence: ["ISHIDA2026"],
-      source_locator: "Medial HA; exact sibilant outcomes; source examples ရှိတယ် and လျှ",
+      source_locator: haFusion.locator,
     }, ...vowelSegments);
-    provisionalIpa = "ʃ" + provisionalVowelIpa[0];
-    ruleIds.push("MEDIAL_HA_SIBILANT_FUSION");
+    provisionalIpa = haFusion.ipa + provisionalVowelIpa[0];
+    ruleIds.push(haFusion.ruleId);
   } else if (medialCandidate) {
     provisionalSegments.splice(1, 0, {
       kind: "medial", source: medialId, ipa: "j", status: "analysis_dependent",
