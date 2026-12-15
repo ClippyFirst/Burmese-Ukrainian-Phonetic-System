@@ -239,3 +239,18 @@ Ishida's Burmese orthography notes distinguish two context-conditioned uses of U
 - **MEDIAL_WA_CLOSED_INHERENT_U:** exactly one U+103D, no dependent-vowel sign, and a written base+asat coda; candidate onset + /ʊ/. The coda itself remains unresolved and is not silently supplied.
 
 Both carry ISHIDA2026 provenance and remain PROVISIONAL_SEGMENTAL_ONLY; canonical IPA remains null, the medial remains unresolved, and tone/phonation/quantity remain separate unresolved dimensions. No unconditional /w/ mapping, no universal /ʊ/ rule outside this environment, and no WA+HA or multi-medial composition is inferred. Full medial × onset × rime × prosody coverage remains PARTIAL.
+
+
+## Exact medial-HA onset mappings — 2026-12-15
+
+Ishida's Burmese Orthography Notes explicitly lists source-side outcomes for selected U+103E MEDIAL HA combinations. The provisional runtime table now covers these exact open-syllable onset patterns when there is exactly one recognized dependent-vowel sign and no coda, conjunct or kinzi:
+
+- /ʃ/: ရှ, ယှ, သျှ and open-syllable လျှ;
+- voiceless nasals: မှ /m̥/, နှ /n̥/, ညှ /ɲ̥/, ငှ /ŋ̊/;
+- other voiceless sonorants: ဝှ /ʍ/, လှ /ɬ/.
+
+Python and browser return the same candidate IPA, with ISHIDA2026 provenance and rule IDs. Canonical IPA remains null, and tone, phonation, quantity and profile adjudication remain unresolved. The implementation does not assign an independent /h/ to U+103E and does not generalize to arbitrary onsets or medial combinations.
+
+Important context boundary: Ishida gives both an /ʃ/ example for open လျှ (လျှာ) and /l̥j/ for closed လျှင်. Therefore the /ʃ/ candidate is restricted to open forms; coda-bearing လျှင် remains withheld rather than being forced into /ʃ/.
+
+The exact pair evidence is registered in MED-HA-SIB-001, MED-HA-M-001, MED-HA-N-001, MED-HA-NY-001, MED-HA-NG-001, MED-HA-W-001 and MED-HA-L-001, with rule records and Python/browser regression cases. These are descriptive-reference candidates, not independent gold. The full medial × vowel × coda × tone/phonation matrix remains PARTIAL.
