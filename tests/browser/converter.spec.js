@@ -394,7 +394,8 @@ test("Myanmar digits and punctuation are preserved in both output modes",async({
   expect(romanized).not.toMatch(/[\u1000-\u103f\u104c-\u109f]/u);
   await page.locator("#mode-phonetic").click();
   await expect(page.locator("#uk")).toContainText("ABC");
-  await expect(page.locator("#uk")).toContainText("တစ်ရာ့နှစ်ဆယ်သုံး");
+  await expect(page.locator("#uk")).not.toContainText("၁၂၃");
+  await expect(page.locator("#issues")).toContainText("Числові записи перед IPA-аналізом розгорнуто");
   await expect(page.locator("#uk")).toContainText("။");
 });
 
@@ -430,7 +431,8 @@ test("MLCTS romanization visibly preserves Myanmar characters outside the suppor
 test("browser preserves a multiline mixed-script message around unsupported Myanmar units",async({page})=>{
   const sentence="ကာ\tABC-42\r\n၁၂၃၊။\u200b𑛐 😀 العربية ဂီ";
   // HTML textarea values canonicalize CRLF to LF; compare against that declared browser boundary.
-  const browserValue=sentence.replace(/\r\n/gu,"\n").replace("၁၂၃","တစ်ရာ့နှစ်ဆယ်သုံး").normalize("NFC");
+  const browserValue=sentence.replace(/\r\n/gu,"\n").normalize("NFC");
+  const expandedBrowserValue=browserValue.replace("၁၂၃","တစ်ရာ့နှစ်ဆယ်သုံး");
   await page.goto("/");
   await page.locator("#source").fill(sentence);
   await expect(page.locator("#source")).toHaveValue(browserValue);
@@ -440,10 +442,11 @@ test("browser preserves a multiline mixed-script message around unsupported Myan
     const source = row.querySelector("strong");
     return source ? source.textContent.replace(/^\d+\s+/u, "") : row.textContent.split(" · ")[0];
   }).join(""));
-  expect(reconstructed).toBe(browserValue);
+  expect(reconstructed).toBe(expandedBrowserValue);
 
   await expect(page.locator("#uk")).toContainText("ABC-42");
-  await expect(page.locator("#uk")).toContainText("၁၂၃");
+  await expect(page.locator("#uk")).not.toContainText("၁၂၃");
+  await expect(page.locator("#issues")).toContainText("Числові записи перед IPA-аналізом розгорнуто");
   await expect(page.locator("#uk")).toContainText("???");
   await expect(page.locator("#uk")).toContainText("😀 العربية");
   await expect(page.locator("#uk-status")).toContainText("UNSUPPORTED");
