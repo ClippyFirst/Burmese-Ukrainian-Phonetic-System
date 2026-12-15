@@ -27,7 +27,7 @@ def test_place_value_composition():
     assert spellout_cardinal("၁၀၀၁") == "တစ်ထောင့်တစ်"
 
 
-def test_decimal_digits_are_spelled_individually_after_decimal_marker():
+def test_decimal_fraction_uses_cldr_cardinal_rule():
     assert spellout_cardinal("၁.၀၅") == "တစ်ဒသမငါး"
 
 
