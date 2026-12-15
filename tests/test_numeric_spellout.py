@@ -26,7 +26,7 @@ def test_currency_percentage_and_malformed_groups_require_context():
 
 def test_valid_grouped_decimal_expands_as_one_number():
     expanded, records = expand_numeric_tokens("sum 1,234.56")
-    assert "ထောင်" in expanded
+    assert "ထောင့်" in expanded
     assert records[0]["source"] == "1,234.56"
 
 
