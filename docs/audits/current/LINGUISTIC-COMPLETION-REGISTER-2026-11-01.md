@@ -3469,3 +3469,11 @@ The subsequent documentation-only main checkpoint before this closeout was 071a9
 - Post-merge tests [49301369112](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49301369112) passed: 335 Python tests + 68 subtests, 56 Node tests and 80 Chromium tests.
 - Post-merge GitHub Pages deployment [49301369153](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49301369153) succeeded.
 - Final status: exploratory candidate visibility DONE_VERIFIED. The `???` marker remains an explicit uncertainty boundary for incomplete prosody; medials, kinzi, codas and tone coverage remain PARTIAL / evidence-limited. No unreferenced pronunciation rules were added.
+
+
+## 2026-12-15 current-main status reconciliation
+
+- `BUR-MED-YR-001`: **DONE_VERIFIED (bounded provisional onset candidates)**. Exact source-listed velar YA/RA pairs are registered and mirrored in Python/browser; canonical IPA remains null, with one-vowel onset-only preview scope, explicit source provenance, and negative controls for unlisted/coda/conjunct/kinzi/multiple-medial cases. PR #221 exact-head Python/Node/browser and pinned WFST/OpenFst build passed; post-merge main test and Pages/WFST build passed.
+- Full medial × onset × rime × tone/phonation/prosody coverage remains **PARTIAL**; do not generalize the seven candidates into a productive Cartesian rule.
+- `BUR-GOLD-001`: **DEFERRED / OUT OF SCOPE** for this engineering pass. Gold remains empty and empirical accuracy is not claimed.
+- Repository readiness remains an engineering-verified partial research prototype, not linguistically release-ready.
