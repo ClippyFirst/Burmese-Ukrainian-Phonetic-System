@@ -230,3 +230,29 @@ Preserve orthographic decomposition, phonological analysis and phonetic realizat
 - Oo et al. (2020) report 2,528 read-speech utterances from 20 native Burmese women aged 25–35 recorded in Yangon, 48 kHz mono 16-bit PCM, with word-segmented Burmese text (22,443 tokens; 9,941 unique words). The paper states CC BY-SA 4.0 and OpenSLR SLR80. These recordings are a viable audio-annotation candidate after manifest and metadata inspection, but their released transcripts are not IPA. The separate Thrax G2P outputs IPA from Unicode and has no quantitative accuracy evaluation in the paper. Do not treat the grammar as gold. Exact locators: Oo et al. 2020, §4.4–5, PDF pp.5–7.
 
 **Implementation consequence:** the current withheld states for medial/kinzi/coda/tone combinations remain appropriate. A practical next step is a reproducible SLR80 audio manifest and annotation sample stratified by rime, tone, compound boundary and sentence condition; no new lexical IPA labels should be inferred from the text transcript alone.
+
+
+## Owner scope decision and exact-head numeric continuation — 2026-12-15
+
+- **User-directed scope:** independent IPA gold collection, audio submission, outside adjudication and independent-expert review are explicitly **DEFERRED / OUT OF SCOPE** for this continuation. They are not current execution blockers and no request for those materials is outstanding. Do not acquire, annotate or claim independent gold. Existing counts/accuracy statements remain historical factual disclosures only; no accuracy claim is introduced.
+- **Work retained in scope:** continue using already registered, rights-checked public sources and existing code/tests to improve deterministic orthographic structure, source-phonology rules, typed IPA boundaries, Ukrainian IPA adaptation, numeric preprocessing, Python/browser parity, and fail-closed handling. Only add IPA values where existing source evidence gives an exact, applicable environment; unsupported combinations stay explicit.
+- **Numeric continuation branch:** `feat/cldr-numeric-spellout-ipa-2026-12-15`, PR #212, exact head `c8fb3429b5d06409ebc70686c21303f33a34965c`. The latest exact-head workflows are all complete: tests #6368 (run 49538009420) SUCCESS; optional raw-output benchmark #1574 (run 49538009499) SUCCESS; Pages workflow #795 (run 49538009419) SUCCESS.
+- **Verified fixes on this head:** protected numeric-leading hyphenated identifiers and spaced date/range separators from accidental cardinal expansion; Khmer structural segmentation benchmarks can disable pronunciation-number expansion so their source-reconstruction contract remains orthographic. Regression tests are included in the branch.
+- **Numeric acceptance status:** cardinal spellout and the tested protected contexts are implemented; explicit date/time/year/currency/percentage/ordinal/phone reading modes remain TODO rather than being guessed. Python source spans are Unicode code-point offsets; browser source spans are UTF-16 code-unit offsets and carry an explicit unit label. This runtime-specific contract remains documented; no false parity claim is made.
+- **Remaining phonological work:** existing profile-specific structural/context matrices remain PARTIAL/TODO and should be advanced from already available source-located evidence. Do not promote dictionary/model agreement, CLDR spellout, or parser coverage into pronunciation evidence. Preserve unresolved/provisional statuses and source provenance.
+- **Local verification:** not run in this connector-only environment (the prior local clone attempt failed because github.com DNS was unavailable). Hosted exact-head CI above is the verification evidence; it does not replace unrun local commands or establish linguistic accuracy.
+
+
+## Owner-directed scope correction — 2026-12-15
+
+This section supersedes the earlier gold-corpus status and any next-step wording that treated independent audio adjudication as a current prerequisite. The existing SLR80 exclusion remains unchanged.
+
+| Work item | Current status | In-scope acceptance |
+|---|---|---|
+| Independent Yangon IPA gold | **DEFERRED / OUT OF SCOPE** | No audio collection, annotator recruitment or independent adjudication in this continuation. Do not report its absence as a blocker. |
+| Yangon segmental and medial × onset × rime × tone coverage | PARTIAL | Improve deterministic orthographic decomposition and typed IPA only from already registered source claims with exact environments; preserve fail-closed output elsewhere. |
+| Multi-cue tone and phonation | PARTIAL / evidence-limited | Keep tone category, measured F0, duration, phonation and coda as separate typed dimensions. Do not turn traditional labels into invariant contours. |
+| Compound reduction and induced creaky tone | TODO / evidence-limited | Preserve unresolved status unless an already registered publication provides an exact, applicable rule; no audio acquisition or guessed reduction. |
+| Focus, quotation, questions and accentual phrases | TODO / evidence-limited | Keep profile/style distinctions explicit; no new runtime prosody values without source-grounded environments. |
+
+**Current execution focus:** expand tests for source-orthographic combinations, medials, kinzi, codas, tone marks, mixed text and Python/browser parity using existing rights-checked sources. Do not process or acquire SLR80 audio, and do not treat dictionary/G2P agreement as phonetic gold.

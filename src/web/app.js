@@ -3,6 +3,7 @@ import { renderUkrainian } from "./ukrainian-adapter.js";
 import { renderMlctsText } from "./romanization-ukrainian.js";
 import { analyzeHybrid } from "./hybrid-engine.js";
 import { phonologizeSyllable } from "./phonology.js";
+import { expandBurmeseNumericTokens } from "./numeric.js";
 
 const source=document.querySelector("#source"), results=document.querySelector("#results"), empty=document.querySelector("#empty");
 const issues=document.querySelector("#issues"), issueText=document.querySelector("#issue-text"), count=document.querySelector("#count");
@@ -258,9 +259,17 @@ function isStandaloneBareConsonant(segments,index){
   return leftBoundary&&rightBoundary;
 }
 function convert(text){
-  const normalized=normalize(text),segments=segment(normalized);
+  const normalized=normalize(text);
+  const numeric=expandBurmeseNumericTokens(normalized);
+  const analysisText=numeric.text;
+  const segments=segment(analysisText);
   const parsed=segments.map((s,index)=>s.nonMyanmar?s:parseCluster(s.raw,isStandaloneBareConsonant(segments,index)));
-  return{input:text,normalized,segments:parsed};
+  const numericExpansion=numeric.tokens.length?{
+    status:!numeric.tokens.some(item=>item.status==="EXPANDED")?(numeric.tokens.every(item=>item.status==="CONTEXT_REQUIRED")?"CONTEXT_REQUIRED":"INVALID"):numeric.tokens.some(item=>item.status!=="EXPANDED")?"PARTIAL":"EXPANDED",
+    source:normalized,expandedText:analysisText,tokens:numeric.tokens,
+    ruleset:"CLDR-RBNF-my",cldrRevision:"dcd3a6bf709b98824148aac44e2417e3fc12ce94"
+  }:null;
+  return{input:text,normalized,segments:parsed,numericExpansion};
 }
 
 function render(){
@@ -338,9 +347,16 @@ function render(){
     if(s.notes.length){const note=document.createElement("small");note.textContent=s.notes.join(" ");row.append(note);}syllables.append(row);
   });
   const problems=hybrid.records.filter(item=>!item.passthrough&&(!item.selectedIpa||["UNCERTAIN","NOT_ESTABLISHED","ANALYSIS_DEPENDENT","UNSUPPORTED"].includes(item.ipaStatus)||["NOT_ESTABLISHED","ANALYSIS_DEPENDENT","UNSUPPORTED","UNCERTAIN"].includes(item.ukrainianStatus)));
-  const preserved=r.segments.some(s=>s.nonMyanmar&&s.raw.trim()!=="");issues.hidden=problems.length===0&&!preserved;
+  const preserved=r.segments.some(s=>s.nonMyanmar&&s.raw.trim()!=="");
+  const expandedNumericTokens=r.numericExpansion?.tokens?.filter(item=>item.status==="EXPANDED")||[];
+  const unresolvedNumericTokens=r.numericExpansion?.tokens?.filter(item=>item.status!=="EXPANDED")||[];
+  const numericNote=[
+    expandedNumericTokens.length?"Числові записи перед IPA-аналізом розгорнуто: "+expandedNumericTokens.map(item=>item.source+" → "+item.spoken_form).join("; ")+".":"",
+    unresolvedNumericTokens.length?"Числові записи потребують контексту або виправлення; автоматичне читання не вгадувалося.":""
+  ].filter(Boolean).join(" ");
+  issues.hidden=problems.length===0&&!preserved&&!numericNote;
   const hasProsody=r.segments.some(s=>!s.nonMyanmar&&s.prosodyMarks?.length);
-  issueText.textContent=[problems.length?"Для "+problems.length+" сегмент"+(problems.length===1?"а":"ів")+" результат містить запропоновану або неповністю встановлену відповідність; сервіс не подає її як доведену.":"",preserved?"Латинський текст, цифри, пробіли та пунктуацію збережено без змін; аналізуються лише сегменти Myanmar.":"",hasProsody?"Просодичні знаки збережено в аналітичному шарі; вони не перетворюються автоматично на український наголос.":""].filter(Boolean).join(" ");
+  issueText.textContent=[problems.length?"Для "+problems.length+" сегмент"+(problems.length===1?"а":"ів")+" результат містить запропоновану або неповністю встановлену відповідність; сервіс не подає її як доведену.":"",preserved?"Латинський текст, цифри, пробіли та пунктуацію збережено без змін; аналізуються лише сегменти Myanmar.":"",hasProsody?"Просодичні знаки збережено в аналітичному шарі; вони не перетворюються автоматично на український наголос.":"",numericNote].filter(Boolean).join(" ");
   live.textContent="Конвертацію завершено. Статус: "+hybrid.status+"; IPA-first гібридні провайдери виконано.";
 }
 modePhonetic.addEventListener("click",()=>setOutputMode("phonetic"));

@@ -38,10 +38,10 @@ const sharedPhonologyContract = JSON.parse(
 test("service loads with empty state",async({page})=>{await page.goto("/");await expect(page.locator("h1")).toContainText("Бірманський текст");await expect(page.locator("#empty")).toBeVisible();});
 test("example produces result",async({page})=>{await page.goto("/");await page.click("#example");await expect(page.locator("#results")).toBeVisible();await expect(page.locator("#uk")).toBeVisible();await expect(page.locator("#ipa")).toBeVisible();});
 test("source is preserved and clear works",async({page})=>{await page.goto("/");await page.locator("#source").fill("မြန်မာ ABC 123");await expect(page.locator("#source")).toHaveValue("မြန်မာ ABC 123");await page.click("#clear");await expect(page.locator("#source")).toHaveValue("");await expect(page.locator("#empty")).toBeVisible();});
-test("non-Myanmar material is preserved in output",async({page})=>{await page.goto("/");await page.locator("#source").fill("မြန်မာ ABC 123!");await expect(page.locator("#uk")).toContainText(" ABC 123!");await expect(page.locator("#issues")).toContainText("збережено без змін");});
+test("foreign text is preserved while standalone numbers are spoken before IPA",async({page})=>{await page.goto("/");await page.locator("#source").fill("မြန်မာ ABC 123!");await expect(page.locator("#uk")).toContainText(" ABC ");await expect(page.locator("#uk")).not.toContainText("123");await expect(page.locator("#issues")).toContainText("збережено без змін");await expect(page.locator("#issues")).toContainText("Числові записи перед IPA-аналізом розгорнуто");});
 test("scientific page is reachable",async({page})=>{await page.goto("/system.html");await expect(page.locator("h1")).toContainText("українське читання");});
 test("evidence status is not overstated",async({page})=>{await page.goto("/");await page.locator("#source").fill("ကာ");await expect(page.locator("#ipa")).toHaveText("ka???");await expect(page.locator("#uk")).toHaveText("ка???");await expect(page.locator("#uk-status")).toContainText("IPA: ANALYSIS_DEPENDENT");await expect(page.locator("#uk-status")).toContainText("українська передача: PROVISIONAL");await expect(page.locator("#hybrid-provider-results")).toContainText("сегментний кандидат: PROJECT_RULES_SEGMENTAL_PREVIEW");await expect(page.locator("#hybrid-candidate-previews")).toBeVisible();await expect(page.locator("#hybrid-candidate-previews")).toContainText("PROJECT_RULES_SEGMENTAL · PROVISIONAL");await expect(page.locator("#hybrid-candidate-preview-list .candidate-preview-value").first()).toHaveText("ка");await expect(page.locator("#hybrid-provider-results")).not.toContainText("канонічний вибір: PROJECT_RULES_SEGMENTAL_PREVIEW");await expect(page.locator("#hybrid-provider-results")).toContainText("DIALECT_PROFILE_UNVERIFIED");const providerDetails=await page.locator("#hybrid-provider-results").innerText();if(providerDetails.includes("Google WFST: ACTIVE")){await expect(page.locator("#hybrid-provider-results")).toContainText("SEGMENTAL_AGREEMENT_PROSODY_DIFFERENCE");await expect(page.locator("#hybrid-provider-results")).toContainText("TONE_UNDERSPECIFIED_BY_ONE_CANDIDATE");}else{await expect(page.locator("#hybrid-provider-results")).toContainText("Google WFST: MODEL_NOT_DEPLOYED");}await expect(page.locator("#issues")).toBeVisible();});
-test("pure non-Myanmar input is not presented as a successful Burmese analysis",async({page})=>{await page.goto("/");await page.locator("#source").fill("ABC 123");await expect(page.locator("#uk")).toHaveText("ABC 123");await expect(page.locator("#uk-status")).toContainText("UNSUPPORTED");});
+test("foreign text stays visible while embedded numerals are spoken before Burmese IPA",async({page})=>{await page.goto("/");await page.locator("#source").fill("ABC 123");await expect(page.locator("#uk")).toContainText("ABC");await expect(page.locator("#uk")).not.toContainText("123");await expect(page.locator("#issues")).toContainText("Числові записи перед IPA-аналізом розгорнуто");});
 test("kinzi-containing syllable is withheld rather than guessed",async({page})=>{await page.goto("/");await page.locator("#source").fill("င်္ကာ");await expect(page.locator("#ipa")).toHaveText(/\?\?\?$/u);await expect(page.locator("#uk")).toContainText("???");await expect(page.locator("#uk-status")).toContainText("ANALYSIS_DEPENDENT");});
 test("unsupported palatal medial is withheld instead of guessed",async({page})=>{await page.goto("/");await page.locator("#source").fill("ကျား");await expect(page.locator("#ipa")).toHaveText(/\?\?\?$/u);await expect(page.locator("#uk")).toHaveText(/\?\?\?$/u);await expect(page.locator("#uk-status")).toContainText("ANALYSIS_DEPENDENT");});
 test("closed ော rime with an unsupported medial remains withheld",async({page})=>{await page.goto("/");await page.locator("#source").fill("ကျောင်း");await expect(page.locator("#ipa")).toHaveText(/\?\?\?$/u);await expect(page.locator("#uk")).toHaveText(/\?\?\?$/u);});
@@ -120,11 +120,13 @@ test("Burmese punctuation remains preserved around withheld words",async({page})
 
 test("unsupported medial/rime combinations do not leak debug IPA symbols",async({page})=>{await page.goto("/");await page.locator("#source").fill("ကျောင်း စိတ် ပိုက် ကိုက်");await expect(page.locator("#uk")).toContainText("???");await expect(page.locator("#uk")).not.toContainText("∅");});
 
-test("non-Myanmar runs are grouped instead of displayed one character at a time",async({page})=>{
+test("non-Myanmar runs remain grouped while embedded cardinals become Burmese syllables",async({page})=>{
   await page.goto("/");
   await page.locator("#source").fill("ABC 123 — Test #42");
-  await expect(page.locator("#syllables .syllable")).toHaveCount(1);
-  await expect(page.locator("#syllables .syllable").first()).toContainText("ABC 123 — Test #42");
+  await expect(page.locator("#syllables .syllable").first()).toContainText("ABC");
+  await expect(page.locator("#syllables .syllable")).toHaveCount(7);
+  await expect(page.locator("#uk")).not.toContainText("123");
+  await expect(page.locator("#issues")).toContainText("Числові записи перед IPA-аналізом розгорнуто");
 });
 
 test("မြန်မာ separates into syllable-like clusters without false unsupported-sign warnings",async({page})=>{
@@ -392,7 +394,8 @@ test("Myanmar digits and punctuation are preserved in both output modes",async({
   expect(romanized).not.toMatch(/[\u1000-\u103f\u104c-\u109f]/u);
   await page.locator("#mode-phonetic").click();
   await expect(page.locator("#uk")).toContainText("ABC");
-  await expect(page.locator("#uk")).toContainText("၁၂၃");
+  await expect(page.locator("#uk")).not.toContainText("၁၂၃");
+  await expect(page.locator("#issues")).toContainText("Числові записи перед IPA-аналізом розгорнуто");
   await expect(page.locator("#uk")).toContainText("။");
 });
 
@@ -429,6 +432,7 @@ test("browser preserves a multiline mixed-script message around unsupported Myan
   const sentence="ကာ\tABC-42\r\n၁၂၃၊။\u200b𑛐 😀 العربية ဂီ";
   // HTML textarea values canonicalize CRLF to LF; compare against that declared browser boundary.
   const browserValue=sentence.replace(/\r\n/gu,"\n").normalize("NFC");
+  const expandedBrowserValue=browserValue.replace("၁၂၃","တစ်ရာ့နှစ်ဆယ်သုံး");
   await page.goto("/");
   await page.locator("#source").fill(sentence);
   await expect(page.locator("#source")).toHaveValue(browserValue);
@@ -438,10 +442,11 @@ test("browser preserves a multiline mixed-script message around unsupported Myan
     const source = row.querySelector("strong");
     return source ? source.textContent.replace(/^\d+\s+/u, "") : row.textContent.split(" · ")[0];
   }).join(""));
-  expect(reconstructed).toBe(browserValue);
+  expect(reconstructed).toBe(expandedBrowserValue);
 
   await expect(page.locator("#uk")).toContainText("ABC-42");
-  await expect(page.locator("#uk")).toContainText("၁၂၃");
+  await expect(page.locator("#uk")).not.toContainText("၁၂၃");
+  await expect(page.locator("#issues")).toContainText("Числові записи перед IPA-аналізом розгорнуто");
   await expect(page.locator("#uk")).toContainText("???");
   await expect(page.locator("#uk")).toContainText("😀 العربية");
   await expect(page.locator("#uk-status")).toContainText("UNSUPPORTED");
@@ -738,4 +743,18 @@ test("Unicode-only vowel evidence remains C rather than being promoted to B",asy
   await expect(page.locator("#uk")).toHaveText(/\?\?\?$/u);
   await expect(page.locator("#uk-status")).toContainText("доказовий рівень: C");
   await expect(page.locator("#hybrid-candidate-preview-list .candidate-preview-value").first()).toHaveText("кі");
+});
+
+test("standalone Myanmar numerals are expanded before browser IPA analysis",async({page})=>{
+  await page.goto("/");
+  await page.locator("#source").fill("၁၁");
+  await expect(page.locator("#issues")).toContainText("Числові записи перед IPA-аналізом розгорнуто: ၁၁ → ဆယ့်တစ်");
+  await expect(page.locator("#ipa")).not.toHaveText("၁၁");
+  await expect(page.locator("#uk")).not.toHaveText("၁၁");
+});
+
+test("date-like numeric input is not guessed as a Burmese cardinal",async({page})=>{
+  await page.goto("/");
+  await page.locator("#source").fill("၂၀၂၆-၁၂-၁၅");
+  await expect(page.locator("#issues")).toContainText("Числові записи потребують контексту або виправлення");
 });

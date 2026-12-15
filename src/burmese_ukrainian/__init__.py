@@ -1,5 +1,6 @@
 """Burmese → Ukrainian phonetic-graphemic correspondence system."""
 from .parser import parse_burmese, normalize_burmese, segment_graphemes, segment_syllables
+from .numeric import NumericContextRequired, spellout_cardinal, expand_numeric_tokens
 from .ipa import to_ipa
 from .phonology import load_phonology_registry, phonologize_syllable
 from .ukrainian import ipa_to_ukrainian
@@ -13,6 +14,7 @@ from .hybrid import (
 
 __all__ = [
     "parse_burmese", "normalize_burmese", "segment_graphemes",
+    "spellout_cardinal", "expand_numeric_tokens", "NumericContextRequired",
     "segment_syllables", "to_ipa", "load_phonology_registry",
     "phonologize_syllable", "ipa_to_ukrainian",
     "practical_from_ipa", "rank_ukrainian_candidates", "transcribe_ipa",
