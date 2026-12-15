@@ -202,6 +202,25 @@ def phonologize_syllable(
         ("လ", ("medial_ha",)): ("ɬ", "MEDIAL_HA_VOICELESS_LATERAL", "U+101C U+103E", "Consonant sounds to characters; onset လှ /ɬ/"),
     }
     ha_fusion = ha_fusion_candidates.get((onset or "", tuple(medial_ids)))
+    velar_palatalization_candidates = {
+        ("က", ("medial_ya",)): ("tɕ", "U+1000 U+103B", "Onsets > Medial YA and RA; ကျောင်း /tɕ/"),
+        ("က", ("medial_ra",)): ("tɕ", "U+1000 U+103C", "Onsets > Medial YA and RA; ကြက် /tɕ/"),
+        ("ခ", ("medial_ya",)): ("tɕʰ", "U+1001 U+103B", "Onsets > Medial YA and RA; ချ /tɕʰ/"),
+        ("ခ", ("medial_ra",)): ("tɕʰ", "U+1001 U+103C", "Onsets > Medial YA and RA; ခြ /tɕʰ/"),
+        ("ဂ", ("medial_ya",)): ("dʑ", "U+1002 U+103B", "Onsets > Medial YA and RA; ဂျပန် /dʑ/"),
+        ("ဂ", ("medial_ra",)): ("dʑ", "U+1002 U+103C", "Onsets > Medial YA and RA; ဂြ /dʑ/"),
+        ("င", ("medial_ra",)): ("ɲ", "U+1004 U+103C", "Onsets > Medial YA and RA; ငြ /ɲ/"),
+    }
+    velar_palatalization = velar_palatalization_candidates.get((onset or "", tuple(medial_ids)))
+    velar_candidate = (
+        velar_palatalization is not None
+        and provisional_onset_ipa is not None
+        and len(provisional_vowel_ipa) == 1
+        and not syllable.get("conjunct")
+        and not syllable.get("kinzi")
+        and not syllable.get("coda")
+        and set(blocking).issubset({"medial", "onset_realization", "vowel_realization", "prosody"})
+    )
     fusion_candidate = (
         ha_fusion is not None
         and provisional_onset_ipa is not None
@@ -236,6 +255,18 @@ def phonologize_syllable(
         }, *vowel_segments]
         provisional_ipa = ha_fusion[0] + provisional_vowel_ipa[0]
         rule_ids.append(ha_fusion[1])
+    elif velar_candidate:
+        vowel_segments = [item for item in provisional_segments if item["kind"] == "vowel"]
+        provisional_segments[:] = [{
+            "kind": "onset_fusion",
+            "source": velar_palatalization[1],
+            "ipa": velar_palatalization[0],
+            "status": "analysis_dependent",
+            "evidence": ["ISHIDA2026"],
+            "source_locator": velar_palatalization[2],
+        }, *vowel_segments]
+        provisional_ipa = velar_palatalization[0] + provisional_vowel_ipa[0]
+        rule_ids.append("MEDIAL_YA_RA_VELAR_PALATALIZATION")
     elif medial_candidate:
         provisional_segments.insert(1, {
             "kind": "medial",
