@@ -118,8 +118,13 @@ test("exact Ishida velar YA/RA pairs expose provisional onset fusions only", () 
     assert.equal(result.provisional_segments[0].ipa, expected.slice(0, -1));
     assert.deepEqual(result.provisional_segments[0].evidence, ["ISHIDA2026"]);
   }
-  for (const [onset, medial] of [["ပ", "ှ"], ["က", "ှ"], ["ပ", "ျ"]]) {
-    const result = phonologizeSyllable({ ...established, raw: onset + medial + "ီ", onset, medials: [medial], vowels: ["ီ"] });
+  const withheld = [
+    { raw: "ပှီ", onset: "ပ", medials: ["ှ"], vowels: ["ီ"] },
+    { raw: "ကှီ", onset: "က", medials: ["ှ"], vowels: ["ီ"] },
+    { raw: "ပျွီ", onset: "ပ", medials: ["ျ", "ွ"], vowels: ["ီ"] },
+  ];
+  for (const item of withheld) {
+    const result = phonologizeSyllable({ ...established, ...item });
     assert.equal(result.ipa, null);
     assert.equal(result.provisional_ipa, undefined);
   }
