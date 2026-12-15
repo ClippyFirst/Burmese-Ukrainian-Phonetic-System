@@ -957,3 +957,13 @@ Keep orthographic syllabification, lexical identity, phonemic segmental represen
 An Undermind follow-up search reviewed the available metadata for Watkins (2001), Oo et al. (2020), Thura et al. (2016), and related Burmese phonetics/pronunciation-resource leads. The returned records did not expose additional item-level orthography–IPA pairs with exact page/entry locators, transcription conventions, source-profile information and reuse rights sufficient for a new tier-B fixture. No new B candidates were added from those leads. This is a limitation of the available search records/metadata, not proof that no qualifying source exists; the next acceptance step is direct source-page/full-text inspection plus exact item and rights verification.
 
 The existing four B examples remain the only source-located provisional segmental examples in this release. The research does not create an independent gold corpus or accuracy estimate.
+
+
+## Runtime follow-up — bounded medial-WA contexts — 2026-12-15
+
+The Ishida 2026 descriptive patterns for U+103D are now represented as two provisional, non-canonical candidates in the Python and browser phonology stages:
+
+- open syllable + one explicit dependent vowel sign → medial /w/ glide (example သွား);
+- closed syllable + no dependent vowel sign + written base+asat coda → /ʊ/ nucleus (example နွမ်း).
+
+The implementation does not generalize to arbitrary medial-WA sequences, multiple medials, conjuncts, kinzi, or a coda-bearing explicit-vowel syllable. For the closed pattern, only /ʊ/ is exposed; the coda remains unresolved. Both paths retain ISHIDA2026 provenance, remain PROVISIONAL_SEGMENTAL_ONLY, and do not create canonical IPA, tone, phonation, quantity, or accuracy claims. The source claim is registered as CLM-MED-WA-001; rule-level records and Python/browser negative controls are added. This bounded diagnostic implementation does not complete the Yangon medial × rime × prosody matrix.
