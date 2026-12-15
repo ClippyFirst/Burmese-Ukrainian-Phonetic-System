@@ -23,3 +23,16 @@ test("Burmese browser mixed-token expansion preserves source spans and protects 
   });
   assert.equal(expandBurmeseNumericTokens("၂၀၂၆-၁၂-၁၅").text,"၂၀၂၆-၁၂-၁၅");
 });
+
+
+test("Burmese browser spellout follows every pinned CLDR place-value boundary",()=>{
+  const cases={
+    "10":"ဆယ်", "11":"ဆယ့်တစ်", "19":"ဆယ့်ကိုး", "20":"နှစ်ဆယ်",
+    "21":"နှစ်ဆယ်တစ်", "30":"သုံးဆယ်", "99":"ကိုးဆယ်ကိုး",
+    "100":"တစ်ရာ", "101":"တစ်ရာ့တစ်", "999":"ကိုးရာ့ကိုးဆယ်ကိုး",
+    "1000":"တစ်ထောင်", "1001":"တစ်ထောင့်တစ်", "10000":"တစ်သောင်း",
+    "100000":"တစ်သိန်း", "1000000":"တစ်သန်း", "10000000":"တစ်ကုဋေ",
+    "100000000000000":"တစ်ကောဋိ"
+  };
+  for (const [source,expected] of Object.entries(cases)) assert.equal(spelloutBurmeseCardinal(source),expected,source);
+});
