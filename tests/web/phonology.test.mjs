@@ -80,3 +80,27 @@ test("browser phonology carries exact Green 2005 locators for source-attested CV
     assert.ok(result.unresolved_features.includes("tone"), item.raw);
   }
 });
+
+
+test("non-velar YA/RA expose a source-backed provisional /j/ segment, never canonical IPA", () => {
+  for (const medial of ["ျ", "ြ"]) {
+    const result = phonologizeSyllable({ ...established, raw: "ပ" + medial + "ီ", onset: "ပ", medials: [medial], vowels: ["ီ"] });
+    assert.equal(result.status, "NOT_ESTABLISHED");
+    assert.equal(result.ipa, null);
+    assert.equal(result.provisional_ipa, "pji");
+    assert.equal(result.provisional_status, "PROVISIONAL_SEGMENTAL_ONLY");
+    assert.deepEqual(result.rule_ids, ["MEDIAL_YA_RA_DEFAULT_J"]);
+    const segment = result.provisional_segments.find(item => item.kind === "medial");
+    assert.equal(segment.ipa, "j");
+    assert.equal(segment.status, "analysis_dependent");
+    assert.deepEqual(segment.evidence, ["ISHIDA2026"]);
+  }
+});
+
+test("velar YA/RA and WA/HA medials do not receive the default /j/ candidate", () => {
+  for (const [onset, medial] of [["က", "ျ"], ["က", "ြ"], ["ပ", "ွ"], ["ပ", "ှ"]]) {
+    const result = phonologizeSyllable({ ...established, raw: onset + medial + "ီ", onset, medials: [medial], vowels: ["ီ"] });
+    assert.equal(result.ipa, null);
+    assert.equal(result.provisional_ipa, undefined);
+  }
+});

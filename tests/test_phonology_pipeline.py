@@ -141,3 +141,27 @@ def test_wiktionary_sa_lexical_ipa_is_adaptable_but_not_generalized_as_b():
     assert rendered["unsupported"] is None
     assert any(item["kind"] == "tone" for item in rendered["prosody"])
 
+
+
+def test_non_velar_ya_ra_medials_expose_only_source_backed_provisional_segmental_ipa():
+    for source, medial in (("ပျီ", "medial_ya"), ("ပြီ", "medial_ra")):
+        syllable = to_ipa(source)["syllables"][0]
+        phonology = syllable["phonology"]
+        assert syllable["ipa"] is None
+        assert phonology["status"] == "NOT_ESTABLISHED"
+        assert phonology["provisional_ipa"] == ("pji" if medial == "medial_ya" else "pji")
+        assert phonology["provisional_status"] == "PROVISIONAL_SEGMENTAL_ONLY"
+        medial_segment = next(item for item in phonology["provisional_segments"] if item["kind"] == "medial")
+        assert medial_segment["source"] == medial
+        assert medial_segment["ipa"] == "j"
+        assert medial_segment["status"] == "analysis_dependent"
+        assert medial_segment["evidence"] == ["ISHIDA2026"]
+        assert phonology["rule_ids"] == ["MEDIAL_YA_RA_DEFAULT_J"]
+        assert "medial" in phonology["unresolved_features"]
+
+
+def test_velar_ya_ra_and_wa_ha_medials_remain_withheld_without_context_rule():
+    for source in ("ကျီ", "ကြီ", "ကွီ", "ကှီ", "ပျွီ"):
+        phonology = to_ipa(source)["syllables"][0]["phonology"]
+        assert phonology["ipa"] is None
+        assert "provisional_ipa" not in phonology

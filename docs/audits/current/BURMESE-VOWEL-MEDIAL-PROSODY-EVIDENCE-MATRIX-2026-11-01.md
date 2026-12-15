@@ -209,3 +209,8 @@ New source records and source claims were added for Gruber 2011, Tian 2018 and D
 - Dellwo & Jenny's standard/southern comparison: different weighting of voice-quality and F0 cues across 10+10 speakers, from a conference abstract only.
 
 These findings strengthen the requirement to keep lexical tone, phonation, duration, grammatical tone and dialect profile separate. They do not supply a redistributable pronunciation lexicon or authorize a runtime tone decoder.
+
+
+## Runtime update — bounded YA/RA provisional candidate — 2026-12-15
+
+The Python and browser phonology stages now expose a separate provisional segmental candidate for a single U+103B YA or U+103C RA medial in a non-velar onset context with one recognized vowel sign, provided no conjunct, kinzi or coda is present. The candidate is onset + /j/ + vowel, carries MEDIAL_YA_RA_DEFAULT_J and ISHIDA2026 provenance, and remains PROVISIONAL_SEGMENTAL_ONLY; canonical IPA stays null and medial remains unresolved. Velar contexts are excluded because the source reports context-conditioned palatalization; WA/HA and multi-medial combinations remain withheld. This is a bounded diagnostic preview, not a full Yangon medial rule or accuracy claim. Regression tests were added for Python and browser behavior; exact-head CI is pending.
