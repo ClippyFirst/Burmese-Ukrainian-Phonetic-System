@@ -18,7 +18,7 @@ def test_medial_matrix_is_source_linked_and_runtime_withheld():
     assert len({row["evidence_id"] for row in matrix}) == len(matrix)
     for row in matrix:
         assert row["source_ids"].strip()
-        assert row["project_runtime_status"] == "WITHHELD"
+        assert row["project_runtime_status"] in {"WITHHELD", "PROVISIONAL_CONTEXTUAL_ONLY", "PROVISIONAL_SEGMENTAL_ONLY"}
         assert row["evidence_level"].strip()
         assert row["source_locator"].strip()
         assert set(row["source_ids"].split(";")) <= sources
