@@ -4165,3 +4165,14 @@ This section supersedes the earlier closeout sentence saying that no runtime cod
 - Coda-bearing, conjunct/kinzi, unlisted and other medial combinations remain withheld. No Cartesian expansion or default /j/ fallback is applied to velar contexts.
 - Added seven evidence-matrix rows and Python/browser positive and negative regression tests. Exact-head CI is required before DONE_VERIFIED.
 - Source: https://r12a.github.io/scripts/mymr/my.html (Onsets; Medial YA and RA; Consonant sounds to characters).
+
+
+## Current-main closeout — 2026-12-15 (follow-up)
+
+- Current main: `ca498a086a50cda12874f1bb68149c1dbb8f292f` (PR #221 merged).
+- Exact PR-head checks: Python/Node/browser tests and pinned Google Burmese WFST/OpenFst build all SUCCESS on PR head `6963c7f7ec4cfe6b523c73b95f5d535d3a23080c`.
+- Exact post-merge main: tests [49617766052 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49617766052); Pages deploy/model build [49617766063 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49617766063).
+- **DONE_VERIFIED:** bounded velar YA/RA candidates are registered, source-linked and mirrored in Python/browser with positive and negative regressions; canonical IPA remains null and the target adapter cannot promote provisional hints to established phonology.
+- **PARTIAL:** full medial × onset × rime × tone/phonation/prosody coverage, connected speech, and profile-specific realization remain incomplete. Exact source-list candidates do not license a productive Cartesian rule.
+- **DEFERRED / OUT OF SCOPE:** independent IPA gold and audio adjudication. Gold remains empty; no empirical accuracy claim.
+- Readiness: engineering-verified research prototype, not linguistically release-ready.
