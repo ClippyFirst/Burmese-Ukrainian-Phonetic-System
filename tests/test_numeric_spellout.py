@@ -1,0 +1,31 @@
+import pytest
+
+from burmese_ukrainian.numeric import spellout_cardinal, NumericContextRequired
+
+
+def test_myanmar_and_ascii_digits_share_cardinal_rules():
+    assert spellout_cardinal("၁၁") == "ဆယ့်တစ်"
+    assert spellout_cardinal("11") == "ဆယ့်တစ်"
+
+
+def test_place_value_composition():
+    assert spellout_cardinal("၂၀၂၆") == "နှစ်ထောင်နှစ်ဆယ်ခြောက်"
+    assert spellout_cardinal("၁၀၀၁") == "တစ်ထောင့်တစ်"
+
+
+def test_decimal_digits_are_spelled_individually_after_decimal_marker():
+    assert spellout_cardinal("၁.၀၅") == "တစ်ဒသမသုညငါး"
+
+
+def test_negative_number_uses_locale_word():
+    assert spellout_cardinal("-၁၂") == "အနုတ်ဆယ့်နှစ်"
+
+
+def test_date_like_token_requires_context_instead_of_guessing_cardinal():
+    with pytest.raises(NumericContextRequired):
+        spellout_cardinal("၂၀၂၆-၁၂-၁၅")
+
+
+def test_invalid_grouping_is_rejected():
+    with pytest.raises(ValueError):
+        spellout_cardinal("12,34")
