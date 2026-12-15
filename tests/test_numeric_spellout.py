@@ -3,6 +3,19 @@ import pytest
 from burmese_ukrainian import to_ipa, spellout_cardinal, NumericContextRequired
 
 
+def test_all_ten_myanmar_digit_graphemes_have_spellout_forms():
+    expected = ["သုည", "တစ်", "နှစ်", "သုံး", "လေး", "ငါး", "ခြောက်", "ခုနှစ်", "ရှစ်", "ကိုး"]
+    assert [spellout_cardinal(str(i)) for i in range(10)] == expected
+    native = "".join(chr(0x1040 + i) for i in range(10))
+    assert [spellout_cardinal(ch) for ch in native] == expected
+
+
+def test_foreign_or_mixed_digit_scripts_are_not_silently_reinterpreted():
+    for token in ("١٢", "1၁", "²"):
+        with pytest.raises(NumericContextRequired):
+            spellout_cardinal(token)
+
+
 def test_myanmar_and_ascii_digits_share_cardinal_rules():
     assert spellout_cardinal("၁၁") == "ဆယ့်တစ်"
     assert spellout_cardinal("11") == "ဆယ့်တစ်"
