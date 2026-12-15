@@ -189,14 +189,21 @@ def phonologize_syllable(
     # promote it to canonical IPA or apply it to velar/WA/HA/multi-medial cases.
     medials = syllable.get("medials") or []
     medial_ids = [item.get("id") for item in medials if isinstance(item, dict)]
-    fusion_source = None
-    if onset == "ရ" and medial_ids == ["medial_ha"]:
-        fusion_source = "U+101B U+103E"
-    elif onset == "လ" and medial_ids == ["medial_ya", "medial_ha"]:
-        fusion_source = "U+101C U+103B U+103E"
+    ha_fusion_candidates = {
+        ("ရ", ("medial_ha",)): ("ʃ", "MEDIAL_HA_SIBILANT_FUSION", "U+101B U+103E", "Consonant sounds to characters; onset ရှ /ʃ/"),
+        ("ယ", ("medial_ha",)): ("ʃ", "MEDIAL_HA_SIBILANT_FUSION", "U+101A U+103E", "Consonant sounds to characters; onset ယှ /ʃ/"),
+        ("သ", ("medial_ya", "medial_ha")): ("ʃ", "MEDIAL_HA_SIBILANT_FUSION", "U+101E U+103B U+103E", "Consonant sounds to characters; onset သျှ /ʃ/"),
+        ("လ", ("medial_ya", "medial_ha")): ("ʃ", "MEDIAL_HA_SIBILANT_FUSION", "U+101C U+103B U+103E", "Consonant sounds to characters; onset လျှ /ʃ/; open-syllable-only candidate"),
+        ("မ", ("medial_ha",)): ("m̥", "MEDIAL_HA_VOICELESS_SONORANT", "U+1019 U+103E", "Aspirated consonants; onset မှ /m̥/"),
+        ("န", ("medial_ha",)): ("n̥", "MEDIAL_HA_VOICELESS_SONORANT", "U+1014 U+103E", "Aspirated consonants; onset နှ /n̥/"),
+        ("ည", ("medial_ha",)): ("ɲ̥", "MEDIAL_HA_VOICELESS_SONORANT", "U+100A U+103E", "Aspirated consonants; onset ညှ /ɲ̥/"),
+        ("င", ("medial_ha",)): ("ŋ̊", "MEDIAL_HA_VOICELESS_SONORANT", "U+1004 U+103E", "Aspirated consonants; onset ငှ /ŋ̊/"),
+        ("ဝ", ("medial_ha",)): ("ʍ", "MEDIAL_HA_VOICELESS_APPROXIMANT", "U+101D U+103E", "Consonant sounds to characters; onset ဝှ /ʍ/"),
+        ("လ", ("medial_ha",)): ("ɬ", "MEDIAL_HA_VOICELESS_LATERAL", "U+101C U+103E", "Consonant sounds to characters; onset လှ /ɬ/"),
+    }
+    ha_fusion = ha_fusion_candidates.get((onset or "", tuple(medial_ids)))
     fusion_candidate = (
-        fusion_source is not None
-        and len(medials) in {1, 2}
+        ha_fusion is not None
         and provisional_onset_ipa is not None
         and len(provisional_vowel_ipa) == 1
         and not syllable.get("conjunct")
@@ -221,14 +228,14 @@ def phonologize_syllable(
         vowel_segments = [item for item in provisional_segments if item["kind"] == "vowel"]
         provisional_segments[:] = [{
             "kind": "onset_fusion",
-            "source": fusion_source,
-            "ipa": "ʃ",
+            "source": ha_fusion[2],
+            "ipa": ha_fusion[0],
             "status": "analysis_dependent",
             "evidence": ["ISHIDA2026"],
-            "source_locator": "Medial HA; exact sibilant outcomes; source examples ရှိတယ် and လျှ",
+            "source_locator": ha_fusion[3],
         }, *vowel_segments]
-        provisional_ipa = "ʃ" + provisional_vowel_ipa[0]
-        rule_ids.append("MEDIAL_HA_SIBILANT_FUSION")
+        provisional_ipa = ha_fusion[0] + provisional_vowel_ipa[0]
+        rule_ids.append(ha_fusion[1])
     elif medial_candidate:
         provisional_segments.insert(1, {
             "kind": "medial",
