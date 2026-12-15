@@ -4112,3 +4112,12 @@ This section supersedes the earlier closeout sentence saying that no runtime cod
 - **Evidence scope:** Ishida 2026 describes YA/RA as normally /j/ and documents palatalized outcomes in velar contexts. This implementation deliberately excludes those contexts rather than guessing their outputs. It does not implement WA/HA or tone/phonation/quantity.
 - **Verification:** added Python pipeline and browser phonology regression tests, including non-velar YA/RA candidate parity and explicit withholding for velar YA/RA and WA/HA. Exact-head CI is pending; keep this item PARTIAL until all required jobs pass.
 - **Status:** bounded source-backed provisional preview — PARTIAL pending CI; full medial × onset × rime × prosody matrix remains PARTIAL. Independent audio/IPA adjudication remains DEFERRED / OUT OF SCOPE per owner instruction.
+
+
+## Exact medial-HA sibilant-fusion previews — 2026-12-15
+
+- Added two source-bounded provisional onset-fusion candidates from Ishida 2026: U+101B + U+103E (ရ + HA) → /ʃ/ and U+101C + U+103B + U+103E (လ + YA + HA) → /ʃ/.
+- The rule is registered as MEDIAL_HA_SIBILANT_FUSION with source ISHIDA2026, claim CLM-MED-H-001, and a source locator. Python and browser phonology produce onset_fusion + vowel segments only as PROVISIONAL_SEGMENTAL_ONLY; canonical IPA remains null and medial remains unresolved.
+- No general U+103E → /h/ or /ʃ/ mapping is introduced. Other onsets, medial orders, WA/HA combinations, codas, conjuncts and kinzi remain withheld.
+- Regression tests cover both exact sequences and negative controls. Exact-head CI is pending; classify PARTIAL until Python, browser, registry and post-merge checks pass.
+- Full medial × onset × rime × tone coverage remains PARTIAL; no tone/phonation/quantity claim or IPA-accuracy claim is made. Independent adjudication remains DEFERRED / OUT OF SCOPE.
