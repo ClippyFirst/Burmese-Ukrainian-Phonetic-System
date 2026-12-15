@@ -1,6 +1,7 @@
 from .parser import parse_burmese
 from .phonology import load_phonology_registry, phonologize_syllable
-from .unicode import BASE_CONSONANTS, KINZI, MEDIALS, SPECIAL, VOWEL_SIGNS
+from .unicode import BASE_CONSONANTS, KINZI, MEDIALS, SPECIAL, VOWEL_SIGNS, normalize_burmese
+from .numeric import NumericContextRequired, spellout_cardinal
 
 
 # Compatibility views are derived from the canonical CSV registries. The
@@ -61,6 +62,42 @@ def _standalone_bare_consonant_indices(syllables: list[dict]) -> set[int]:
 
 
 def to_ipa(text: str, registry=None) -> dict:
+    normalized = normalize_burmese(text)
+    if normalized and any(ch.isdecimal() for ch in normalized) and all(
+        ch.isdecimal() or ch in ".,-" for ch in normalized
+    ):
+        try:
+            spoken_form = spellout_cardinal(normalized)
+        except NumericContextRequired as exc:
+            return {
+                "input": text, "normalized": normalized, "graphemes": [],
+                "syllables": [], "status": "contains_uncertainty_or_invalid_input",
+                "ipa": "?", "numeric_expansion": {
+                    "status": "CONTEXT_REQUIRED", "source": normalized,
+                    "reason": str(exc), "ruleset": "CLDR-RBNF-my",
+                    "cldr_revision": "dcd3a6bf709b98824148aac44e2417e3fc12ce94",
+                },
+            }
+        except ValueError as exc:
+            return {
+                "input": text, "normalized": normalized, "graphemes": [],
+                "syllables": [], "status": "contains_uncertainty_or_invalid_input",
+                "ipa": "?", "numeric_expansion": {
+                    "status": "INVALID", "source": normalized,
+                    "reason": str(exc), "ruleset": "CLDR-RBNF-my",
+                    "cldr_revision": "dcd3a6bf709b98824148aac44e2417e3fc12ce94",
+                },
+            }
+        result = to_ipa(spoken_form, registry=registry)
+        result["input"] = text
+        result["normalized"] = normalized
+        result["numeric_expansion"] = {
+            "status": "EXPANDED", "source": normalized,
+            "spoken_form": spoken_form, "ruleset": "CLDR-RBNF-my",
+            "cldr_revision": "dcd3a6bf709b98824148aac44e2417e3fc12ce94",
+        }
+        return result
+
     result = parse_burmese(text)
     bare_isolated = _standalone_bare_consonant_indices(result["syllables"])
     for index, syllable in enumerate(result["syllables"]):
