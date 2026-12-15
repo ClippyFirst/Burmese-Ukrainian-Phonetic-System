@@ -4,7 +4,7 @@
 
 ## Supported behavior
 
-`burmese_ukrainian.spellout_cardinal()` expands a single unambiguous cardinal token written with Myanmar digits U+1040–U+1049 or ASCII digits. It supports integers, decimal fractions whose fractional tail is rendered as a cardinal, following the locale's CLDR `>>` rule (so leading zeros in the fractional tail are not preserved), negative values, and correctly grouped thousands. `burmese_ukrainian.to_ipa()` routes numeric-only input through the spellout and then the ordinary Burmese structural analysis → phonology → typed IPA pipeline. The returned dictionary preserves the original input and a `numeric_expansion` record with the spoken Burmese form, ruleset and pinned source revision.
+`burmese_ukrainian.spellout_cardinal()` expands unambiguous standalone cardinal tokens, including tokens embedded in mixed text when separated from letters by punctuation or whitespace written with Myanmar digits U+1040–U+1049 or ASCII digits. It supports integers, decimal fractions whose fractional tail is rendered as a cardinal, following the locale's CLDR `>>` rule (so leading zeros in the fractional tail are not preserved), negative values, and correctly grouped thousands. `burmese_ukrainian.to_ipa()` routes numeric-only input through the spellout and then the ordinary Burmese structural analysis → phonology → typed IPA pipeline. The returned dictionary preserves the original input and a `numeric_expansion` record with source spans, spoken Burmese forms, ruleset and pinned source revision. The browser runtime uses the same rules; its source offsets are marked as UTF-16 code units.
 
 ## Evidence and data provenance
 
@@ -12,7 +12,7 @@ The number-spelling rules are taken from Unicode CLDR Rule-Based Number Formatti
 
 ## Deliberate non-guesses
 
-Date/time/range/identifier-like forms (for example `၂၀၂၆-၁၂-၁၅`) are marked `CONTEXT_REQUIRED` rather than read as cardinals. Currency, percentages, ordinals, telephone numbers, and mixed text containing numbers are not yet normalized automatically. A spellout result does not establish the IPA of a Burmese syllable whose medial, coda, tone, phonation or profile realization remains unresolved.
+Date/time/range/identifier-like forms (for example `၂၀၂၆-၁၂-၁၅`) are marked `CONTEXT_REQUIRED` rather than read as cardinals. Currency, percentages, ordinals, telephone numbers, and alphanumeric identifiers or numbers attached to words (for example `ABC-123` or `word123`) are not expanded automatically. A spellout result does not establish the IPA of a Burmese syllable whose medial, coda, tone, phonation or profile realization remains unresolved.
 
 ## IPA limitations
 
@@ -20,7 +20,7 @@ Spellout produces Burmese orthography, not IPA. The spoken form then enters the 
 
 ## Next acceptance work
 
-- Expand numeric tokens embedded in ordinary Burmese phrases while preserving source spans.
+- Add explicit modes for dates, times, currency, percentages, ordinals, and digit-by-digit identifiers; align Python code-point offsets with browser UTF-16 offsets.
 - Add explicit date, time, currency, percentage, ordinal and digit-by-digit identifier modes.
 - Exhaustively test Myanmar and ASCII digit graphemes, decimal/grouping/sign boundaries and malformed forms.
 - Complete independently sourced medial/rime/tone/phonation coverage separately from numeric spellout.
