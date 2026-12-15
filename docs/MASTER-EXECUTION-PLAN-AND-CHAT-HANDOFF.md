@@ -4176,3 +4176,14 @@ This section supersedes the earlier closeout sentence saying that no runtime cod
 - **PARTIAL:** full medial × onset × rime × tone/phonation/prosody coverage, connected speech, and profile-specific realization remain incomplete. Exact source-list candidates do not license a productive Cartesian rule.
 - **DEFERRED / OUT OF SCOPE:** independent IPA gold and audio adjudication. Gold remains empty; no empirical accuracy claim.
 - Readiness: engineering-verified research prototype, not linguistically release-ready.
+
+
+## Current-main closeout after completion-register merge — 2026-12-15
+
+- Current main: `51c92f96f92b363b37aec14895956c22f9b8b8f4` (PR #223 merged; completion register now records `BUR-MED-YR-001` as DONE_VERIFIED and independent gold/audio adjudication as DEFERRED / OUT OF SCOPE).
+- Exact PR #221 head checks passed: Python/Node/browser tests and pinned Google Burmese WFST/OpenFst build. Post-merge main checks after PR #221 passed tests and Pages/WFST build. Exact PR #223 documentation checks: tests and build SUCCESS; a duplicate earlier workflow attempt was still finishing its Playwright install, but the successful exact-head checks were sufficient for merge.
+- Post-merge main test run [49622586908 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49622586908). Pages deployment [49622586927](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49622586927) was still in progress when this note was prepared.
+- **DONE_VERIFIED:** bounded YA/RA candidates and provenance; Python/browser parity; positive/negative regressions; updated completion register.
+- **PARTIAL:** full medial × onset × rime × tone/phonation/prosody coverage and profile-specific realization remain incomplete.
+- **DEFERRED / OUT OF SCOPE:** independent IPA gold/audio adjudication. Gold remains empty; no empirical accuracy claim.
+- Readiness: engineering-verified partial research prototype, not linguistically release-ready.
