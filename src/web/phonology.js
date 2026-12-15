@@ -165,6 +165,37 @@ export function phonologizeSyllable(syllable) {
     ruleIds.push("MEDIAL_YA_RA_DEFAULT_J");
   }
 
+  const medialWaCandidate = medials.length === 1 && medialIds[0] === "medial_wa";
+  const waOpenGlideCandidate = medialWaCandidate
+    && provisionalOnsetIpa && provisionalVowelIpa.length === 1
+    && !syllable.coda && !syllable.asat
+    && !syllable.conjunct?.length
+    && !syllable.kinzi && !syllable.kinziCoda
+    && blocking.every(feature => ["medial", "onset_realization", "vowel_realization", "prosody"].includes(feature));
+  const waClosedInherentCandidate = medialWaCandidate
+    && provisionalOnsetIpa && vowelSigns.length === 0
+    && typeof syllable.coda === "string" && Boolean(syllable.asat)
+    && !syllable.conjunct?.length
+    && !syllable.kinzi && !syllable.kinziCoda
+    && blocking.every(feature => ["medial", "coda", "inherent_vowel", "onset_realization", "prosody"].includes(feature));
+  if (!fusionCandidate && !medialCandidate && waOpenGlideCandidate) {
+    provisionalSegments.splice(1, 0, {
+      kind: "medial", source: "medial_wa", ipa: "w", status: "analysis_dependent",
+      evidence: ["ISHIDA2026"],
+      source_locator: "Medial WA; w-glide realization; example သွား",
+    });
+    provisionalIpa = provisionalOnsetIpa + "w" + provisionalVowelIpa[0];
+    ruleIds.push("MEDIAL_WA_OPEN_W_GLIDE");
+  } else if (!fusionCandidate && !medialCandidate && waClosedInherentCandidate) {
+    provisionalSegments.splice(1, 0, {
+      kind: "vowel", source: "medial_wa", ipa: "ʊ", status: "analysis_dependent",
+      evidence: ["ISHIDA2026"],
+      source_locator: "Vowel sounds mapped to characters; closed syllable, medial WA without following vowel sign; example နွမ်း",
+    });
+    provisionalIpa = provisionalOnsetIpa + "ʊ";
+    ruleIds.push("MEDIAL_WA_CLOSED_INHERENT_U");
+  }
+
   const result = {
     status: ipa && blocking.length === 0 ? "SEGMENTAL_ONLY" : "NOT_ESTABLISHED",
     ipa: ipa && (blocking.length === 0 || partialInherent) ? ipa : null,
