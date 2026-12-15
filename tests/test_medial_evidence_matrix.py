@@ -252,3 +252,21 @@ def test_ishida_sibilant_fusion_rule_is_exact_and_source_linked():
     assert rule["status"] == "context_dependent"
     assert "exact onset + medial sequences" in rule["environment"]
     assert "no general U+103E mapping" in rule["scope"]
+
+
+def test_ishida_medial_wa_rules_are_source_linked_and_context_bounded():
+    sources = {row["source_id"] for row in rows("sources.csv")}
+    claims = {row["claim_id"] for row in rows("source_claims.csv")}
+    matrix = {row["evidence_id"]: row for row in rows("medial_evidence_matrix.csv")}
+    for evidence_id in ("MED-WA-OPEN-001", "MED-WA-CLOSED-001"):
+        assert matrix[evidence_id]["source_ids"] == "ISHIDA2026"
+        assert matrix[evidence_id]["project_runtime_status"] == "PROVISIONAL_SEGMENTAL_ONLY"
+    assert matrix["MED-WA-001"]["project_runtime_status"] == "PROVISIONAL_CONTEXTUAL_ONLY"
+    assert "not IPA gold" in matrix["MED-WA-001"]["notes"]
+    for rule_id in ("MEDIAL_WA_OPEN_W_GLIDE", "MEDIAL_WA_CLOSED_INHERENT_U"):
+        rule = next(row for row in rows("phonological_rules.csv") if row["rule_id"] == rule_id)
+        assert rule["source_id"] == "ISHIDA2026"
+        assert rule["claim_id"] == "CLM-MED-WA-001"
+        assert rule["status"] == "context_dependent"
+        assert rule["source_id"] in sources
+        assert rule["claim_id"] in claims
