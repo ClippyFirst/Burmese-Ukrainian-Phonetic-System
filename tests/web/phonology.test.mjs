@@ -104,3 +104,31 @@ test("velar YA/RA and WA/HA medials do not receive the default /j/ candidate", (
     assert.equal(result.provisional_ipa, undefined);
   }
 });
+
+
+test("the two documented HA sibilant fusions are provisional and source-backed", () => {
+  const cases = [
+    { raw: "ရှီ", onset: "ရ", medials: ["ှ"], source: "U+101B U+103E" },
+    { raw: "လျှီ", onset: "လ", medials: ["ျ", "ှ"], source: "U+101C U+103B U+103E" },
+  ];
+  for (const item of cases) {
+    const result = phonologizeSyllable({ ...established, ...item, vowels: ["ီ"] });
+    assert.equal(result.status, "NOT_ESTABLISHED");
+    assert.equal(result.ipa, null);
+    assert.equal(result.provisional_ipa, "ʃi");
+    assert.deepEqual(result.rule_ids, ["MEDIAL_HA_SIBILANT_FUSION"]);
+    const fusion = result.provisional_segments[0];
+    assert.equal(fusion.kind, "onset_fusion");
+    assert.equal(fusion.source, item.source);
+    assert.equal(fusion.ipa, "ʃ");
+    assert.deepEqual(fusion.evidence, ["ISHIDA2026"]);
+  }
+});
+
+test("HA sibilant fusion remains exact-sequence-only", () => {
+  for (const [onset, medials] of [["ပ", ["ှ"]], ["လ", ["ှ"]], ["ရ", ["ျ", "ှ"]], ["ရှ", ["ွ"]]]) {
+    const result = phonologizeSyllable({ ...established, raw: onset + medials.join("") + "ီ", onset, medials, vowels: ["ီ"] });
+    assert.equal(result.ipa, null);
+    assert.notEqual(result.rule_ids?.[0], "MEDIAL_HA_SIBILANT_FUSION");
+  }
+});

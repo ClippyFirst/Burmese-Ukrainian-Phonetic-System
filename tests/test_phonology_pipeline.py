@@ -165,3 +165,32 @@ def test_velar_ya_ra_and_wa_ha_medials_remain_withheld_without_context_rule():
         phonology = to_ipa(source)["syllables"][0]["phonology"]
         assert phonology["ipa"] is None
         assert "provisional_ipa" not in phonology
+
+
+def test_exact_ishida_sibilant_fusions_expose_provisional_onset_candidates_only():
+    cases = (
+        ("ရှီ", "U+101B U+103E"),
+        ("လျှီ", "U+101C U+103B U+103E"),
+    )
+    for source, source_sequence in cases:
+        syllable = to_ipa(source)["syllables"][0]
+        phonology = syllable["phonology"]
+        assert syllable["ipa"] is None
+        assert phonology["status"] == "NOT_ESTABLISHED"
+        assert phonology["provisional_ipa"] == "ʃi"
+        assert phonology["provisional_status"] == "PROVISIONAL_SEGMENTAL_ONLY"
+        fusion = phonology["provisional_segments"][0]
+        assert fusion["kind"] == "onset_fusion"
+        assert fusion["source"] == source_sequence
+        assert fusion["ipa"] == "ʃ"
+        assert fusion["status"] == "analysis_dependent"
+        assert fusion["evidence"] == ["ISHIDA2026"]
+        assert phonology["rule_ids"] == ["MEDIAL_HA_SIBILANT_FUSION"]
+        assert "medial" in phonology["unresolved_features"]
+
+
+def test_ha_sibilant_fusion_does_not_generalize_to_other_onsets_or_sequences():
+    for source in ("ပှီ", "လှီ", "ရျှီ", "ရှွီ"):
+        phonology = to_ipa(source)["syllables"][0]["phonology"]
+        assert phonology["ipa"] is None
+        assert phonology.get("rule_ids") != ["MEDIAL_HA_SIBILANT_FUSION"]

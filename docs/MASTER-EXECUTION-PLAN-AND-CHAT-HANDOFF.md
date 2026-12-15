@@ -4112,3 +4112,20 @@ This section supersedes the earlier closeout sentence saying that no runtime cod
 - **Evidence scope:** Ishida 2026 describes YA/RA as normally /j/ and documents palatalized outcomes in velar contexts. This implementation deliberately excludes those contexts rather than guessing their outputs. It does not implement WA/HA or tone/phonation/quantity.
 - **Verification:** added Python pipeline and browser phonology regression tests, including non-velar YA/RA candidate parity and explicit withholding for velar YA/RA and WA/HA. Exact-head CI is pending; keep this item PARTIAL until all required jobs pass.
 - **Status:** bounded source-backed provisional preview — PARTIAL pending CI; full medial × onset × rime × prosody matrix remains PARTIAL. Independent audio/IPA adjudication remains DEFERRED / OUT OF SCOPE per owner instruction.
+
+
+## Exact medial-HA sibilant-fusion previews — 2026-12-15
+
+- Added two source-bounded provisional onset-fusion candidates from Ishida 2026: U+101B + U+103E (ရ + HA) → /ʃ/ and U+101C + U+103B + U+103E (လ + YA + HA) → /ʃ/.
+- The rule is registered as MEDIAL_HA_SIBILANT_FUSION with source ISHIDA2026, claim CLM-MED-H-001, and a source locator. Python and browser phonology produce onset_fusion + vowel segments only as PROVISIONAL_SEGMENTAL_ONLY; canonical IPA remains null and medial remains unresolved.
+- No general U+103E → /h/ or /ʃ/ mapping is introduced. Other onsets, medial orders, WA/HA combinations, codas, conjuncts and kinzi remain withheld.
+- Regression tests cover both exact sequences and negative controls. Exact-head CI is pending; classify PARTIAL until Python, browser, registry and post-merge checks pass.
+- Full medial × onset × rime × tone coverage remains PARTIAL; no tone/phonation/quantity claim or IPA-accuracy claim is made. Independent adjudication remains DEFERRED / OUT OF SCOPE.
+
+
+## YA/RA provisional segmental candidate — post-merge verification — 2026-12-15
+
+- PR [#216](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/pull/216) merged as `8ccc0f09b3a2f012e1eef49634f91f8b79ab7893`.
+- Exact PR-head tests [49591462343 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49591462343) and Pages build [49591462311 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49591462311). Exact post-merge main tests [49592993166 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49592993166) and Pages build/deploy [49592993249 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49592993249).
+- **DONE_VERIFIED (bounded provisional behavior):** one YA or RA medial in a non-velar onset context with one recognized vowel sign produces a separately typed /j/ segment candidate. Canonical IPA remains null; the medial remains unresolved; the Ukrainian target adapter cannot treat it as established. Velar contexts, WA/HA, multiple medials, conjuncts, kinzi and codas remain withheld.
+- Full medial × onset × rime × prosody coverage remains PARTIAL. PR #217 separately adds two exact HA sibilant-fusion candidates and is pending exact-head CI.

@@ -189,6 +189,21 @@ def phonologize_syllable(
     # promote it to canonical IPA or apply it to velar/WA/HA/multi-medial cases.
     medials = syllable.get("medials") or []
     medial_ids = [item.get("id") for item in medials if isinstance(item, dict)]
+    fusion_source = None
+    if onset == "ရ" and medial_ids == ["medial_ha"]:
+        fusion_source = "U+101B U+103E"
+    elif onset == "လ" and medial_ids == ["medial_ya", "medial_ha"]:
+        fusion_source = "U+101C U+103B U+103E"
+    fusion_candidate = (
+        fusion_source is not None
+        and len(medials) in {1, 2}
+        and provisional_onset_ipa is not None
+        and len(provisional_vowel_ipa) == 1
+        and not syllable.get("conjunct")
+        and not syllable.get("kinzi")
+        and not syllable.get("coda")
+        and set(blocking).issubset({"medial", "onset_realization", "vowel_realization", "prosody"})
+    )
     medial_candidate = (
         len(medials) == 1
         and len(medial_ids) == 1
@@ -202,7 +217,19 @@ def phonologize_syllable(
         and not syllable.get("coda")
         and set(blocking).issubset({"medial", "onset_realization", "vowel_realization", "prosody"})
     )
-    if medial_candidate:
+    if fusion_candidate:
+        vowel_segments = [item for item in provisional_segments if item["kind"] == "vowel"]
+        provisional_segments[:] = [{
+            "kind": "onset_fusion",
+            "source": fusion_source,
+            "ipa": "ʃ",
+            "status": "analysis_dependent",
+            "evidence": ["ISHIDA2026"],
+            "source_locator": "Medial HA; exact sibilant outcomes; source examples ရှိတယ် and လျှ",
+        }, *vowel_segments]
+        provisional_ipa = "ʃ" + provisional_vowel_ipa[0]
+        rule_ids.append("MEDIAL_HA_SIBILANT_FUSION")
+    elif medial_candidate:
         provisional_segments.insert(1, {
             "kind": "medial",
             "source": medial_ids[0],

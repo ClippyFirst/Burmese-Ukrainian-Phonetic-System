@@ -122,6 +122,21 @@ export function phonologizeSyllable(syllable) {
   const medialId = medials.length === 1
     ? (typeof medials[0] === "string" ? ({ "ျ": "medial_ya", "ြ": "medial_ra" }[medials[0]]) : medials[0]?.id)
     : null;
+  const medialIds = medials.map(item => typeof item === "string"
+    ? ({ "ျ": "medial_ya", "ြ": "medial_ra", "ွ": "medial_wa", "ှ": "medial_ha" }[item])
+    : item?.id);
+  let fusionSource = null;
+  if (syllable.onset === "ရ" && medialIds.length === 1 && medialIds[0] === "medial_ha") {
+    fusionSource = "U+101B U+103E";
+  } else if (syllable.onset === "လ" && medialIds.join("|") === "medial_ya|medial_ha") {
+    fusionSource = "U+101C U+103B U+103E";
+  }
+  const fusionCandidate = Boolean(fusionSource)
+    && provisionalOnsetIpa && provisionalVowelIpa.length === 1
+    && !syllable.conjunct?.length
+    && !syllable.kinzi && !syllable.kinziCoda
+    && !syllable.coda && !syllable.asat
+    && blocking.every(feature => ["medial", "onset_realization", "vowel_realization", "prosody"].includes(feature));
   const medialCandidate = medials.length === 1
     && ["medial_ya", "medial_ra"].includes(medialId)
     && provisionalOnsetIpa
@@ -131,7 +146,16 @@ export function phonologizeSyllable(syllable) {
     && !syllable.kinzi && !syllable.kinziCoda
     && !syllable.coda && !syllable.asat
     && blocking.every(feature => ["medial", "onset_realization", "vowel_realization", "prosody"].includes(feature));
-  if (medialCandidate) {
+  if (fusionCandidate) {
+    const vowelSegments = provisionalSegments.filter(item => item.kind === "vowel");
+    provisionalSegments.splice(0, provisionalSegments.length, {
+      kind: "onset_fusion", source: fusionSource, ipa: "ʃ", status: "analysis_dependent",
+      evidence: ["ISHIDA2026"],
+      source_locator: "Medial HA; exact sibilant outcomes; source examples ရှိတယ် and လျှ",
+    }, ...vowelSegments);
+    provisionalIpa = "ʃ" + provisionalVowelIpa[0];
+    ruleIds.push("MEDIAL_HA_SIBILANT_FUSION");
+  } else if (medialCandidate) {
     provisionalSegments.splice(1, 0, {
       kind: "medial", source: medialId, ipa: "j", status: "analysis_dependent",
       evidence: ["ISHIDA2026"],
