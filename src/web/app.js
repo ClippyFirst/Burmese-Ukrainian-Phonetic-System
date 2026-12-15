@@ -261,7 +261,7 @@ function isStandaloneBareConsonant(segments,index){
 function convert(text){
   const normalized=normalize(text);
   let analysisText=normalized,numericExpansion=null;
-  if(/^[0-9\\u1040-\\u1049.,-]+$/u.test(normalized)&&[...normalized].some(ch=>/[0-9\\u1040-\\u1049]/u.test(ch))){
+  if(/^[0-9\u1040-\u1049.,-]+$/u.test(normalized)&&[...normalized].some(ch=>/[0-9\u1040-\u1049]/u.test(ch))){
     try{
       const spokenForm=spelloutBurmeseCardinal(normalized);
       analysisText=spokenForm;
