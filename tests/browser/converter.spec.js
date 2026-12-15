@@ -743,7 +743,7 @@ test("Unicode-only vowel evidence remains C rather than being promoted to B",asy
 test("standalone Myanmar numerals are expanded before browser IPA analysis",async({page})=>{
   await page.goto("/");
   await page.locator("#source").fill("၁၁");
-  await expect(page.locator("#issues")).toContainText("Числовий запис ၁၁ розгорнуто як ဆယ့်တစ်");
+  await expect(page.locator("#issues")).toContainText("Числові записи перед IPA-аналізом розгорнуто: ၁၁ → ဆယ့်တစ်");
   await expect(page.locator("#ipa")).not.toHaveText("၁၁");
   await expect(page.locator("#uk")).not.toHaveText("၁၁");
 });
@@ -751,5 +751,5 @@ test("standalone Myanmar numerals are expanded before browser IPA analysis",asyn
 test("date-like numeric input is not guessed as a Burmese cardinal",async({page})=>{
   await page.goto("/");
   await page.locator("#source").fill("၂၀၂၆-၁၂-၁၅");
-  await expect(page.locator("#issues")).toContainText("Числовий запис потребує контексту");
+  await expect(page.locator("#issues")).toContainText("Числові записи потребують контексту або виправлення");
 });
