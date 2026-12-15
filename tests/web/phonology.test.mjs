@@ -132,3 +132,40 @@ test("HA sibilant fusion remains exact-sequence-only", () => {
     assert.notEqual(result.rule_ids?.[0], "MEDIAL_HA_SIBILANT_FUSION");
   }
 });
+
+
+test("medial WA has separate open /w/ and closed inherent /ʊ/ candidates", () => {
+  const open = phonologizeSyllable({ ...established, raw: "သွား", onset: "သ", medials: ["ွ"], vowels: ["ာ"] });
+  assert.equal(open.ipa, null);
+  assert.equal(open.status, "NOT_ESTABLISHED");
+  assert.equal(open.provisional_ipa, "θwa");
+  assert.deepEqual(open.rule_ids, ["MEDIAL_WA_OPEN_W_GLIDE"]);
+  const glide = open.provisional_segments.find(item => item.kind === "medial");
+  assert.equal(glide.ipa, "w");
+  assert.equal(glide.status, "analysis_dependent");
+  assert.deepEqual(glide.evidence, ["ISHIDA2026"]);
+
+  const closed = phonologizeSyllable({ ...established, raw: "နွမ်း", onset: "န", medials: ["ွ"], vowels: [], coda: "မ", asat: true });
+  assert.equal(closed.ipa, null);
+  assert.equal(closed.status, "NOT_ESTABLISHED");
+  assert.equal(closed.provisional_ipa, "nʊ");
+  assert.deepEqual(closed.rule_ids, ["MEDIAL_WA_CLOSED_INHERENT_U"]);
+  assert.ok(closed.unresolved_features.includes("coda"));
+  const vowel = closed.provisional_segments.find(item => item.kind === "vowel");
+  assert.equal(vowel.ipa, "ʊ");
+  assert.equal(vowel.status, "analysis_dependent");
+  assert.deepEqual(vowel.evidence, ["ISHIDA2026"]);
+});
+
+test("medial WA candidates are withheld outside exact open/closed environments", () => {
+  const cases = [
+    { medials: ["ွ"], vowels: [], coda: null, asat: false },
+    { medials: ["ွ"], vowels: ["ာ"], coda: "မ", asat: true },
+    { medials: ["ွ", "ှ"], vowels: ["ီ"], coda: null, asat: false },
+  ];
+  for (const patch of cases) {
+    const result = phonologizeSyllable({ ...established, ...patch });
+    assert.equal(result.ipa, null);
+    assert.equal(result.provisional_ipa, undefined);
+  }
+});
