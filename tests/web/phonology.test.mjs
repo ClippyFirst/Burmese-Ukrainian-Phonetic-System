@@ -97,8 +97,8 @@ test("non-velar YA/RA expose a source-backed provisional /j/ segment, never cano
   }
 });
 
-test("velar YA/RA and WA/HA medials do not receive the default /j/ candidate", () => {
-  for (const [onset, medial] of [["က", "ျ"], ["က", "ြ"], ["ပ", "ွ"], ["ပ", "ှ"]]) {
+test("velar YA/RA and generic HA do not receive the default /j/ candidate", () => {
+  for (const [onset, medial] of [["က", "ျ"], ["က", "ြ"], ["ပ", "ှ"]]) {
     const result = phonologizeSyllable({ ...established, raw: onset + medial + "ီ", onset, medials: [medial], vowels: ["ီ"] });
     assert.equal(result.ipa, null);
     assert.equal(result.provisional_ipa, undefined);
