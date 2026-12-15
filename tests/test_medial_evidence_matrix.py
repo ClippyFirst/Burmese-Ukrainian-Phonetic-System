@@ -270,3 +270,27 @@ def test_ishida_medial_wa_rules_are_source_linked_and_context_bounded():
         assert rule["status"] == "context_dependent"
         assert rule["source_id"] in sources
         assert rule["claim_id"] in claims
+
+
+def test_exact_ha_mapping_rows_and_rules_are_source_linked():
+    matrix = {row["evidence_id"]: row for row in rows("medial_evidence_matrix.csv")}
+    expected = {
+        "MED-HA-SIB-001", "MED-HA-M-001", "MED-HA-N-001",
+        "MED-HA-NY-001", "MED-HA-NG-001", "MED-HA-W-001", "MED-HA-L-001",
+    }
+    assert expected <= set(matrix)
+    for evidence_id in expected:
+        assert matrix[evidence_id]["source_ids"] == "ISHIDA2026"
+        assert matrix[evidence_id]["project_runtime_status"] == "PROVISIONAL_SEGMENTAL_ONLY"
+        assert matrix[evidence_id]["source_locator"].strip()
+    rule_ids = {row["rule_id"]: row for row in rows("phonological_rules.csv")}
+    for rule_id in (
+        "MEDIAL_HA_SIBILANT_FUSION",
+        "MEDIAL_HA_VOICELESS_SONORANT",
+        "MEDIAL_HA_VOICELESS_APPROXIMANT",
+        "MEDIAL_HA_VOICELESS_LATERAL",
+    ):
+        assert rule_ids[rule_id]["source_id"] == "ISHIDA2026"
+        assert rule_ids[rule_id]["claim_id"] == "CLM-MED-H-001"
+        assert rule_ids[rule_id]["status"] == "context_dependent"
+        assert (ROOT / rule_ids[rule_id]["test_reference"]).is_file()
