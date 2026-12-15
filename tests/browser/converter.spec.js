@@ -739,3 +739,17 @@ test("Unicode-only vowel evidence remains C rather than being promoted to B",asy
   await expect(page.locator("#uk-status")).toContainText("доказовий рівень: C");
   await expect(page.locator("#hybrid-candidate-preview-list .candidate-preview-value").first()).toHaveText("кі");
 });
+
+test("standalone Myanmar numerals are expanded before browser IPA analysis",async({page})=>{
+  await page.goto("/");
+  await page.locator("#source").fill("၁၁");
+  await expect(page.locator("#issues")).toContainText("Числовий запис ၁၁ розгорнуто як ဆယ့်တစ်");
+  await expect(page.locator("#ipa")).not.toHaveText("၁၁");
+  await expect(page.locator("#uk")).not.toHaveText("၁၁");
+});
+
+test("date-like numeric input is not guessed as a Burmese cardinal",async({page})=>{
+  await page.goto("/");
+  await page.locator("#source").fill("၂၀၂၆-၁၂-၁၅");
+  await expect(page.locator("#issues")).toContainText("Числовий запис потребує контексту");
+});
