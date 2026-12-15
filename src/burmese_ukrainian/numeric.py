@@ -1,0 +1,89 @@
+"""CLDR-backed Burmese numeric spellout before grapheme-to-phoneme analysis.
+
+Rule source: Unicode CLDR common/rbnf/my.xml, pinned revision
+dcd3a6bf709b98824148aac44e2417e3fc12ce94. This module expands only
+unambiguous cardinal numeric tokens; it does not assign IPA itself.
+"""
+from __future__ import annotations
+
+import unicodedata
+
+ONES = {
+    0: "သုည", 1: "တစ်", 2: "နှစ်", 3: "သုံး", 4: "လေး",
+    5: "ငါး", 6: "ခြောက်", 7: "ခုနှစ်", 8: "ရှစ်", 9: "ကိုး",
+}
+
+
+class NumericContextRequired(ValueError):
+    """Raised when a digit sequence is not safely interpretable as a cardinal."""
+
+
+def _cardinal(value: int) -> str:
+    if value < 10:
+        return ONES[value]
+    if value == 10:
+        return "ဆယ်"
+    if value < 20:
+        return "ဆယ့်" + _cardinal(value - 10)
+    if value < 100:
+        return _cardinal(value // 10) + "ဆယ်" + (_cardinal(value % 10) if value % 10 else "")
+    if value < 1_000:
+        quotient, remainder = divmod(value, 100)
+        return _cardinal(quotient) + ("ရာ့" if remainder else "ရာ") + (_cardinal(remainder) if remainder else "")
+    for scale, word in (
+        (100_000_000_000_000, "ကောဋိ"),
+        (10_000_000, "ကုဋေ"),
+        (1_000_000, "သန်း"),
+        (100_000, "သိန်း"),
+        (10_000, "သောင်း"),
+        (1_000, "ထောင်"),
+    ):
+        if value >= scale:
+            quotient, remainder = divmod(value, scale)
+            suffix = "ထောင့်" if scale == 1_000 and remainder else word
+            return _cardinal(quotient) + suffix + (_cardinal(remainder) if remainder else "")
+    raise ValueError("number is outside the supported CLDR Burmese spellout range")
+
+
+def _ascii_digits(token: str) -> str:
+    out = []
+    for char in token:
+        try:
+            out.append(str(unicodedata.decimal(char)))
+        except (TypeError, ValueError):
+            out.append(char)
+    return "".join(out)
+
+
+def _parse(token: str) -> tuple[int, str | None]:
+    normalized = _ascii_digits(token.strip())
+    if not normalized or not any(ch.isdigit() for ch in normalized):
+        raise ValueError("expected a numeric token")
+    if any(ch in normalized for ch in "/:-+%"):
+        raise NumericContextRequired("date, time, range, identifier or signed-context notation requires an explicit reading mode")
+    if normalized.count(".") > 1:
+        raise NumericContextRequired("multiple decimal separators require an explicit reading mode")
+    integer, dot, fraction = normalized.partition(".")
+    if "," in integer:
+        groups = integer.split(",")
+        if not groups[0].isdigit() or not 1 <= len(groups[0]) <= 3 or any(len(g) != 3 or not g.isdigit() for g in groups[1:]):
+            raise ValueError("invalid thousands grouping")
+        integer = "".join(groups)
+    if not integer.isdigit() or (dot and (not fraction or not fraction.isdigit())):
+        raise NumericContextRequired("numeric token requires an explicit reading mode")
+    value = int(integer)
+    if value >= 1_000_000_000_000_000_000:
+        raise NumericContextRequired("value exceeds the pinned Burmese CLDR spellout range")
+    return value, fraction if dot else None
+
+
+def spellout_cardinal(token: str) -> str:
+    """Spell an unambiguous Burmese cardinal integer/decimal using CLDR forms."""
+    value_token = token.strip()
+    negative = value_token.startswith("-")
+    body = value_token[1:] if negative else value_token
+    value, fraction = _parse(body)
+    result = _cardinal(value)
+    if fraction is not None:
+        result += "ဒသမ" + "".join(ONES[int(d)] for d in fraction)
+    return ("အနုတ်" if negative else "") + result
