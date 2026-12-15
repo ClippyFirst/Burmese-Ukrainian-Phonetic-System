@@ -214,3 +214,8 @@ These findings strengthen the requirement to keep lexical tone, phonation, durat
 ## Runtime update — bounded YA/RA provisional candidate — 2026-12-15
 
 The Python and browser phonology stages now expose a separate provisional segmental candidate for a single U+103B YA or U+103C RA medial in a non-velar onset context with one recognized vowel sign, provided no conjunct, kinzi or coda is present. The candidate is onset + /j/ + vowel, carries MEDIAL_YA_RA_DEFAULT_J and ISHIDA2026 provenance, and remains PROVISIONAL_SEGMENTAL_ONLY; canonical IPA stays null and medial remains unresolved. Velar contexts are excluded because the source reports context-conditioned palatalization; WA/HA and multi-medial combinations remain withheld. This is a bounded diagnostic preview, not a full Yangon medial rule or accuracy claim. Regression tests were added for Python and browser behavior; exact-head CI is pending.
+
+
+## Bounded HA sibilant-fusion candidate update — 2026-12-15
+
+Two exact orthographic sequences described by Ishida 2026 now receive provisional onset-fusion candidates: ရှ (U+101B U+103E) and လျှ (U+101C U+103B U+103E), both /ʃ/ in the cited descriptive account. The Python and browser adapters emit a separate PROVISIONAL_SEGMENTAL_ONLY candidate only for those exact onset+medial sequences with one recognized vowel sign and no coda/conjunct/kinzi. Canonical IPA remains null; the medial remains unresolved; the Ukrainian adapter does not treat the candidate as established. The rule is registered as MEDIAL_HA_SIBILANT_FUSION and linked to ISHIDA2026 / CLM-MED-H-001. This does not generalize medial HA or approve other sequences. Tests include negative controls; exact-head CI is pending.
