@@ -254,3 +254,12 @@ Python and browser return the same candidate IPA, with ISHIDA2026 provenance and
 Important context boundary: Ishida gives both an /ʃ/ example for open လျှ (လျှာ) and /l̥j/ for closed လျှင်. Therefore the /ʃ/ candidate is restricted to open forms; coda-bearing လျှင် remains withheld rather than being forced into /ʃ/.
 
 The exact pair evidence is registered in MED-HA-SIB-001, MED-HA-M-001, MED-HA-N-001, MED-HA-NY-001, MED-HA-NG-001, MED-HA-W-001 and MED-HA-L-001, with rule records and Python/browser regression cases. These are descriptive-reference candidates, not independent gold. The full medial × vowel × coda × tone/phonation matrix remains PARTIAL.
+
+
+## Bounded velar YA/RA candidates — 2026-12-15
+
+The Ishida Burmese Orthography Notes give exact onset outcomes for the listed velar/medial combinations: ကျ/ကြ /tɕ/, ချ/ခြ /tɕʰ/, ဂျ/ဂြ /dʑ/, and ငြ /ɲ/. These are now exposed in Python and browser as provisional onset-fusion candidates only when followed by exactly one dependent vowel sign and without coda, conjunct or kinzi. The canonical IPA field remains null; tone, phonation, quantity and profile realization are not inferred.
+
+The implementation is an exact allowlist, not a productive rule over all velar consonants or all medial combinations. Non-listed sequences, coda-bearing forms and multi-medial combinations remain withheld. Seven source-linked rows were added to `data/burmese/medial_evidence_matrix.csv`, and positive/negative regression cases were added in Python and browser tests. Independent IPA gold remains deferred/out of scope.
+
+Source: Richard Ishida, [Burmese Orthography Notes](https://r12a.github.io/scripts/mymr/my.html), “Onsets”, “Medial YA and RA”, and “Consonant sounds to characters”.
