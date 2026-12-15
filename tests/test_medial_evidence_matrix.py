@@ -202,7 +202,7 @@ def test_nishi_old_burmese_h_notation_is_not_collapsed_into_modern_medial_ha():
     assert "Do not map historical -h to modern U+103E" in row["notes"]
     modern_ha = next(row for row in rows("medial_evidence_matrix.csv") if row["evidence_id"] == "MED-HA-001")
     assert modern_ha["unicode"] == "U+103E"
-    assert modern_ha["project_runtime_status"] == "WITHHELD"
+    assert modern_ha["project_runtime_status"] == "PROVISIONAL_CONTEXTUAL_ONLY"
 
 def test_nishi_old_burmese_cluster_correspondences_preserve_dialect_variation():
     matrix = rows("medial_evidence_matrix.csv")
@@ -250,7 +250,7 @@ def test_ishida_sibilant_fusion_rule_is_exact_and_source_linked():
     assert rule["source_id"] in sources
     assert rule["claim_id"] in claims
     assert rule["status"] == "context_dependent"
-    assert "exact onset + medial sequences" in rule["environment"]
+    assert "open-syllable" in rule["environment"] and "ယ + HA" in rule["environment"]
     assert "no general U+103E mapping" in rule["scope"]
 
 
