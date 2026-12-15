@@ -265,7 +265,7 @@ function convert(text){
   const segments=segment(analysisText);
   const parsed=segments.map((s,index)=>s.nonMyanmar?s:parseCluster(s.raw,isStandaloneBareConsonant(segments,index)));
   const numericExpansion=numeric.tokens.length?{
-    status:numeric.tokens.some(item=>item.status!=="EXPANDED")?"PARTIAL":"EXPANDED",
+    status:!numeric.tokens.some(item=>item.status==="EXPANDED")?(numeric.tokens.every(item=>item.status==="CONTEXT_REQUIRED")?"CONTEXT_REQUIRED":"INVALID"):numeric.tokens.some(item=>item.status!=="EXPANDED")?"PARTIAL":"EXPANDED",
     source:normalized,expandedText:analysisText,tokens:numeric.tokens,
     ruleset:"CLDR-RBNF-my",cldrRevision:"dcd3a6bf709b98824148aac44e2417e3fc12ce94"
   }:null;
