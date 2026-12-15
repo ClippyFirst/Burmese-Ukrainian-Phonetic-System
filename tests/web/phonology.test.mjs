@@ -97,8 +97,28 @@ test("non-velar YA/RA expose a source-backed provisional /j/ segment, never cano
   }
 });
 
-test("velar YA/RA and generic HA do not receive the default /j/ candidate", () => {
-  for (const [onset, medial] of [["က", "ျ"], ["က", "ြ"], ["ပ", "ှ"]]) {
+test("exact Ishida velar YA/RA pairs expose provisional onset fusions only", () => {
+  const cases = [
+    ["က", "ျ", "tɕi", "U+1000 U+103B"],
+    ["က", "ြ", "tɕi", "U+1000 U+103C"],
+    ["ခ", "ျ", "tɕʰi", "U+1001 U+103B"],
+    ["ခ", "ြ", "tɕʰi", "U+1001 U+103C"],
+    ["ဂ", "ျ", "dʑi", "U+1002 U+103B"],
+    ["ဂ", "ြ", "dʑi", "U+1002 U+103C"],
+    ["င", "ြ", "ɲi", "U+1004 U+103C"],
+  ];
+  for (const [onset, medial, expected, source] of cases) {
+    const result = phonologizeSyllable({ ...established, raw: onset + medial + "ီ", onset, medials: [medial], vowels: ["ီ"] });
+    assert.equal(result.ipa, null);
+    assert.equal(result.status, "NOT_ESTABLISHED");
+    assert.equal(result.provisional_ipa, expected);
+    assert.deepEqual(result.rule_ids, ["MEDIAL_YA_RA_VELAR_PALATALIZATION"]);
+    assert.equal(result.provisional_segments[0].kind, "onset_fusion");
+    assert.equal(result.provisional_segments[0].source, source);
+    assert.equal(result.provisional_segments[0].ipa, expected.slice(0, -1));
+    assert.deepEqual(result.provisional_segments[0].evidence, ["ISHIDA2026"]);
+  }
+  for (const [onset, medial] of [["ပ", "ှ"], ["က", "ှ"], ["ပ", "ျ"]]) {
     const result = phonologizeSyllable({ ...established, raw: onset + medial + "ီ", onset, medials: [medial], vowels: ["ီ"] });
     assert.equal(result.ipa, null);
     assert.equal(result.provisional_ipa, undefined);
