@@ -229,3 +229,13 @@ Two exact orthographic sequences described by Ishida 2026 now receive provisiona
 ## HA sibilant-fusion runtime verification — 2026-12-15
 
 **DONE_VERIFIED (runtime and tests):** PR [#217](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/pull/217) merged as `294c6ad829e3e0c4d6c4fdbf3ccacd10bf876585`. Exact PR-head tests [49595149170](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49595149170) and exact post-merge main tests [49595573395](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49595573395) passed. Post-merge Pages build/deploy [49595573349](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49595573349) remains in progress at the pinned WFST build stage. The /ʃ/ fused onset is provisional and limited to the two source-described sequences; no canonical IPA or general HA mapping is promoted.
+
+
+## Bounded medial-WA runtime candidates — 2026-12-15
+
+Ishida's Burmese orthography notes distinguish two context-conditioned uses of U+103D MEDIAL WA: the /w/ glide in open syllables and /ʊ/ in closed syllables when no following vowel sign is present (examples: သွား and နွမ်း). The Python and browser phonology adapters now expose only these two separately typed **provisional** candidates:
+
+- **MEDIAL_WA_OPEN_W_GLIDE:** exactly one U+103D, exactly one recognized dependent-vowel sign, no coda, conjunct or kinzi; candidate onset + /w/ + vowel.
+- **MEDIAL_WA_CLOSED_INHERENT_U:** exactly one U+103D, no dependent-vowel sign, and a written base+asat coda; candidate onset + /ʊ/. The coda itself remains unresolved and is not silently supplied.
+
+Both carry ISHIDA2026 provenance and remain PROVISIONAL_SEGMENTAL_ONLY; canonical IPA remains null, the medial remains unresolved, and tone/phonation/quantity remain separate unresolved dimensions. No unconditional /w/ mapping, no universal /ʊ/ rule outside this environment, and no WA+HA or multi-medial composition is inferred. Full medial × onset × rime × prosody coverage remains PARTIAL.

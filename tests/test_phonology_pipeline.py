@@ -161,7 +161,7 @@ def test_non_velar_ya_ra_medials_expose_only_source_backed_provisional_segmental
 
 
 def test_velar_ya_ra_and_wa_ha_medials_remain_withheld_without_context_rule():
-    for source in ("ကျီ", "ကြီ", "ကွီ", "ကှီ", "ပျွီ"):
+    for source in ("ကျီ", "ကြီ", "ကှီ", "ပျွီ"):
         phonology = to_ipa(source)["syllables"][0]["phonology"]
         assert phonology["ipa"] is None
         assert "provisional_ipa" not in phonology
@@ -194,3 +194,41 @@ def test_ha_sibilant_fusion_does_not_generalize_to_other_onsets_or_sequences():
         phonology = to_ipa(source)["syllables"][0]["phonology"]
         assert phonology["ipa"] is None
         assert phonology.get("rule_ids") != ["MEDIAL_HA_SIBILANT_FUSION"]
+
+
+def test_medial_wa_open_glide_and_closed_inherent_vowel_are_separate_candidates():
+    open_syllable = to_ipa("သွား")["syllables"][0]["phonology"]
+    velar_open = to_ipa("ကွီ")["syllables"][0]["phonology"]
+    assert velar_open["ipa"] is None
+    assert velar_open["provisional_ipa"] == "kwi"
+    assert velar_open["rule_ids"] == ["MEDIAL_WA_OPEN_W_GLIDE"]
+    assert open_syllable["ipa"] is None
+    assert open_syllable["status"] == "NOT_ESTABLISHED"
+    assert open_syllable["provisional_ipa"] == "θwa"
+    assert open_syllable["provisional_status"] == "PROVISIONAL_SEGMENTAL_ONLY"
+    assert open_syllable["rule_ids"] == ["MEDIAL_WA_OPEN_W_GLIDE"]
+    glide = next(item for item in open_syllable["provisional_segments"] if item["kind"] == "medial")
+    assert glide["source"] == "medial_wa"
+    assert glide["ipa"] == "w"
+    assert glide["status"] == "analysis_dependent"
+    assert glide["evidence"] == ["ISHIDA2026"]
+
+    closed_syllable = to_ipa("နွမ်း")["syllables"][0]["phonology"]
+    assert closed_syllable["ipa"] is None
+    assert closed_syllable["status"] == "NOT_ESTABLISHED"
+    assert closed_syllable["provisional_ipa"] == "nʊ"
+    assert closed_syllable["provisional_status"] == "PROVISIONAL_SEGMENTAL_ONLY"
+    assert closed_syllable["rule_ids"] == ["MEDIAL_WA_CLOSED_INHERENT_U"]
+    assert "coda" in closed_syllable["unresolved_features"]
+    vowel = next(item for item in closed_syllable["provisional_segments"] if item["kind"] == "vowel")
+    assert vowel["source"] == "medial_wa"
+    assert vowel["ipa"] == "ʊ"
+    assert vowel["status"] == "analysis_dependent"
+    assert vowel["evidence"] == ["ISHIDA2026"]
+
+
+def test_medial_wa_does_not_guess_open_inherent_or_explicit_vowel_coda_contexts():
+    for source in ("နွ", "နွာမ်", "ပွှီ"):
+        phonology = to_ipa(source)["syllables"][0]["phonology"]
+        assert phonology["ipa"] is None
+        assert "provisional_ipa" not in phonology
