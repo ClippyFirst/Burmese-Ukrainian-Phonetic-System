@@ -4121,3 +4121,11 @@ This section supersedes the earlier closeout sentence saying that no runtime cod
 - No general U+103E → /h/ or /ʃ/ mapping is introduced. Other onsets, medial orders, WA/HA combinations, codas, conjuncts and kinzi remain withheld.
 - Regression tests cover both exact sequences and negative controls. Exact-head CI is pending; classify PARTIAL until Python, browser, registry and post-merge checks pass.
 - Full medial × onset × rime × tone coverage remains PARTIAL; no tone/phonation/quantity claim or IPA-accuracy claim is made. Independent adjudication remains DEFERRED / OUT OF SCOPE.
+
+
+## YA/RA provisional segmental candidate — post-merge verification — 2026-12-15
+
+- PR [#216](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/pull/216) merged as `8ccc0f09b3a2f012e1eef49634f91f8b79ab7893`.
+- Exact PR-head tests [49591462343 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49591462343) and Pages build [49591462311 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49591462311). Exact post-merge main tests [49592993166 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49592993166) and Pages build/deploy [49592993249 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49592993249).
+- **DONE_VERIFIED (bounded provisional behavior):** one YA or RA medial in a non-velar onset context with one recognized vowel sign produces a separately typed /j/ segment candidate. Canonical IPA remains null; the medial remains unresolved; the Ukrainian target adapter cannot treat it as established. Velar contexts, WA/HA, multiple medials, conjuncts, kinzi and codas remain withheld.
+- Full medial × onset × rime × prosody coverage remains PARTIAL. PR #217 separately adds two exact HA sibilant-fusion candidates and is pending exact-head CI.
