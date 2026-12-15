@@ -96,5 +96,5 @@ def spellout_cardinal(token: str) -> str:
     value, fraction = _parse(body)
     result = _cardinal(value)
     if fraction is not None:
-        result += "ဒသမ" + "".join(ONES[int(d)] for d in fraction)
+        result += "ဒသမ" + _cardinal(int(fraction))
     return ("အနုတ်" if negative else "") + result
