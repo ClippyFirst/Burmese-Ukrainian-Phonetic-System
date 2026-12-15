@@ -239,3 +239,16 @@ def test_okell_1995_regional_medial_profiles_are_not_promoted_to_standard_burmes
     assert "merges WB /r/ with /y/" in ar["attested_phonological_behavior"]
     assert "medial /y/, /l/ and /w/" in it["attested_phonological_behavior"]
     assert "absent from Standard Burmese" in tv["attested_phonological_behavior"]
+
+
+def test_ishida_sibilant_fusion_rule_is_exact_and_source_linked():
+    sources = {row["source_id"] for row in rows("sources.csv")}
+    claims = {row["claim_id"] for row in rows("source_claims.csv")}
+    rule = next(row for row in rows("phonological_rules.csv") if row["rule_id"] == "MEDIAL_HA_SIBILANT_FUSION")
+    assert rule["source_id"] == "ISHIDA2026"
+    assert rule["claim_id"] == "CLM-MED-H-001"
+    assert rule["source_id"] in sources
+    assert rule["claim_id"] in claims
+    assert rule["status"] == "context_dependent"
+    assert "exact onset + medial sequences" in rule["environment"]
+    assert "no general U+103E mapping" in rule["scope"]
