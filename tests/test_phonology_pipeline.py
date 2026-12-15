@@ -161,7 +161,7 @@ def test_non_velar_ya_ra_medials_expose_only_source_backed_provisional_segmental
 
 
 def test_velar_ya_ra_and_wa_ha_medials_remain_withheld_without_context_rule():
-    for source in ("ကျီ", "ကြီ", "ကွီ", "ကှီ", "ပျွီ"):
+    for source in ("ကျီ", "ကြီ", "ကှီ", "ပျွီ"):
         phonology = to_ipa(source)["syllables"][0]["phonology"]
         assert phonology["ipa"] is None
         assert "provisional_ipa" not in phonology
@@ -198,6 +198,10 @@ def test_ha_sibilant_fusion_does_not_generalize_to_other_onsets_or_sequences():
 
 def test_medial_wa_open_glide_and_closed_inherent_vowel_are_separate_candidates():
     open_syllable = to_ipa("သွား")["syllables"][0]["phonology"]
+    velar_open = to_ipa("ကွီ")["syllables"][0]["phonology"]
+    assert velar_open["ipa"] is None
+    assert velar_open["provisional_ipa"] == "kwi"
+    assert velar_open["rule_ids"] == ["MEDIAL_WA_OPEN_W_GLIDE"]
     assert open_syllable["ipa"] is None
     assert open_syllable["status"] == "NOT_ESTABLISHED"
     assert open_syllable["provisional_ipa"] == "θwa"
