@@ -170,6 +170,8 @@ def test_velar_ya_ra_and_wa_ha_medials_remain_withheld_without_context_rule():
 def test_exact_ishida_sibilant_fusions_expose_provisional_onset_candidates_only():
     cases = (
         ("ရှီ", "U+101B U+103E"),
+        ("ယှီ", "U+101A U+103E"),
+        ("သျှီ", "U+101E U+103B U+103E"),
         ("လျှီ", "U+101C U+103B U+103E"),
     )
     for source, source_sequence in cases:
@@ -190,7 +192,7 @@ def test_exact_ishida_sibilant_fusions_expose_provisional_onset_candidates_only(
 
 
 def test_ha_sibilant_fusion_does_not_generalize_to_other_onsets_or_sequences():
-    for source in ("ပှီ", "လှီ", "ရျှီ", "ရှွီ"):
+    for source in ("ပှီ", "ရျှီ", "ရှွီ", "လျှင်", "မြွှ"):
         phonology = to_ipa(source)["syllables"][0]["phonology"]
         assert phonology["ipa"] is None
         assert phonology.get("rule_ids") != ["MEDIAL_HA_SIBILANT_FUSION"]
@@ -232,3 +234,35 @@ def test_medial_wa_does_not_guess_open_inherent_or_explicit_vowel_coda_contexts(
         phonology = to_ipa(source)["syllables"][0]["phonology"]
         assert phonology["ipa"] is None
         assert "provisional_ipa" not in phonology
+
+
+def test_ha_creates_source_attested_voiceless_sonorant_and_approximant_onsets():
+    cases = (
+        ("မှီ", "m̥i", "U+1019 U+103E", "MEDIAL_HA_VOICELESS_SONORANT"),
+        ("နှီ", "n̥i", "U+1014 U+103E", "MEDIAL_HA_VOICELESS_SONORANT"),
+        ("ညှီ", "ɲ̥i", "U+100A U+103E", "MEDIAL_HA_VOICELESS_SONORANT"),
+        ("ငှီ", "ŋ̊i", "U+1004 U+103E", "MEDIAL_HA_VOICELESS_SONORANT"),
+        ("ဝှီ", "ʍi", "U+101D U+103E", "MEDIAL_HA_VOICELESS_APPROXIMANT"),
+        ("လှီ", "ɬi", "U+101C U+103E", "MEDIAL_HA_VOICELESS_LATERAL"),
+    )
+    for source, expected, sequence, rule_id in cases:
+        syllable = to_ipa(source)["syllables"][0]
+        phonology = syllable["phonology"]
+        assert syllable["ipa"] is None
+        assert phonology["status"] == "NOT_ESTABLISHED"
+        assert phonology["provisional_ipa"] == expected
+        assert phonology["provisional_status"] == "PROVISIONAL_SEGMENTAL_ONLY"
+        assert phonology["rule_ids"] == [rule_id]
+        fusion = phonology["provisional_segments"][0]
+        assert fusion["kind"] == "onset_fusion"
+        assert fusion["source"] == sequence
+        assert fusion["ipa"] == expected[:-1]
+        assert fusion["status"] == "analysis_dependent"
+        assert fusion["evidence"] == ["ISHIDA2026"]
+
+
+def test_lateralized_ya_ha_sequence_is_not_promoted_in_closed_syllables():
+    phonology = to_ipa("လျှင်")["syllables"][0]["phonology"]
+    assert phonology["ipa"] is None
+    assert "coda" in phonology["unresolved_features"]
+    assert phonology.get("rule_ids") != ["MEDIAL_HA_SIBILANT_FUSION"]

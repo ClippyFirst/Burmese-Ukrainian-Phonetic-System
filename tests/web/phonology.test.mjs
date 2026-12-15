@@ -109,6 +109,8 @@ test("velar YA/RA and generic HA do not receive the default /j/ candidate", () =
 test("the two documented HA sibilant fusions are provisional and source-backed", () => {
   const cases = [
     { raw: "ရှီ", onset: "ရ", medials: ["ှ"], source: "U+101B U+103E" },
+    { raw: "ယှီ", onset: "ယ", medials: ["ှ"], source: "U+101A U+103E" },
+    { raw: "သျှီ", onset: "သ", medials: ["ျ", "ှ"], source: "U+101E U+103B U+103E" },
     { raw: "လျှီ", onset: "လ", medials: ["ျ", "ှ"], source: "U+101C U+103B U+103E" },
   ];
   for (const item of cases) {
@@ -126,7 +128,7 @@ test("the two documented HA sibilant fusions are provisional and source-backed",
 });
 
 test("HA sibilant fusion remains exact-sequence-only", () => {
-  for (const [onset, medials] of [["ပ", ["ှ"]], ["လ", ["ှ"]], ["ရ", ["ျ", "ှ"]], ["ရှ", ["ွ"]]]) {
+  for (const [onset, medials] of [["ပ", ["ှ"]], ["ရ", ["ျ", "ှ"]], ["ရှ", ["ွ"]]]) {
     const result = phonologizeSyllable({ ...established, raw: onset + medials.join("") + "ီ", onset, medials, vowels: ["ီ"] });
     assert.equal(result.ipa, null);
     assert.notEqual(result.rule_ids?.[0], "MEDIAL_HA_SIBILANT_FUSION");
@@ -168,4 +170,33 @@ test("medial WA candidates are withheld outside exact open/closed environments",
     assert.equal(result.ipa, null);
     assert.equal(result.provisional_ipa, undefined);
   }
+});
+
+
+test("HA maps source-listed voiceless sonorant and approximant onsets provisionally", () => {
+  const cases = [
+    ["မ", "ှ", "m̥i", "U+1019 U+103E", "MEDIAL_HA_VOICELESS_SONORANT"],
+    ["န", "ှ", "n̥i", "U+1014 U+103E", "MEDIAL_HA_VOICELESS_SONORANT"],
+    ["ည", "ှ", "ɲ̥i", "U+100A U+103E", "MEDIAL_HA_VOICELESS_SONORANT"],
+    ["င", "ှ", "ŋ̊i", "U+1004 U+103E", "MEDIAL_HA_VOICELESS_SONORANT"],
+    ["ဝ", "ှ", "ʍi", "U+101D U+103E", "MEDIAL_HA_VOICELESS_APPROXIMANT"],
+    ["လ", "ှ", "ɬi", "U+101C U+103E", "MEDIAL_HA_VOICELESS_LATERAL"],
+  ];
+  for (const [onset, medial, expected, source, ruleId] of cases) {
+    const result = phonologizeSyllable({ ...established, raw: onset + medial + "ီ", onset, medials: [medial], vowels: ["ီ"] });
+    assert.equal(result.ipa, null);
+    assert.equal(result.provisional_ipa, expected);
+    assert.deepEqual(result.rule_ids, [ruleId]);
+    assert.equal(result.provisional_segments[0].kind, "onset_fusion");
+    assert.equal(result.provisional_segments[0].source, source);
+    assert.equal(result.provisional_segments[0].ipa, expected.slice(0, -1));
+    assert.deepEqual(result.provisional_segments[0].evidence, ["ISHIDA2026"]);
+  }
+});
+
+test("closed LA-YA-HA sequence remains withheld because source examples vary by context", () => {
+  const result = phonologizeSyllable({ ...established, raw: "လျှင်", onset: "လ", medials: ["ျ", "ှ"], vowels: ["ိ"], coda: "င", asat: true });
+  assert.equal(result.ipa, null);
+  assert.ok(result.unresolved_features.includes("coda"));
+  assert.notDeepEqual(result.rule_ids, ["MEDIAL_HA_SIBILANT_FUSION"]);
 });
