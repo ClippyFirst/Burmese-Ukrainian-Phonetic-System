@@ -256,3 +256,8 @@ This section supersedes the earlier gold-corpus status and any next-step wording
 | Focus, quotation, questions and accentual phrases | TODO / evidence-limited | Keep profile/style distinctions explicit; no new runtime prosody values without source-grounded environments. |
 
 **Current execution focus:** expand tests for source-orthographic combinations, medials, kinzi, codas, tone marks, mixed text and Python/browser parity using existing rights-checked sources. Do not process or acquire SLR80 audio, and do not treat dictionary/G2P agreement as phonetic gold.
+
+
+## Numeric preprocessing verification addendum — 2026-12-15
+
+**DONE_VERIFIED:** CLDR Burmese cardinal spellout is integrated before the existing phonological/typed-IPA pipeline. PR [#214](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/pull/214) merged as `7addd299fedd3480f4c2d761014430cf4b7c25ec`. Exact post-merge main checks all passed: tests [49581701052](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49581701052), optional Epitran raw-output benchmark [49581701014](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49581701014), and Pages build/deploy [49581701057](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49581701057). This is orthographic number expansion, not IPA gold or pronunciation-accuracy evidence. Independent Yangon IPA gold remains DEFERRED / OUT OF SCOPE.
