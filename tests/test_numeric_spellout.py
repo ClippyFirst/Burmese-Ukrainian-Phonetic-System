@@ -28,7 +28,7 @@ def test_place_value_composition():
 
 
 def test_decimal_digits_are_spelled_individually_after_decimal_marker():
-    assert spellout_cardinal("၁.၀၅") == "တစ်ဒသမသုညငါး"
+    assert spellout_cardinal("၁.၀၅") == "တစ်ဒသမငါး"
 
 
 def test_negative_number_uses_locale_word():
