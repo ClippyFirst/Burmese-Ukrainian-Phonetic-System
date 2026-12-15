@@ -151,7 +151,7 @@ export function phonologizeSyllable(syllable) {
     provisionalSegments.splice(0, provisionalSegments.length, {
       kind: "onset_fusion", source: fusionSource, ipa: "ʃ", status: "analysis_dependent",
       evidence: ["ISHIDA2026"],
-      source_locator: "Medial HA; exact sibilant outcomes ရှ and လျှ; examples ရှီ and လျှီ",
+      source_locator: "Medial HA; exact sibilant outcomes; source examples ရှိတယ် and လျှ",
     }, ...vowelSegments);
     provisionalIpa = "ʃ" + provisionalVowelIpa[0];
     ruleIds.push("MEDIAL_HA_SIBILANT_FUSION");
