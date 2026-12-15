@@ -144,9 +144,7 @@ def test_wiktionary_sa_lexical_ipa_is_adaptable_but_not_generalized_as_b():
 
 
 def test_non_velar_ya_ra_medials_expose_only_source_backed_provisional_segmental_ipa():
-    for source, medial in (("પ", "medial_ya"), ("ပျီ", "medial_ya"), ("ပြီ", "medial_ra")):
-        if source == "પ":
-            continue
+    for source, medial in (("ပျီ", "medial_ya"), ("ပြီ", "medial_ra")):
         syllable = to_ipa(source)["syllables"][0]
         phonology = syllable["phonology"]
         assert syllable["ipa"] is None
