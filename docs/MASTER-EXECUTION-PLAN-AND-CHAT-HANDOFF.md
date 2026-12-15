@@ -4146,3 +4146,13 @@ This section supersedes the earlier closeout sentence saying that no runtime cod
 - Evidence is registered as CLM-MED-WA-001, MED-WA-OPEN-001, MED-WA-CLOSED-001, MEDIAL_WA_OPEN_W_GLIDE and MEDIAL_WA_CLOSED_INHERENT_U. Tests cover the exact examples သွား and နွမ်း plus negative contexts.
 - This is bounded provisional behavior, not a complete Burmese medial system or pronunciation-accuracy claim. Tone, phonation, quantity, codas, velar YA/RA contexts, multi-medial forms, WA/HA combinations and connected-speech rules remain PARTIAL/TODO as appropriate. Independent audio/IPA adjudication remains DEFERRED / OUT OF SCOPE.
 - Branch: agent/burmese-medial-wa-context-2026-12-15; exact-head CI has not yet run at the time of this handoff update.
+
+
+## Exact medial-HA onset mappings — 2026-12-15
+
+- Extended the exact source-located HA candidates from two /ʃ/ spellings to the listed set: /ʃ/ for ရှ, ယှ, သျှ and open လျှ; /m̥/, /n̥/, /ɲ̥/, /ŋ̊/ for မှ, နှ, ညှ, ငှ; /ʍ/ for ဝှ; /ɬ/ for လှ.
+- Both Python and browser phonology adapters emit only provisional onset+one-vowel candidates for one explicit dependent vowel sign and no coda/conjunct/kinzi. Canonical IPA stays null and all prosodic/profile features remain unresolved.
+- Context-sensitive exception preserved: Ishida documents open လျှာ /ʃ/ but closed လျှင် /l̥j/. The /ʃ/ candidate is therefore not emitted for coda-bearing forms.
+- Updated CLM-MED-H-001, the medial evidence matrix and rule registry; added positive/negative tests for all listed outcomes.
+- No universal U+103E /h/ mapping or unlisted onset sequence is inferred. Full Burmese medial × rime × tone/phonation coverage remains PARTIAL; independent IPA gold remains DEFERRED / OUT OF SCOPE.
+- Branch: agent/burmese-ha-mapping-extension-2026-12-15; exact-head CI pending.
