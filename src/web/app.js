@@ -3,6 +3,7 @@ import { renderUkrainian } from "./ukrainian-adapter.js";
 import { renderMlctsText } from "./romanization-ukrainian.js";
 import { analyzeHybrid } from "./hybrid-engine.js";
 import { phonologizeSyllable } from "./phonology.js";
+import { spelloutBurmeseCardinal, NumericContextRequired } from "./numeric.js";
 
 const source=document.querySelector("#source"), results=document.querySelector("#results"), empty=document.querySelector("#empty");
 const issues=document.querySelector("#issues"), issueText=document.querySelector("#issue-text"), count=document.querySelector("#count");
@@ -258,9 +259,21 @@ function isStandaloneBareConsonant(segments,index){
   return leftBoundary&&rightBoundary;
 }
 function convert(text){
-  const normalized=normalize(text),segments=segment(normalized);
+  const normalized=normalize(text);
+  let analysisText=normalized,numericExpansion=null;
+  if(/^[0-9\\u1040-\\u1049.,-]+$/u.test(normalized)&&[...normalized].some(ch=>/[0-9\\u1040-\\u1049]/u.test(ch))){
+    try{
+      const spokenForm=spelloutBurmeseCardinal(normalized);
+      analysisText=spokenForm;
+      numericExpansion={status:"EXPANDED",source:normalized,spokenForm,ruleset:"CLDR-RBNF-my",cldrRevision:"dcd3a6bf709b98824148aac44e2417e3fc12ce94"};
+    }catch(error){
+      if(!(error instanceof NumericContextRequired))throw error;
+      numericExpansion={status:"CONTEXT_REQUIRED",source:normalized,reason:error.message};
+    }
+  }
+  const segments=segment(analysisText);
   const parsed=segments.map((s,index)=>s.nonMyanmar?s:parseCluster(s.raw,isStandaloneBareConsonant(segments,index)));
-  return{input:text,normalized,segments:parsed};
+  return{input:text,normalized,segments:parsed,numericExpansion};
 }
 
 function render(){
@@ -338,9 +351,15 @@ function render(){
     if(s.notes.length){const note=document.createElement("small");note.textContent=s.notes.join(" ");row.append(note);}syllables.append(row);
   });
   const problems=hybrid.records.filter(item=>!item.passthrough&&(!item.selectedIpa||["UNCERTAIN","NOT_ESTABLISHED","ANALYSIS_DEPENDENT","UNSUPPORTED"].includes(item.ipaStatus)||["NOT_ESTABLISHED","ANALYSIS_DEPENDENT","UNSUPPORTED","UNCERTAIN"].includes(item.ukrainianStatus)));
-  const preserved=r.segments.some(s=>s.nonMyanmar&&s.raw.trim()!=="");issues.hidden=problems.length===0&&!preserved;
+  const preserved=r.segments.some(s=>s.nonMyanmar&&s.raw.trim()!=="");
+  const numericNote=r.numericExpansion?.status==="EXPANDED"
+    ?"Числовий запис "+r.numericExpansion.source+" розгорнуто як "+r.numericExpansion.spokenForm+" перед IPA-аналізом."
+    :r.numericExpansion?.status==="CONTEXT_REQUIRED"
+      ?"Числовий запис потребує контексту; автоматичне читання не вгадувалося."
+      :"";
+  issues.hidden=problems.length===0&&!preserved&&!numericNote;
   const hasProsody=r.segments.some(s=>!s.nonMyanmar&&s.prosodyMarks?.length);
-  issueText.textContent=[problems.length?"Для "+problems.length+" сегмент"+(problems.length===1?"а":"ів")+" результат містить запропоновану або неповністю встановлену відповідність; сервіс не подає її як доведену.":"",preserved?"Латинський текст, цифри, пробіли та пунктуацію збережено без змін; аналізуються лише сегменти Myanmar.":"",hasProsody?"Просодичні знаки збережено в аналітичному шарі; вони не перетворюються автоматично на український наголос.":""].filter(Boolean).join(" ");
+  issueText.textContent=[problems.length?"Для "+problems.length+" сегмент"+(problems.length===1?"а":"ів")+" результат містить запропоновану або неповністю встановлену відповідність; сервіс не подає її як доведену.":"",preserved?"Латинський текст, цифри, пробіли та пунктуацію збережено без змін; аналізуються лише сегменти Myanmar.":"",hasProsody?"Просодичні знаки збережено в аналітичному шарі; вони не перетворюються автоматично на український наголос.":"",numericNote].filter(Boolean).join(" ");
   live.textContent="Конвертацію завершено. Статус: "+hybrid.status+"; IPA-first гібридні провайдери виконано.";
 }
 modePhonetic.addEventListener("click",()=>setOutputMode("phonetic"));
