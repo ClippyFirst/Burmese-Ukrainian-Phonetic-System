@@ -1,7 +1,7 @@
 from .parser import parse_burmese
 from .phonology import load_phonology_registry, phonologize_syllable
 from .unicode import BASE_CONSONANTS, KINZI, MEDIALS, SPECIAL, VOWEL_SIGNS, normalize_burmese
-from .numeric import NumericContextRequired, spellout_cardinal
+from .numeric import NumericContextRequired, spellout_cardinal, expand_numeric_tokens
 
 
 # Compatibility views are derived from the canonical CSV registries. The
@@ -98,6 +98,22 @@ def to_ipa(text: str, registry=None) -> dict:
         }
         return result
 
+    expanded_text, numeric_tokens = expand_numeric_tokens(normalized)
+    if expanded_text != normalized:
+        result = to_ipa(expanded_text, registry=registry)
+        result["input"] = text
+        result["normalized"] = normalized
+        context_required = any(item["status"] != "EXPANDED" for item in numeric_tokens)
+        result["numeric_expansion"] = {
+            "status": "PARTIAL" if context_required else "EXPANDED",
+            "source": normalized, "expanded_text": expanded_text,
+            "tokens": numeric_tokens, "ruleset": "CLDR-RBNF-my",
+            "cldr_revision": "dcd3a6bf709b98824148aac44e2417e3fc12ce94",
+        }
+        if context_required:
+            result["status"] = "contains_uncertainty_or_invalid_input"
+        return result
+
     result = parse_burmese(text)
     bare_isolated = _standalone_bare_consonant_indices(result["syllables"])
     for index, syllable in enumerate(result["syllables"]):
@@ -113,4 +129,11 @@ def to_ipa(text: str, registry=None) -> dict:
             "conservative_partial" if syllable["ipa"] else "analysis_dependent"
         )
     result["ipa"] = " ".join(syllable["ipa"] or "?" for syllable in result["syllables"])
+    if numeric_tokens:
+        result["numeric_expansion"] = {
+            "status": "CONTEXT_REQUIRED", "source": normalized,
+            "tokens": numeric_tokens, "ruleset": "CLDR-RBNF-my",
+            "cldr_revision": "dcd3a6bf709b98824148aac44e2417e3fc12ce94",
+        }
+        result["status"] = "contains_uncertainty_or_invalid_input"
     return result
