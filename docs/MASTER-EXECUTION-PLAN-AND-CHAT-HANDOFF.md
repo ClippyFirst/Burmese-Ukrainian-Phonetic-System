@@ -4036,3 +4036,27 @@ The subsequent documentation-only main checkpoint before this closeout was 071a9
 - Exact PR-head tests [49410285026](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49410285026) SUCCESS; optional raw-output benchmark [49410285009](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49410285009) SUCCESS. The PR Pages build [49410285077](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49410285077) was still IN_PROGRESS at closeout; the post-merge optional benchmark [49410980137](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49410980137) was also IN_PROGRESS. Do not claim either completed. Exact PR-head test success covers wheel install, registry packaging, pytest, npm build/tests and built-browser suite.
 - The new Kurabe & Lee (2025) source is registered in `data/burmese/sources.csv`. The existing SLR80 exclusion in the canonical source registry is preserved: no acquisition, processing or annotation of its audio, and no use for IPA acceptance.
 - No local tests were run in this connector-only pass. No runtime code or IPA labels were changed. The genuine blockers are source-located Yangon profile evidence and independent audio adjudication for medials, coda/tone interactions, compounds and discourse prosody.
+
+
+## Numeric spellout → IPA extension (2026-12-15)
+
+This section supersedes the earlier closeout sentence saying that no runtime code was changed; that sentence accurately described the prior research-only pass.
+
+### Task ledger
+
+- **PARTIAL — CLDR cardinal spellout:** locale-specific number spellout modules added for Lao (`lo`), Burmese (`my`) and Khmer (`km`), pinned to Unicode CLDR commit `dcd3a6bf709b98824148aac44e2417e3fc12ce94`. Native-script and ASCII digits, cardinal integers, decimal digit-by-digit tails, negatives and validated comma grouping are covered by new tests.
+- **PARTIAL — IPA pipeline integration:** numeric-only input now expands to source-language spoken orthography and enters the existing IPA-first engine. Original numeric input and the generated spoken form are retained in `numeric_expansion` metadata. This does not claim every resulting syllable has established IPA.
+- **PARTIAL — context-sensitive numeric forms:** date/time/range/identifier-like tokens are withheld with an explicit context-required status rather than silently read as cardinals.
+- **TODO — mixed text:** numbers embedded inside ordinary source-language phrases are not yet expanded automatically.
+- **TODO — numeric modes:** date, time, year, currency, percentage, ordinal, phone/identifier digit-by-digit and mathematical-expression reading modes need explicit rules and tests.
+- **TODO — browser parity:** the Python path is updated; the browser/JavaScript runtime, exported model and browser smoke tests still need equivalent numeric expansion and source-offset preservation.
+- **TODO — full grapheme coverage:** this numeric work does not complete the consonant/vowel/sign/conjunct × syllable-position × context matrix. All unsupported or ambiguous combinations still need explicit typed status and source-grounded IPA coverage.
+- **BLOCKED — independent phonetic gold:** CLDR supplies orthographic number spellout, not acoustic IPA. Existing language-specific unresolved phonology remains unresolved; no gold IPA was fabricated.
+
+### Implementation and verification trail
+
+- Feature branch: `feat/cldr-numeric-spellout-ipa-2026-12-15`.
+- PRs: Lao #293, Burmese #212, Khmer #596.
+- TDD RED was confirmed before implementation: the new test modules failed collection because the numeric modules did not yet exist. After implementation, Lao's first run exposed a model-field placement error and Burmese's first run exposed a mistaken expected linker in the test; the model was corrected and the Burmese expectation was aligned to CLDR's 1001 rule.
+- CLDR RBNF sources are pinned, not fetched dynamically at runtime. Official source paths: `common/rbnf/lo.xml`, `my.xml`, `km.xml` at the pinned revision.
+- The implementation is not ready to merge until the exact latest PR heads pass all required CI, including browser parity. Do not infer success from earlier commits or from tests merely existing.
