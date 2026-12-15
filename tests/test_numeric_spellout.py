@@ -9,7 +9,8 @@ def test_myanmar_and_ascii_digits_share_cardinal_rules():
 
 
 def test_place_value_composition():
-    assert spellout_cardinal("၂၀၂၆") == "နှစ်ထောင်နှစ်ဆယ်ခြောက်"
+    # CLDR's special 1001 rule inserts the linking -့ before a remainder.
+    assert spellout_cardinal("၂၀၂၆") == "နှစ်ထောင့်နှစ်ဆယ်ခြောက်"
     assert spellout_cardinal("၁၀၀၁") == "တစ်ထောင့်တစ်"
 
 
