@@ -40,7 +40,7 @@
       }
     },
     {
-      "id": "ya-medial-withheld",
+      "id": "velar-ya-medial-provisional",
       "input": "ကျာ",
       "expected": {
         "status": "NOT_ESTABLISHED",
@@ -74,7 +74,33 @@
           "quantity",
           "profile_adjudication"
         ],
-        "rule_ids": []
+        "rule_ids": [
+          "MEDIAL_YA_RA_VELAR_PALATALIZATION"
+        ],
+        "provisional_ipa": "tɕa",
+        "provisional_segments": [
+          {
+            "kind": "onset_fusion",
+            "source": "U+1000 U+103B",
+            "ipa": "tɕ",
+            "status": "analysis_dependent",
+            "evidence": [
+              "ISHIDA2026"
+            ],
+            "source_locator": "Onsets > Medial YA and RA; ကျောင်း /tɕ/"
+          },
+          {
+            "kind": "vowel",
+            "source": "aa",
+            "ipa": "a",
+            "status": "established",
+            "evidence": [
+              "U18",
+              "GREEN2002"
+            ]
+          }
+        ],
+        "provisional_status": "PROVISIONAL_SEGMENTAL_ONLY"
       }
     },
     {

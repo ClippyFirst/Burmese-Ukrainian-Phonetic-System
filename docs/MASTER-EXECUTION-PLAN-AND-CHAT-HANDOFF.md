@@ -4156,3 +4156,12 @@ This section supersedes the earlier closeout sentence saying that no runtime cod
 - Updated CLM-MED-H-001, the medial evidence matrix and rule registry; added positive/negative tests for all listed outcomes.
 - No universal U+103E /h/ mapping or unlisted onset sequence is inferred. Full Burmese medial × rime × tone/phonation coverage remains PARTIAL; independent IPA gold remains DEFERRED / OUT OF SCOPE.
 - Branch: agent/burmese-ha-mapping-extension-2026-12-15; exact-head CI pending.
+
+
+## Bounded velar YA/RA onset candidates — 2026-12-15
+
+- Added exact source-listed onset mappings from Richard Ishida's Burmese Orthography Notes: ကျ/ကြ /tɕ/, ချ/ခြ /tɕʰ/, ဂျ/ဂြ /dʑ/, and ငြ /ɲ/.
+- Python and browser adapters emit only provisional onset-fusion + one-vowel candidates for these exact base/medial pairs, with ISHIDA2026 provenance. Canonical IPA remains null; tone, phonation, quantity and profile adjudication remain unresolved.
+- Coda-bearing, conjunct/kinzi, unlisted and other medial combinations remain withheld. No Cartesian expansion or default /j/ fallback is applied to velar contexts.
+- Added seven evidence-matrix rows and Python/browser positive and negative regression tests. Exact-head CI is required before DONE_VERIFIED.
+- Source: https://r12a.github.io/scripts/mymr/my.html (Onsets; Medial YA and RA; Consonant sounds to characters).

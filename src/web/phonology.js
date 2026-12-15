@@ -138,6 +138,20 @@ export function phonologizeSyllable(syllable) {
     ["လ|medial_ha", { ipa: "ɬ", ruleId: "MEDIAL_HA_VOICELESS_LATERAL", source: "U+101C U+103E", locator: "Consonant sounds to characters; onset လှ /ɬ/" }],
   ]);
   const haFusion = haFusionCandidates.get([syllable.onset || "", ...medialIds].join("|"));
+  const velarPalatalizationCandidates = new Map([
+    ["က|medial_ya", { ipa: "tɕ", source: "U+1000 U+103B", locator: "Onsets > Medial YA and RA; ကျောင်း /tɕ/" }],
+    ["က|medial_ra", { ipa: "tɕ", source: "U+1000 U+103C", locator: "Onsets > Medial YA and RA; ကြက် /tɕ/" }],
+    ["ခ|medial_ya", { ipa: "tɕʰ", source: "U+1001 U+103B", locator: "Onsets > Medial YA and RA; ချ /tɕʰ/" }],
+    ["ခ|medial_ra", { ipa: "tɕʰ", source: "U+1001 U+103C", locator: "Onsets > Medial YA and RA; ခြ /tɕʰ/" }],
+    ["ဂ|medial_ya", { ipa: "dʑ", source: "U+1002 U+103B", locator: "Onsets > Medial YA and RA; ဂျပန် /dʑ/" }],
+    ["ဂ|medial_ra", { ipa: "dʑ", source: "U+1002 U+103C", locator: "Onsets > Medial YA and RA; ဂြ /dʑ/" }],
+    ["င|medial_ra", { ipa: "ɲ", source: "U+1004 U+103C", locator: "Onsets > Medial YA and RA; ငြ /ɲ/" }],
+  ]);
+  const velarPalatalization = velarPalatalizationCandidates.get([syllable.onset || "", ...medialIds].join("|"));
+  const velarCandidate = Boolean(velarPalatalization && provisionalOnsetIpa && provisionalVowelIpa.length === 1
+    && !syllable.conjunct?.length && !syllable.kinzi && !syllable.kinziCoda
+    && !syllable.coda && !syllable.asat
+    && blocking.every(feature => ["medial", "onset_realization", "vowel_realization", "prosody"].includes(feature)));
   const fusionCandidate = Boolean(haFusion)
     && provisionalOnsetIpa && provisionalVowelIpa.length === 1
     && !syllable.conjunct?.length
@@ -162,6 +176,15 @@ export function phonologizeSyllable(syllable) {
     }, ...vowelSegments);
     provisionalIpa = haFusion.ipa + provisionalVowelIpa[0];
     ruleIds.push(haFusion.ruleId);
+  } else if (velarCandidate) {
+    const vowelSegments = provisionalSegments.filter(item => item.kind === "vowel");
+    provisionalSegments.splice(0, provisionalSegments.length, {
+      kind: "onset_fusion", source: velarPalatalization.source, ipa: velarPalatalization.ipa,
+      status: "analysis_dependent", evidence: ["ISHIDA2026"],
+      source_locator: velarPalatalization.locator,
+    }, ...vowelSegments);
+    provisionalIpa = velarPalatalization.ipa + provisionalVowelIpa[0];
+    ruleIds.push("MEDIAL_YA_RA_VELAR_PALATALIZATION");
   } else if (medialCandidate) {
     provisionalSegments.splice(1, 0, {
       kind: "medial", source: medialId, ipa: "j", status: "analysis_dependent",
