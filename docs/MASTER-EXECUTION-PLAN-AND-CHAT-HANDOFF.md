@@ -4092,3 +4092,13 @@ This section supersedes the earlier closeout sentence saying that no runtime cod
 - **Evidence and licensing:** one consolidated source-registry record per locale references CLDR RBNF at pinned commit `dcd3a6bf709b98824148aac44e2417e3fc12ce94`. The registry records Unicode License v3 (SPDX Unicode-3.0) and the additional UTS #35/CLDR notice present in the pinned LICENSE. This is orthographic number data, not IPA evidence.
 - **Owner scope:** independent IPA gold, audio acquisition and external adjudication remain **DEFERRED / OUT OF SCOPE**, not blockers. Existing phonological coverage gaps remain language-specific PARTIAL/TODO; no accuracy or full-IPA claim is introduced.
 - **Local verification:** not run in this connector-only session. Hosted checks are the only test evidence claimed.
+
+
+## Post-merge verification — CLDR numeric spellout — 2026-12-15
+
+- [PR #214](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/pull/214) merged to main as `7addd299fedd3480f4c2d761014430cf4b7c25ec`.
+- Exact PR-head checks on `8bc32dd3024f0a32da2a5078d859cf0e7d950076`: tests [49580071275 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49580071275), Pages build [49580071009 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49580071009), optional Epitran raw-output benchmark [49580070942 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49580070942).
+- Post-merge main checks on the exact merge commit: tests [49581701052 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49581701052), optional Epitran raw-output benchmark [49581701014 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49581701014), Pages build/deploy [49581701057 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49581701057).
+- **DONE_VERIFIED:** deterministic Burmese cardinal number expansion for supported ASCII/Myanmar digits, locale-specific decimal/negative forms and place-value boundaries; Python/browser tests, source registry and IPA-first integration are merged and verified. Context-dependent dates, times, identifiers, currency, percentages, ordinals and measurements remain withheld.
+- This verifies numeric preprocessing, not full Burmese IPA coverage or pronunciation accuracy. Medial × onset × rime × tone remains PARTIAL; compound reduction and induced creaky tone remain TODO/evidence-limited. Independent Yangon IPA gold remains DEFERRED / OUT OF SCOPE.
+- Local shell commands were not run in this connector-only session; the cited hosted checks are the verification evidence.
