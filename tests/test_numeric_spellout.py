@@ -17,6 +17,19 @@ def test_mixed_text_date_is_not_guessed_as_a_cardinal():
     assert result["status"] == "contains_uncertainty_or_invalid_input"
 
 
+def test_currency_percentage_and_malformed_groups_require_context():
+    source = "price $12 and 20% and 12,34"
+    expanded, records = expand_numeric_tokens(source)
+    assert expanded == source
+    assert [item["status"] for item in records] == ["CONTEXT_REQUIRED", "CONTEXT_REQUIRED", "INVALID"]
+
+
+def test_valid_grouped_decimal_expands_as_one_number():
+    expanded, records = expand_numeric_tokens("sum 1,234.56")
+    assert "ထောင်" in expanded
+    assert records[0]["source"] == "1,234.56"
+
+
 def test_all_ten_myanmar_digit_graphemes_have_spellout_forms():
     expected = ["သုည", "တစ်", "နှစ်", "သုံး", "လေး", "ငါး", "ခြောက်", "ခုနှစ်", "ရှစ်", "ကိုး"]
     assert [spellout_cardinal(str(i)) for i in range(10)] == expected
