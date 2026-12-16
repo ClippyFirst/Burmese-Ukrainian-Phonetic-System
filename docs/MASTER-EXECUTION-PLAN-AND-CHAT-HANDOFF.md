@@ -4203,3 +4203,12 @@ This section supersedes the earlier closeout sentence saying that no runtime cod
 - Exact merged-main tests run 49736729383 SUCCESS; exact merged-main Pages build/deploy run 49736729372 SUCCESS.
 - Test evidence: 365 pytest tests and 68 subtests passed; browser suite reported 82 passed. These verify engineering consistency and browser behavior, not a full Burmese phonological cross-product or independent pronunciation accuracy.
 - Final main SHA for this continuation: 813782be578c3179c6b4df65d56bccfd13368ac5. No open PRs remain in this repository.
+
+
+## Exact-current-main reconciliation — 2026-12-16
+
+- Repository default branch was re-read after PR #225. Current `main` is `da4e733c9c9a09482e443a2fb46b50df6373353c` (PR #226 documentation-only exact-main verification); `813782be578c3179c6b4df65d56bccfd13368ac5` remains the PR #225 implementation/evidence merge, not the current branch head.
+- Exact current-main push workflows: tests [49738386428 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49738386428) and Pages deployment [49738386366 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49738386366). The recorded suite result is 365 pytest tests + 68 subtests and 82 browser tests on the preceding implementation closeout; the latest exact-main runs also passed.
+- No generalized medial × onset × rime × tone/phonation rule is added by this reconciliation. Existing bounded YA/RA/WA/HA candidates remain source-scoped and provisional; canonical IPA remains withheld where incomplete. Green's four-way account and the competing eight-category register account remain distinct.
+- Remaining acceptance: lexeme-level source crosswalks for licensed medial × onset families; profile-specific rime spellings and coda realizations; multi-speaker tone/phonation evidence; connected-speech prosody; negative examples and held-out tests. Unsupported cells remain withheld.
+- No open PRs were reported at the current-main inspection. This connector-only session did not provide a local checkout; no local shell/test result is claimed.
