@@ -296,3 +296,16 @@ The full cross-product remains TODO/evidence-limited. The four-tone traditional 
 - Study scope is retained: nine speakers, /a/ only, high/low tones, phrase-medial tokens; separately segmented SG period 78%, no separate period 22%. This does not cover the full phonemic sonorant inventory or all prosodic positions. The separate ICPhS study's 79% result is not merged into this row.
 - Regression test enforces source linkage and `WITHHELD` runtime status. Exact PR-head tests [49812224312 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49812224312), including pytest, npm tests, build and browser tests.
 - **No status promotion:** the Burmese medial × onset × rime × tone/phonation/prosody matrix remains PARTIAL; no general HA rule or IPA gold is promoted.
+
+
+## 2026-12-16 — Green (1995) Table (25): complete source-reported 50-rhyme register
+
+The earlier extraction note that Green's 50-rhyme table could not be reconstructed from OCR is superseded by a direct page-image inspection of the ROA PDF. Printed page 10, Table (25), has now been transcribed into `data/burmese/green-1995-major-rhymes.json` (50 ordered records), validated by `schemas/burmese-green1995-major-rhymes.schema.json` and `tests/test_green_1995_major_rhymes.py`.
+
+- The register preserves Green's four source tone categories: low, high, creaky and checked. It is not merged with the Duan & Zhu (2025) eight-tone double-register analysis.
+- The table includes monophthongal and diphthongal rhyme rows with oral /ʔ/ and placeless nasal /N/ codas. Source notation (underlined low, grave high, acute creaky, glottal checked) is retained verbatim in `source_surface_form`; project `ipa` remains null.
+- The three open [ɛː] rows retain both underlying candidates /ɛ/ and /ai/ because Green explicitly states that the underlying distinction is not recoverable from the open surface form for some words.
+- The open [eː], [øː] and [oː] rows are marked as surface allophones of /ei/, /au/ and /ou/. Diphthongal realizations occur only in closed syllables. /ɛN/ remains a reported accidental gap, not a categorical phonotactic ban.
+- Quantity is recorded as predictable long-open vs short-closed, not as phonemic vowel length.
+
+The 50-row register is a complete transcription of this one source's major-syllable rhyme table, **not** a lexical word list, a medial × onset cross-product, a modern Yangon dialect gold corpus, or a tone/phonation/prosody surface model. Every row remains `SOURCE_REPORTED`, `ipa=null`, and runtime-withheld. No production rule changed.

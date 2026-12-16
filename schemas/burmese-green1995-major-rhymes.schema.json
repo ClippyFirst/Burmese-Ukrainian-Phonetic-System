@@ -1,0 +1,301 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/blob/main/schemas/burmese-green1995-major-rhymes.schema.json",
+  "title": "Green (1995) Burmese major-syllable rhyme evidence",
+  "type": "object",
+  "required": [
+    "schema",
+    "status",
+    "source",
+    "source_notation",
+    "scope",
+    "rhyme_records",
+    "distribution_constraints",
+    "runtime_policy"
+  ],
+  "properties": {
+    "schema": {
+      "const": "burmese-green1995-major-rhymes/v1"
+    },
+    "status": {
+      "const": "SOURCE_REPORTED_NOT_GOLD_NOT_RUNTIME"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "citation",
+        "url",
+        "source_locator"
+      ],
+      "properties": {
+        "source_id": {
+          "const": "GREEN1995"
+        },
+        "citation": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "source_locator": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "source_notation": {
+      "type": "object",
+      "required": [
+        "low",
+        "high",
+        "creaky",
+        "checked",
+        "nasal",
+        "ipa_policy"
+      ],
+      "properties": {
+        "low": {
+          "type": "string"
+        },
+        "high": {
+          "type": "string"
+        },
+        "creaky": {
+          "type": "string"
+        },
+        "checked": {
+          "type": "string"
+        },
+        "nasal": {
+          "type": "string"
+        },
+        "ipa_policy": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "analysis",
+        "rhyme_count",
+        "major_syllables_only",
+        "minor_syllables_included",
+        "underlying_vowels",
+        "tone_categories",
+        "phonemic_vowel_length",
+        "quantity_statement",
+        "coda_inventory",
+        "speaker_sample",
+        "limitations"
+      ],
+      "properties": {
+        "analysis": {
+          "type": "string"
+        },
+        "rhyme_count": {
+          "const": 50
+        },
+        "major_syllables_only": {
+          "const": true
+        },
+        "minor_syllables_included": {
+          "const": false
+        },
+        "underlying_vowels": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "tone_categories": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "enum": [
+              "low",
+              "high",
+              "creaky",
+              "checked"
+            ]
+          }
+        },
+        "phonemic_vowel_length": {
+          "const": false
+        },
+        "quantity_statement": {
+          "type": "string"
+        },
+        "coda_inventory": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "speaker_sample": {
+          "type": "string"
+        },
+        "limitations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "rhyme_records": {
+      "type": "array",
+      "minItems": 50,
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "table_number",
+          "source_rime_group",
+          "underlying_rime_candidates",
+          "underlying_status",
+          "source_surface_form",
+          "tone_category",
+          "source_tone_mark",
+          "coda",
+          "coda_interpretation",
+          "rhyme_shape",
+          "surface_quantity",
+          "status",
+          "ipa",
+          "notes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "table_number": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "source_rime_group": {
+            "type": "string"
+          },
+          "underlying_rime_candidates": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "underlying_status": {
+            "type": "string"
+          },
+          "source_surface_form": {
+            "type": "string"
+          },
+          "tone_category": {
+            "enum": [
+              "low",
+              "high",
+              "creaky",
+              "checked"
+            ]
+          },
+          "source_tone_mark": {
+            "type": "string"
+          },
+          "coda": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "coda_interpretation": {
+            "type": "string"
+          },
+          "rhyme_shape": {
+            "enum": [
+              "CV",
+              "CVC",
+              "CVVC"
+            ]
+          },
+          "surface_quantity": {
+            "enum": [
+              "long_open",
+              "short_closed"
+            ]
+          },
+          "status": {
+            "const": "SOURCE_REPORTED"
+          },
+          "ipa": {
+            "type": "null"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "distribution_constraints": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "statement",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "statement": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "runtime_policy": {
+      "type": "object",
+      "required": [
+        "automatic_ipa_promotion",
+        "automatic_tone_rule_promotion",
+        "automatic_medial_mapping",
+        "ukrainian_mapping",
+        "allowed_use"
+      ],
+      "properties": {
+        "automatic_ipa_promotion": {
+          "const": false
+        },
+        "automatic_tone_rule_promotion": {
+          "const": false
+        },
+        "automatic_medial_mapping": {
+          "const": false
+        },
+        "ukrainian_mapping": {
+          "const": false
+        },
+        "allowed_use": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

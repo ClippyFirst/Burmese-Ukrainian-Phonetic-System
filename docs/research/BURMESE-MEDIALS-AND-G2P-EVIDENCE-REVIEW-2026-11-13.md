@@ -972,3 +972,18 @@ The implementation does not generalize to arbitrary medial-WA sequences, multipl
 ## 2026-12-16 — new controlled acoustic cross-check for four medial-HA forms
 
 The evidence matrix now links Repetti-Ludlow (2023), Phonetica 80(6), to four exact orthographic forms: မှ, ညှ, ဝှ and လှ. The production study's controlled subset used nine speakers, /a/ only, high/low tone and phrase-medial tokens. It reports a separately identifiable spread-glottis period in 78% of voiceless-sonorant tokens, with 22% lacking a separately segmented period. This is useful evidence for the exact tested forms and for treating the voiceless-sonorant realization as variable; it does not establish every HA + onset combination, a complete vowel/rime mapping, or a deterministic phonetic threshold. The 78% Phonetica result remains separate from the 79% ICPhS result. All evidence remains runtime-withheld.
+
+
+## 2026-12-16 — Green (1995) 50-rhyme table recovered from page image
+
+The prior note that OCR corruption prevented a reliable transcription of Green's 50-rhyme table is superseded for the printed Table (25) on p.10. The ROA PDF page image was inspected directly and all 50 rows were transcribed to `data/burmese/green-1995-major-rhymes.json`, with source notation preserved and no IPA normalization.
+
+The transcription records:
+- Four source tone categories (low, high, creaky, checked) and the source's underlined/grave/acute/glottal notation;
+- placeless /N/ vs /ʔ/ coda distinction;
+- diphthongs /ei, ai, au, ou/ in closed rhymes; open [eː], [øː], [oː] as allophones of /ei/, /au/, /ou/;
+- open [ɛː] as underlyingly ambiguous between /ɛ/ and /ai/ in some lexical forms;
+- /ɛN/ as an accidental gap, not a categorical ban;
+- predictable open-long vs closed-short quantity, not phonemic vowel length.
+
+This source table is a major-syllable distributional inventory, not lexical items, a medial × onset cross-product, a modern Yangon acoustic corpus, or sentence-level prosody. All 50 records remain source-reported, `ipa=null`, and runtime-withheld. The four-tone account is not merged with Duan & Zhu (2025).

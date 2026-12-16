@@ -4230,3 +4230,13 @@ This section supersedes the earlier closeout sentence saying that no runtime cod
 - Exact source-listed onset forms in the controlled target-word set: မှ /m̥/, ညှ /ɲ̊/, ဝှ /w̥/, လှ /l̥/. The Phonetica production study used nine speakers, one /a/ nucleus, high/low tones and phrase-medial target tokens. A separately identifiable spread-glottis period occurred in 78% of voiceless-sonorant tokens; 22% lacked a separately segmented period. This is distinct from the separate ICPhS 2023 study's 79% result.
 - Regression test verifies source linkage, exact Unicode sequences, experimental scope and `WITHHELD` runtime status. PR-head workflow [49812224312 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49812224312): wheel registry validation, pytest, npm security/build/generated-data checks, npm tests and built-browser Playwright passed.
 - No runtime phonological rule, canonical IPA row, or full medial × onset × rime × tone/prosody coverage is added. The new evidence is bounded to four onset forms and a narrow experimental environment; full system remains PARTIAL.
+
+
+## Continuation — Green (1995) major-syllable 50-rhyme extraction (2026-12-16)
+
+- Starting main: `333421791f9dfb80ac05fdbb5190593ee05b1e70`; branch: `research/green1995-burmese-fifty-rhymes-evidence-2026-12-16`.
+- Directly inspected the ROA PDF page image for Green (1995), Table (25), printed p.10, after the earlier OCR extraction had been judged unreliable. Added all 50 ordered source-reported rhyme rows to `data/burmese/green-1995-major-rhymes.json`, with a strict schema and regression tests.
+- Preserved the four source tone labels, underlined/grave/acute/glottal notation, placeless /N/ vs /ʔ/ codas, open [eː, øː, oː] allophones, the open [ɛː] /ɛ/~/ai/ ambiguity, and /ɛN/ as an accidental gap. Quantity is predictable, not phonemic.
+- Linked the table to the existing rime/prosody evidence matrix and source claims register. No IPA values, lexical word forms, modern dialect generalization, tone/phonation runtime rule, medial mapping or Ukrainian mapping were added.
+- This closes the source table extraction only. Full medial × onset × rime × tone/phonation/prosody coverage remains PARTIAL/TODO; Green's four-way analysis remains separate from Duan & Zhu's eight-tone proposal.
+- Local tests were not run in this connector-only environment; exact-head hosted CI is required.

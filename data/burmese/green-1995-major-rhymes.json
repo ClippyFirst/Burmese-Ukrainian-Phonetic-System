@@ -1,0 +1,1042 @@
+{
+  "schema": "burmese-green1995-major-rhymes/v1",
+  "status": "SOURCE_REPORTED_NOT_GOLD_NOT_RUNTIME",
+  "source": {
+    "source_id": "GREEN1995",
+    "citation": "Antony Dubach Green (1995), The Prosodic Structure of Burmese: A Constraint-Based Approach, Working Papers of the Cornell Phonetics Laboratory 10, 67–96, Table (25), printed p.10.",
+    "url": "https://roa.rutgers.edu/files/115-0000/115-0000-GREEN-0-0.PDF",
+    "source_locator": "§2.1, Table (25), printed p.10; related discussion pp.8–10."
+  },
+  "source_notation": {
+    "low": "underlined vowel",
+    "high": "grave accent",
+    "creaky": "acute accent",
+    "checked": "glottal coda /ʔ/",
+    "nasal": "placeless /N/; source discusses nasalization and place approximation on the vowel",
+    "ipa_policy": "Source spellings and diacritics are retained verbatim in source_surface_form; ipa is null because these conventions are not normalized to project IPA."
+  },
+  "scope": {
+    "analysis": "Green's four-way major-syllable analysis",
+    "rhyme_count": 50,
+    "major_syllables_only": true,
+    "minor_syllables_included": false,
+    "underlying_vowels": [
+      "/i/",
+      "/u/",
+      "/ɛ/",
+      "/a/",
+      "/ei/",
+      "/ai/",
+      "/ou/",
+      "/au/"
+    ],
+    "tone_categories": [
+      "low",
+      "high",
+      "creaky",
+      "checked"
+    ],
+    "phonemic_vowel_length": false,
+    "quantity_statement": "Major open syllables surface long; major closed syllables surface short.",
+    "coda_inventory": [
+      "/ʔ/",
+      "/N/"
+    ],
+    "speaker_sample": "This is a phonological analysis assembled from cited descriptive sources, not a new controlled speaker sample.",
+    "limitations": [
+      "No lexical item list accompanies the 50-rhyme table.",
+      "No onset or medial cross-product is supplied.",
+      "No tone-by-prosodic-position measurements are supplied by this table.",
+      "This is a four-way analysis and must not be merged with Duan & Zhu's eight-tone account."
+    ]
+  },
+  "rhyme_records": [
+    {
+      "id": "GR95-R01",
+      "table_number": 1,
+      "source_rime_group": "/i/",
+      "underlying_rime_candidates": [
+        "/i/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "i̠:",
+      "tone_category": "low",
+      "source_tone_mark": "underlined vowel",
+      "coda": null,
+      "coda_interpretation": "none",
+      "rhyme_shape": "CV",
+      "surface_quantity": "long_open",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R02",
+      "table_number": 2,
+      "source_rime_group": "/i/",
+      "underlying_rime_candidates": [
+        "/i/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "ì:",
+      "tone_category": "high",
+      "source_tone_mark": "grave",
+      "coda": null,
+      "coda_interpretation": "none",
+      "rhyme_shape": "CV",
+      "surface_quantity": "long_open",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R03",
+      "table_number": 3,
+      "source_rime_group": "/i/",
+      "underlying_rime_candidates": [
+        "/i/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "í:",
+      "tone_category": "creaky",
+      "source_tone_mark": "acute",
+      "coda": null,
+      "coda_interpretation": "none",
+      "rhyme_shape": "CV",
+      "surface_quantity": "long_open",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R04",
+      "table_number": 4,
+      "source_rime_group": "/i/",
+      "underlying_rime_candidates": [
+        "/i/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "iʔ",
+      "tone_category": "checked",
+      "source_tone_mark": "glottal coda",
+      "coda": "ʔ",
+      "coda_interpretation": "glottal stop coda",
+      "rhyme_shape": "CVC",
+      "surface_quantity": "short_closed",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R05",
+      "table_number": 5,
+      "source_rime_group": "/i/",
+      "underlying_rime_candidates": [
+        "/i/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "i̠N",
+      "tone_category": "low",
+      "source_tone_mark": "underlined vowel",
+      "coda": "N",
+      "coda_interpretation": "placeless nasal; source reports vowel nasalization/place approximation",
+      "rhyme_shape": "CVC",
+      "surface_quantity": "short_closed",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R06",
+      "table_number": 6,
+      "source_rime_group": "/i/",
+      "underlying_rime_candidates": [
+        "/i/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "ìN",
+      "tone_category": "high",
+      "source_tone_mark": "grave",
+      "coda": "N",
+      "coda_interpretation": "placeless nasal; source reports vowel nasalization/place approximation",
+      "rhyme_shape": "CVC",
+      "surface_quantity": "short_closed",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R07",
+      "table_number": 7,
+      "source_rime_group": "/i/",
+      "underlying_rime_candidates": [
+        "/i/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "íN",
+      "tone_category": "creaky",
+      "source_tone_mark": "acute",
+      "coda": "N",
+      "coda_interpretation": "placeless nasal; source reports vowel nasalization/place approximation",
+      "rhyme_shape": "CVC",
+      "surface_quantity": "short_closed",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R08",
+      "table_number": 8,
+      "source_rime_group": "/u/",
+      "underlying_rime_candidates": [
+        "/u/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "u̠:",
+      "tone_category": "low",
+      "source_tone_mark": "underlined vowel",
+      "coda": null,
+      "coda_interpretation": "none",
+      "rhyme_shape": "CV",
+      "surface_quantity": "long_open",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R09",
+      "table_number": 9,
+      "source_rime_group": "/u/",
+      "underlying_rime_candidates": [
+        "/u/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "ù:",
+      "tone_category": "high",
+      "source_tone_mark": "grave",
+      "coda": null,
+      "coda_interpretation": "none",
+      "rhyme_shape": "CV",
+      "surface_quantity": "long_open",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R10",
+      "table_number": 10,
+      "source_rime_group": "/u/",
+      "underlying_rime_candidates": [
+        "/u/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "ú:",
+      "tone_category": "creaky",
+      "source_tone_mark": "acute",
+      "coda": null,
+      "coda_interpretation": "none",
+      "rhyme_shape": "CV",
+      "surface_quantity": "long_open",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R11",
+      "table_number": 11,
+      "source_rime_group": "/u/",
+      "underlying_rime_candidates": [
+        "/u/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "uʔ",
+      "tone_category": "checked",
+      "source_tone_mark": "glottal coda",
+      "coda": "ʔ",
+      "coda_interpretation": "glottal stop coda",
+      "rhyme_shape": "CVC",
+      "surface_quantity": "short_closed",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R12",
+      "table_number": 12,
+      "source_rime_group": "/u/",
+      "underlying_rime_candidates": [
+        "/u/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "u̠N",
+      "tone_category": "low",
+      "source_tone_mark": "underlined vowel",
+      "coda": "N",
+      "coda_interpretation": "placeless nasal; source reports vowel nasalization/place approximation",
+      "rhyme_shape": "CVC",
+      "surface_quantity": "short_closed",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R13",
+      "table_number": 13,
+      "source_rime_group": "/u/",
+      "underlying_rime_candidates": [
+        "/u/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "ùN",
+      "tone_category": "high",
+      "source_tone_mark": "grave",
+      "coda": "N",
+      "coda_interpretation": "placeless nasal; source reports vowel nasalization/place approximation",
+      "rhyme_shape": "CVC",
+      "surface_quantity": "short_closed",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R14",
+      "table_number": 14,
+      "source_rime_group": "/u/",
+      "underlying_rime_candidates": [
+        "/u/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "úN",
+      "tone_category": "creaky",
+      "source_tone_mark": "acute",
+      "coda": "N",
+      "coda_interpretation": "placeless nasal; source reports vowel nasalization/place approximation",
+      "rhyme_shape": "CVC",
+      "surface_quantity": "short_closed",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R15",
+      "table_number": 15,
+      "source_rime_group": "/a/",
+      "underlying_rime_candidates": [
+        "/a/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "a̠:",
+      "tone_category": "low",
+      "source_tone_mark": "underlined vowel",
+      "coda": null,
+      "coda_interpretation": "none",
+      "rhyme_shape": "CV",
+      "surface_quantity": "long_open",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R16",
+      "table_number": 16,
+      "source_rime_group": "/a/",
+      "underlying_rime_candidates": [
+        "/a/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "à:",
+      "tone_category": "high",
+      "source_tone_mark": "grave",
+      "coda": null,
+      "coda_interpretation": "none",
+      "rhyme_shape": "CV",
+      "surface_quantity": "long_open",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R17",
+      "table_number": 17,
+      "source_rime_group": "/a/",
+      "underlying_rime_candidates": [
+        "/a/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "á:",
+      "tone_category": "creaky",
+      "source_tone_mark": "acute",
+      "coda": null,
+      "coda_interpretation": "none",
+      "rhyme_shape": "CV",
+      "surface_quantity": "long_open",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R18",
+      "table_number": 18,
+      "source_rime_group": "/a/",
+      "underlying_rime_candidates": [
+        "/a/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "aʔ",
+      "tone_category": "checked",
+      "source_tone_mark": "glottal coda",
+      "coda": "ʔ",
+      "coda_interpretation": "glottal stop coda",
+      "rhyme_shape": "CVC",
+      "surface_quantity": "short_closed",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R19",
+      "table_number": 19,
+      "source_rime_group": "/a/",
+      "underlying_rime_candidates": [
+        "/a/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "a̠N",
+      "tone_category": "low",
+      "source_tone_mark": "underlined vowel",
+      "coda": "N",
+      "coda_interpretation": "placeless nasal; source reports vowel nasalization/place approximation",
+      "rhyme_shape": "CVC",
+      "surface_quantity": "short_closed",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R20",
+      "table_number": 20,
+      "source_rime_group": "/a/",
+      "underlying_rime_candidates": [
+        "/a/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "àN",
+      "tone_category": "high",
+      "source_tone_mark": "grave",
+      "coda": "N",
+      "coda_interpretation": "placeless nasal; source reports vowel nasalization/place approximation",
+      "rhyme_shape": "CVC",
+      "surface_quantity": "short_closed",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R21",
+      "table_number": 21,
+      "source_rime_group": "/a/",
+      "underlying_rime_candidates": [
+        "/a/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "áN",
+      "tone_category": "creaky",
+      "source_tone_mark": "acute",
+      "coda": "N",
+      "coda_interpretation": "placeless nasal; source reports vowel nasalization/place approximation",
+      "rhyme_shape": "CVC",
+      "surface_quantity": "short_closed",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R22",
+      "table_number": 22,
+      "source_rime_group": "/ɛ/",
+      "underlying_rime_candidates": [
+        "/ɛ/",
+        "/ai/"
+      ],
+      "underlying_status": "OPEN_SURFACE_NEUTRALIZATION_UNRESOLVED",
+      "source_surface_form": "ɛ̠:",
+      "tone_category": "low",
+      "source_tone_mark": "underlined vowel",
+      "coda": null,
+      "coda_interpretation": "none",
+      "rhyme_shape": "CV",
+      "surface_quantity": "long_open",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Green states that open [ɛː] may continue underlying /ɛ/ or /ai/; lexical identity cannot be determined from this surface form alone."
+    },
+    {
+      "id": "GR95-R23",
+      "table_number": 23,
+      "source_rime_group": "/ɛ/",
+      "underlying_rime_candidates": [
+        "/ɛ/",
+        "/ai/"
+      ],
+      "underlying_status": "OPEN_SURFACE_NEUTRALIZATION_UNRESOLVED",
+      "source_surface_form": "è:",
+      "tone_category": "high",
+      "source_tone_mark": "grave",
+      "coda": null,
+      "coda_interpretation": "none",
+      "rhyme_shape": "CV",
+      "surface_quantity": "long_open",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Green states that open [ɛː] may continue underlying /ɛ/ or /ai/; lexical identity cannot be determined from this surface form alone."
+    },
+    {
+      "id": "GR95-R24",
+      "table_number": 24,
+      "source_rime_group": "/ɛ/",
+      "underlying_rime_candidates": [
+        "/ɛ/",
+        "/ai/"
+      ],
+      "underlying_status": "OPEN_SURFACE_NEUTRALIZATION_UNRESOLVED",
+      "source_surface_form": "é:",
+      "tone_category": "creaky",
+      "source_tone_mark": "acute",
+      "coda": null,
+      "coda_interpretation": "none",
+      "rhyme_shape": "CV",
+      "surface_quantity": "long_open",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Green states that open [ɛː] may continue underlying /ɛ/ or /ai/; lexical identity cannot be determined from this surface form alone."
+    },
+    {
+      "id": "GR95-R25",
+      "table_number": 25,
+      "source_rime_group": "/ɛ/",
+      "underlying_rime_candidates": [
+        "/ɛ/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "ɛʔ",
+      "tone_category": "checked",
+      "source_tone_mark": "glottal coda",
+      "coda": "ʔ",
+      "coda_interpretation": "glottal stop coda",
+      "rhyme_shape": "CVC",
+      "surface_quantity": "short_closed",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R26",
+      "table_number": 26,
+      "source_rime_group": "/ai/",
+      "underlying_rime_candidates": [
+        "/ai/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "aiʔ",
+      "tone_category": "checked",
+      "source_tone_mark": "glottal coda",
+      "coda": "ʔ",
+      "coda_interpretation": "glottal stop coda",
+      "rhyme_shape": "CVVC",
+      "surface_quantity": "short_closed",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "The /ai/ diphthong is restricted to closed rhymes in this analysis."
+    },
+    {
+      "id": "GR95-R27",
+      "table_number": 27,
+      "source_rime_group": "/ai/",
+      "underlying_rime_candidates": [
+        "/ai/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "a̠iN",
+      "tone_category": "low",
+      "source_tone_mark": "underlined vowel",
+      "coda": "N",
+      "coda_interpretation": "placeless nasal; source reports vowel nasalization/place approximation",
+      "rhyme_shape": "CVVC",
+      "surface_quantity": "short_closed",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R28",
+      "table_number": 28,
+      "source_rime_group": "/ai/",
+      "underlying_rime_candidates": [
+        "/ai/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "àiN",
+      "tone_category": "high",
+      "source_tone_mark": "grave",
+      "coda": "N",
+      "coda_interpretation": "placeless nasal; source reports vowel nasalization/place approximation",
+      "rhyme_shape": "CVVC",
+      "surface_quantity": "short_closed",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R29",
+      "table_number": 29,
+      "source_rime_group": "/ai/",
+      "underlying_rime_candidates": [
+        "/ai/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "áiN",
+      "tone_category": "creaky",
+      "source_tone_mark": "acute",
+      "coda": "N",
+      "coda_interpretation": "placeless nasal; source reports vowel nasalization/place approximation",
+      "rhyme_shape": "CVVC",
+      "surface_quantity": "short_closed",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R30",
+      "table_number": 30,
+      "source_rime_group": "/ei/",
+      "underlying_rime_candidates": [
+        "/ei/"
+      ],
+      "underlying_status": "OPEN_ALLOPHONE",
+      "source_surface_form": "e̠:",
+      "tone_category": "low",
+      "source_tone_mark": "underlined vowel",
+      "coda": null,
+      "coda_interpretation": "none",
+      "rhyme_shape": "CV",
+      "surface_quantity": "long_open",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Open surface monophthong; Green analyzes it as an allophone of the corresponding diphthong (/ei/, /au/, /ou/)."
+    },
+    {
+      "id": "GR95-R31",
+      "table_number": 31,
+      "source_rime_group": "/ei/",
+      "underlying_rime_candidates": [
+        "/ei/"
+      ],
+      "underlying_status": "OPEN_ALLOPHONE",
+      "source_surface_form": "è:",
+      "tone_category": "high",
+      "source_tone_mark": "grave",
+      "coda": null,
+      "coda_interpretation": "none",
+      "rhyme_shape": "CV",
+      "surface_quantity": "long_open",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Open surface monophthong; Green analyzes it as an allophone of the corresponding diphthong (/ei/, /au/, /ou/)."
+    },
+    {
+      "id": "GR95-R32",
+      "table_number": 32,
+      "source_rime_group": "/ei/",
+      "underlying_rime_candidates": [
+        "/ei/"
+      ],
+      "underlying_status": "OPEN_ALLOPHONE",
+      "source_surface_form": "é:",
+      "tone_category": "creaky",
+      "source_tone_mark": "acute",
+      "coda": null,
+      "coda_interpretation": "none",
+      "rhyme_shape": "CV",
+      "surface_quantity": "long_open",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Open surface monophthong; Green analyzes it as an allophone of the corresponding diphthong (/ei/, /au/, /ou/)."
+    },
+    {
+      "id": "GR95-R33",
+      "table_number": 33,
+      "source_rime_group": "/ei/",
+      "underlying_rime_candidates": [
+        "/ei/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "eiʔ",
+      "tone_category": "checked",
+      "source_tone_mark": "glottal coda",
+      "coda": "ʔ",
+      "coda_interpretation": "glottal stop coda",
+      "rhyme_shape": "CVVC",
+      "surface_quantity": "short_closed",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R34",
+      "table_number": 34,
+      "source_rime_group": "/ei/",
+      "underlying_rime_candidates": [
+        "/ei/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "e̠iN",
+      "tone_category": "low",
+      "source_tone_mark": "underlined vowel",
+      "coda": "N",
+      "coda_interpretation": "placeless nasal; source reports vowel nasalization/place approximation",
+      "rhyme_shape": "CVVC",
+      "surface_quantity": "short_closed",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R35",
+      "table_number": 35,
+      "source_rime_group": "/ei/",
+      "underlying_rime_candidates": [
+        "/ei/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "èiN",
+      "tone_category": "high",
+      "source_tone_mark": "grave",
+      "coda": "N",
+      "coda_interpretation": "placeless nasal; source reports vowel nasalization/place approximation",
+      "rhyme_shape": "CVVC",
+      "surface_quantity": "short_closed",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R36",
+      "table_number": 36,
+      "source_rime_group": "/ei/",
+      "underlying_rime_candidates": [
+        "/ei/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "éiN",
+      "tone_category": "creaky",
+      "source_tone_mark": "acute",
+      "coda": "N",
+      "coda_interpretation": "placeless nasal; source reports vowel nasalization/place approximation",
+      "rhyme_shape": "CVVC",
+      "surface_quantity": "short_closed",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R37",
+      "table_number": 37,
+      "source_rime_group": "/au/",
+      "underlying_rime_candidates": [
+        "/au/"
+      ],
+      "underlying_status": "OPEN_ALLOPHONE",
+      "source_surface_form": "ø̠:",
+      "tone_category": "low",
+      "source_tone_mark": "underlined vowel",
+      "coda": null,
+      "coda_interpretation": "none",
+      "rhyme_shape": "CV",
+      "surface_quantity": "long_open",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Open surface monophthong; Green analyzes it as an allophone of the corresponding diphthong (/ei/, /au/, /ou/)."
+    },
+    {
+      "id": "GR95-R38",
+      "table_number": 38,
+      "source_rime_group": "/au/",
+      "underlying_rime_candidates": [
+        "/au/"
+      ],
+      "underlying_status": "OPEN_ALLOPHONE",
+      "source_surface_form": "ø̀:",
+      "tone_category": "high",
+      "source_tone_mark": "grave",
+      "coda": null,
+      "coda_interpretation": "none",
+      "rhyme_shape": "CV",
+      "surface_quantity": "long_open",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Open surface monophthong; Green analyzes it as an allophone of the corresponding diphthong (/ei/, /au/, /ou/)."
+    },
+    {
+      "id": "GR95-R39",
+      "table_number": 39,
+      "source_rime_group": "/au/",
+      "underlying_rime_candidates": [
+        "/au/"
+      ],
+      "underlying_status": "OPEN_ALLOPHONE",
+      "source_surface_form": "ǿ:",
+      "tone_category": "creaky",
+      "source_tone_mark": "acute",
+      "coda": null,
+      "coda_interpretation": "none",
+      "rhyme_shape": "CV",
+      "surface_quantity": "long_open",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Open surface monophthong; Green analyzes it as an allophone of the corresponding diphthong (/ei/, /au/, /ou/)."
+    },
+    {
+      "id": "GR95-R40",
+      "table_number": 40,
+      "source_rime_group": "/au/",
+      "underlying_rime_candidates": [
+        "/au/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "auʔ",
+      "tone_category": "checked",
+      "source_tone_mark": "glottal coda",
+      "coda": "ʔ",
+      "coda_interpretation": "glottal stop coda",
+      "rhyme_shape": "CVVC",
+      "surface_quantity": "short_closed",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R41",
+      "table_number": 41,
+      "source_rime_group": "/au/",
+      "underlying_rime_candidates": [
+        "/au/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "a̠uN",
+      "tone_category": "low",
+      "source_tone_mark": "underlined vowel",
+      "coda": "N",
+      "coda_interpretation": "placeless nasal; source reports vowel nasalization/place approximation",
+      "rhyme_shape": "CVVC",
+      "surface_quantity": "short_closed",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R42",
+      "table_number": 42,
+      "source_rime_group": "/au/",
+      "underlying_rime_candidates": [
+        "/au/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "àuN",
+      "tone_category": "high",
+      "source_tone_mark": "grave",
+      "coda": "N",
+      "coda_interpretation": "placeless nasal; source reports vowel nasalization/place approximation",
+      "rhyme_shape": "CVVC",
+      "surface_quantity": "short_closed",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R43",
+      "table_number": 43,
+      "source_rime_group": "/au/",
+      "underlying_rime_candidates": [
+        "/au/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "áuN",
+      "tone_category": "creaky",
+      "source_tone_mark": "acute",
+      "coda": "N",
+      "coda_interpretation": "placeless nasal; source reports vowel nasalization/place approximation",
+      "rhyme_shape": "CVVC",
+      "surface_quantity": "short_closed",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R44",
+      "table_number": 44,
+      "source_rime_group": "/ou/",
+      "underlying_rime_candidates": [
+        "/ou/"
+      ],
+      "underlying_status": "OPEN_ALLOPHONE",
+      "source_surface_form": "o̠:",
+      "tone_category": "low",
+      "source_tone_mark": "underlined vowel",
+      "coda": null,
+      "coda_interpretation": "none",
+      "rhyme_shape": "CV",
+      "surface_quantity": "long_open",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Open surface monophthong; Green analyzes it as an allophone of the corresponding diphthong (/ei/, /au/, /ou/)."
+    },
+    {
+      "id": "GR95-R45",
+      "table_number": 45,
+      "source_rime_group": "/ou/",
+      "underlying_rime_candidates": [
+        "/ou/"
+      ],
+      "underlying_status": "OPEN_ALLOPHONE",
+      "source_surface_form": "ò:",
+      "tone_category": "high",
+      "source_tone_mark": "grave",
+      "coda": null,
+      "coda_interpretation": "none",
+      "rhyme_shape": "CV",
+      "surface_quantity": "long_open",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Open surface monophthong; Green analyzes it as an allophone of the corresponding diphthong (/ei/, /au/, /ou/)."
+    },
+    {
+      "id": "GR95-R46",
+      "table_number": 46,
+      "source_rime_group": "/ou/",
+      "underlying_rime_candidates": [
+        "/ou/"
+      ],
+      "underlying_status": "OPEN_ALLOPHONE",
+      "source_surface_form": "ó:",
+      "tone_category": "creaky",
+      "source_tone_mark": "acute",
+      "coda": null,
+      "coda_interpretation": "none",
+      "rhyme_shape": "CV",
+      "surface_quantity": "long_open",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Open surface monophthong; Green analyzes it as an allophone of the corresponding diphthong (/ei/, /au/, /ou/)."
+    },
+    {
+      "id": "GR95-R47",
+      "table_number": 47,
+      "source_rime_group": "/ou/",
+      "underlying_rime_candidates": [
+        "/ou/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "ouʔ",
+      "tone_category": "checked",
+      "source_tone_mark": "glottal coda",
+      "coda": "ʔ",
+      "coda_interpretation": "glottal stop coda",
+      "rhyme_shape": "CVVC",
+      "surface_quantity": "short_closed",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R48",
+      "table_number": 48,
+      "source_rime_group": "/ou/",
+      "underlying_rime_candidates": [
+        "/ou/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "o̠uN",
+      "tone_category": "low",
+      "source_tone_mark": "underlined vowel",
+      "coda": "N",
+      "coda_interpretation": "placeless nasal; source reports vowel nasalization/place approximation",
+      "rhyme_shape": "CVVC",
+      "surface_quantity": "short_closed",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R49",
+      "table_number": 49,
+      "source_rime_group": "/ou/",
+      "underlying_rime_candidates": [
+        "/ou/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "òuN",
+      "tone_category": "high",
+      "source_tone_mark": "grave",
+      "coda": "N",
+      "coda_interpretation": "placeless nasal; source reports vowel nasalization/place approximation",
+      "rhyme_shape": "CVVC",
+      "surface_quantity": "short_closed",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    },
+    {
+      "id": "GR95-R50",
+      "table_number": 50,
+      "source_rime_group": "/ou/",
+      "underlying_rime_candidates": [
+        "/ou/"
+      ],
+      "underlying_status": "SOURCE_ANALYSIS",
+      "source_surface_form": "óuN",
+      "tone_category": "creaky",
+      "source_tone_mark": "acute",
+      "coda": "N",
+      "coda_interpretation": "placeless nasal; source reports vowel nasalization/place approximation",
+      "rhyme_shape": "CVVC",
+      "surface_quantity": "short_closed",
+      "status": "SOURCE_REPORTED",
+      "ipa": null,
+      "notes": "Source notation preserved; not normalized to project IPA."
+    }
+  ],
+  "distribution_constraints": [
+    {
+      "id": "GR95-DIPHTHONGS-CLOSED",
+      "statement": "Diphthongs /ei, ai, ou, au/ have diphthongal surface realizations only in closed syllables; in open syllables, /ei, au, ou/ surface as [eː, øː, oː], respectively.",
+      "status": "SOURCE_REPORTED"
+    },
+    {
+      "id": "GR95-MID-MONOPHTHONGS-OPEN",
+      "statement": "Surface mid monophthongs [eː, oː, øː] occur only in open syllables in this analysis.",
+      "status": "SOURCE_REPORTED"
+    },
+    {
+      "id": "GR95-EPSILON-N-GAP",
+      "statement": "The /ɛN/ rhyme is absent in the reported table; Green describes this as an accidental gap, not a categorical ban.",
+      "status": "SOURCE_REPORTED_GAP"
+    },
+    {
+      "id": "GR95-OPEN-EPSILON-AMBIGUITY",
+      "statement": "Open [ɛː] may reflect underlying /ɛ/ or /ai/; Green states that the underlying distinction cannot be determined for some lexical forms from the open surface form.",
+      "status": "LEXICAL_UNRESOLVED"
+    },
+    {
+      "id": "GR95-PLACELESS-CODAS",
+      "statement": "Only placeless /ʔ/ and /N/ occur as codas in the major-syllable analysis; /N/ can be realized through vowel nasalization with context-sensitive place approximation.",
+      "status": "SOURCE_REPORTED"
+    }
+  ],
+  "runtime_policy": {
+    "automatic_ipa_promotion": false,
+    "automatic_tone_rule_promotion": false,
+    "automatic_medial_mapping": false,
+    "ukrainian_mapping": false,
+    "allowed_use": "Research evidence and coverage auditing only."
+  }
+}

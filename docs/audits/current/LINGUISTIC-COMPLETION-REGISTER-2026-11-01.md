@@ -3520,3 +3520,11 @@ No runtime rule, IPA label, gold record, generated artifact or accuracy claim wa
 ## 2026-12-16 — bounded modern acoustic evidence for medial HA
 
 Added `MED-REPETTI2023-HA-SONORANTS-001` to the existing evidence matrix. The Phonetica study supplies controlled acoustic support for four exact source spellings with medial HA: မှ, ညှ, ဝှ and လှ. Its restricted design used nine speakers, one /a/ nucleus, high and low tones, and phrase-medial targets. The reported 78% separately segmented spread-glottis period is kept distinct from the separate ICPhS paper's 79% figure. The 22% without a separately segmented SG period is not treated as evidence of voicing. All four forms remain `WITHHELD` for project runtime; the study does not justify a general medial-HA mapping or complete the onset × rime × prosody matrix. PR #229 merged as `77bc93f64a3b240f9c4a38795d330924d00a2b22`; its full test workflow 49812224312 passed.
+
+
+## 2026-12-16 — Green (1995) 50-rhyme evidence transcription
+
+- **DONE_VERIFIED (bounded source extraction):** Table (25), printed p.10, has been transcribed as 50 ordered records in `data/burmese/green-1995-major-rhymes.json`, with schema and tests. Source notation is preserved and IPA remains null.
+- **DONE_VERIFIED (evidence linkage):** added source claim `CLM-GREEN1995-MAJOR-RHYMES-001` and linked evidence row `GREEN1995-FIFTY-RHYMES-001` to the rime/prosody matrix.
+- **PARTIAL:** this closes the source table extraction only. The register has no lexical word list, no onset/medial cross-product and no sentence-level tone/phonation/prosody tokens. Green's four-way inventory remains separate from Duan & Zhu's eight-tone account.
+- Runtime promotion, IPA gold and Ukrainian mapping remain prohibited by the register's explicit policy. Full Burmese medial × onset × rime × tone/phonation/prosody coverage remains PARTIAL/TODO.
