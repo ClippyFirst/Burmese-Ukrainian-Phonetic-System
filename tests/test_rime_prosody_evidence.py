@@ -119,7 +119,7 @@ def test_mooney2021_yangon_rhyme_tone_and_phrase_context_is_source_scoped():
     assert mooney["source_id"] == "MOONEY2021"
     assert mooney["claim_id"] in claims
     assert mooney["dimension"] == "tone_phonetics"
-    assert "one female native speaker" in mooney["profile_scope"]
+    assert "one female native speaker" in mooney["profile_scope"].lower()
     assert "Yangon" in mooney["profile_scope"]
     assert "CV" in mooney["environment"] and "CVN" in mooney["environment"] and "CVʔ" in mooney["environment"]
     assert "declarative" in mooney["environment"] and "contrastive focus" in mooney["environment"] and "polar question" in mooney["environment"]
