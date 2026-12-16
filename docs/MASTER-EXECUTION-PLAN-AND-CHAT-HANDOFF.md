@@ -4221,3 +4221,12 @@ This section supersedes the earlier closeout sentence saying that no runtime cod
 - No generalized medial × onset × rime × tone/phonation rule is added by this reconciliation. Existing bounded YA/RA/WA/HA candidates remain source-scoped and provisional; canonical IPA remains withheld where incomplete. Green's four-way account and the competing eight-category register account remain distinct.
 - Remaining acceptance: lexeme-level source crosswalks for licensed medial × onset families; profile-specific rime spellings and coda realizations; multi-speaker tone/phonation evidence; connected-speech prosody; negative examples and held-out tests. Unsupported cells remain withheld.
 - No open PRs were reported at the current-main inspection. This connector-only session did not provide a local checkout; no local shell/test result is claimed.
+
+
+## Repetti-Ludlow 2023 medial-HA acoustic evidence — 2026-12-16
+
+- Evidence PR [#229](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/pull/229) merged as `77bc93f64a3b240f9c4a38795d330924d00a2b22`.
+- Connected the existing `REPETTI2023_BURMESE` source and its documentary claims to a new row in `data/burmese/medial_evidence_matrix.csv`.
+- Exact source-listed onset forms in the controlled target-word set: မှ /m̥/, ညှ /ɲ̊/, ဝှ /w̥/, လှ /l̥/. The Phonetica production study used nine speakers, one /a/ nucleus, high/low tones and phrase-medial target tokens. A separately identifiable spread-glottis period occurred in 78% of voiceless-sonorant tokens; 22% lacked a separately segmented period. This is distinct from the separate ICPhS 2023 study's 79% result.
+- Regression test verifies source linkage, exact Unicode sequences, experimental scope and `WITHHELD` runtime status. PR-head workflow [49812224312 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49812224312): wheel registry validation, pytest, npm security/build/generated-data checks, npm tests and built-browser Playwright passed.
+- No runtime phonological rule, canonical IPA row, or full medial × onset × rime × tone/prosody coverage is added. The new evidence is bounded to four onset forms and a narrow experimental environment; full system remains PARTIAL.
