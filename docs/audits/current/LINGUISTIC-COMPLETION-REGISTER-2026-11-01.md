@@ -3503,3 +3503,15 @@ PR #225 and merged main 813782be578c3179c6b4df65d56bccfd13368ac5 passed exact-he
 | Independent IPA gold/audio adjudication | DEFERRED / OUT OF SCOPE | Preserve recorded owner scope; no gold labels or accuracy claims. |
 
 No language rule or data row was added by this reconciliation. Local tests were not run in the connector-only environment.
+
+
+## Kurabe & Lee (2025) Burmese sentence-level phonation study — inspected 2026-12-16
+
+| Workstream | Status | Evidence / acceptance |
+|---|---|---|
+| Primary source record and bounded acoustic claim | DONE_VERIFIED (source extraction only) | Existing source `KURABE_LEE2025` now records the proceedings scope; new claim `CLM-KURABE-LEE2025-SENTENCE-PHONATION-001` records 32 sentences / 16 tone minimal pairs, four speakers, 1,024 vowel tokens, H1*-H2* and f0/duration measures, and the study's stated limitations. |
+| Sentence-level tone/phonation interaction | PARTIAL / source-limited | L/H tone did not shift H1-H2 in V1–V3; final-vowel breathy trailing-off and female/male mean differences were reported. This is a preliminary four-speaker sentence-frame study, not a complete tone inventory or broad population estimate. |
+| Four-tone vs eight-category/two-register adjudication | BLOCKED / unresolved | Kurabe & Lee do not adjudicate the competing phonological analyses; specialist review and comparable controlled data across lexical rimes and prosodic contexts remain required. |
+| Medial × onset × rime × tone/phonation/prosody runtime cross-product | TODO / evidence-limited | The study excludes aspirated onsets and uses only open monosyllables; it supplies no coda or medial cross-product. Acceptance requires lexeme-level source mappings, multi-speaker coverage, coda/rime contrasts, phrase-boundary controls, negative examples and held-out tests. |
+
+No runtime rule, IPA label, gold record, generated artifact or accuracy claim was added. The source strengthens prosodic caution only.

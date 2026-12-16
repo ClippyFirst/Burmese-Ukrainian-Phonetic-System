@@ -1,3 +1,12 @@
+## Burmese sentence-level phonation evidence continuation — 2026-12-16
+
+- Starting `main`: `0018e9b761298231bb7edf8570211da1a72136b2` (PR #227 merged after successful Python/npm/browser and pinned Google Burmese WFST/OpenFst verification).
+- Inspected Kurabe & Lee (2025), “Breathy Phonation in Burmese: A Preliminary Study,” *Proceedings of the 39th General Meeting of the Phonetic Society of Japan*, pp. 19–22.
+- Expanded existing `KURABE_LEE2025` source metadata and registered `CLM-KURABE-LEE2025-SENTENCE-PHONATION-001`: 32 target sentences / 16 tone minimal pairs, four speakers (2F/2M), 1,024 vowel tokens; only open monosyllables with voiced onsets; aspirated onsets excluded; f0/duration and H1*-H2* measures. L/H tone did not shift H1-H2 in V1–V3; final-vowel breathy trailing-off and a female/male mean H1-H2 difference were reported. Authors say f0 has a reduced role in sentence-level tone production and leave phonation's role in tonal categorization for follow-up.
+- Updated the Burmese evidence matrix and completion register. Added a provenance regression requiring this source and claim to remain evidence-only and not become a runtime phonological rule.
+- This study does not resolve the four-tone vs eight-category/two-register analyses and does not test codas, medials or aspirated onsets. No runtime rules, IPA labels, gold records or generated artifacts were added. Local tests were not run in this connector-only environment; exact-head CI pending.
+- Acceptance remains: lexeme-level medial × onset × rime crosswalks; profile-specific coda and checked-syllable evidence; multi-speaker tone/phonation/prosody coverage across rimes and boundaries; held-out negative/positive tests; independent IPA gold remains DEFERRED/OUT OF SCOPE.
+
 ## Lao-style unresolved final-output marker — 2026-11-22
 
 - **DONE_VERIFIED — engineering/UI scope:** PR [#201](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System-/pull/201) merged to `main` as `869c5d80c06f13de7f945a8cf22640382dbccb92`.

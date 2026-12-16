@@ -29,6 +29,25 @@ Antony Green, “Word, Foot, and Syllable Structure in Burmese” (revised from 
 | Repetti-Ludlow (2023), [Phonetica DOI](https://doi.org/10.1515/phon-2022-0026) | Voiceless sonorants show spread-glottis/turbulent cues; duration, F0 and following-vowel excitation contribute | CONSONANT_PHONATION_EVIDENCE, not vowel-tone inventory |
 | LREC 2020, [paper](https://aclanthology.org/2020.lrec-1.777.pdf) | Reports 34 consonants, seven basic vowels, schwa, four diphthongs and four tone categories; tone cues include pitch, contour, length and phonation | SYSTEM_DESCRIPTION, not gold data |
 
+### Sentence-level phonation evidence: Kurabe & Lee (2025)
+
+Kurabe and Lee, “Breathy Phonation in Burmese: A Preliminary Study,” *Proceedings of the 39th General Meeting of the Phonetic Society of Japan* (2025), pp. 19–22, report a controlled sentence-production study that adds evidence about the interaction of tone, phonation and prosodic context.
+
+| Design/result | Source-reported detail | Scope boundary |
+|---|---|---|
+| Participants | Four Burmese speakers, two women and two men; participants came from Burmese-speaking cities and were residing outside Myanmar | Small sample; the paper does not establish a Yangon-only or nationally representative profile |
+| Materials | 32 target sentences forming 16 minimal pairs that differ in tone; each sentence contains four monosyllabic words | Lexical coverage is small and sentence-frame specific |
+| Segmental controls | Only open syllables with voiced onsets; aspirated onsets explicitly excluded | Does not test checked /ʔ/, nasal /N/, medial combinations or aspirated-onset interactions |
+| Tokens | 1,024 vowel tokens (4 target vowel positions × 32 sentences × 2 repetitions × 4 speakers) | Token count is not a lexical inventory size |
+| Measures | Praat f0 and duration; VoiceSauce H1*-H2* spectral tilt sampled at 10 ms intervals | Acoustic measurements, not IPA adjudication |
+| H1*-H2* result | L/H tone changes did not produce a spectral-tilt shift in V1–V3; the final vowel often had breathy trailing-off | Does not establish that phonation never contrasts lexically; it shows limited sentence-context realization in this experiment |
+| Speaker-group result | Mean H1-H2 across vowels: female 10.52, male 4.16 | The authors interpret the group difference as greater breathiness among female speakers; do not turn it into a language-wide gender rule |
+| Tone result | Authors report that f0 plays a reduced role in sentence-level tone production; whether phonation distinguishes tonal categories requires follow-up | Supports context-sensitive caution, not a new four/eight-tone inventory or a deterministic phonation decoder |
+
+This study is useful counter-evidence against assuming that citation-form tone/phonation cues transfer unchanged into sentences. It does not resolve the traditional four-tone vs. eight-category/two-register dispute: it tests a small set of open syllables in a sentence frame, and its authors explicitly leave the phonation contribution to tonal categorization for future research. No source audio was accessed.
+
+**Implementation boundary:** register this as sentence-level experimental evidence only. Do not add tone or phonation rules, alter IPA labels, or infer coda/medial combinations from this study. It strengthens the need for prosodic-context metadata and multi-speaker evidence while leaving the full cross-product PARTIAL/BLOCKED.
+
 Do not average four- and eight-tone inventories. Keep source terminology, speaker variety and phonetic evidence separate pending specialist adjudication.
 
 ## 3. Medials: orthographic sequence is not phonological value
