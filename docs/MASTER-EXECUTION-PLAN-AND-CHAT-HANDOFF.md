@@ -4280,3 +4280,10 @@ This section supersedes the earlier closeout sentence saying that no runtime cod
 - The source has internal reporting inconsistencies: prose identifies /b–p/ as largest although /s–z/ has the largest listed β; prose classifier means do not match the confusion-matrix totals. These are preserved as caveats.
 - **No runtime rule, IPA, Ukrainian mapping, lexical-tone contrast or general sandhi is introduced.** Row remains `WITHHELD`; evidence is limited to its experimental environment.
 - Full medial × onset × rime × tone/phonation/prosody remains PARTIAL/TODO. The Green/Watkins four-category tradition and Duan & Zhu's eight yin/yang proposal remain separate.
+
+
+## Hosted verification closeout — 2026-12-16
+
+- Current `main` after documentation PR #235: `4f87178d781fe57372a85a361fe5819a80a199ba`; main tests [49904031870 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49904031870) and Pages [49904031810 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49904031810).
+- Evidence PR [#237](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/pull/237), head `671050c5b8df1ced3db19e5e7fe0c9399afa61d7`: tests [49905348078 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49905348078), **372 passed + 68 subtests**; Pages [49905347922 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49905347922); optional Epitran raw-output benchmark [49905347978 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49905347978).
+- Earlier un-reconciled PR #236 was closed as superseded by #237; its branch was preserved. PR #237 is open and mergeable; no merge was performed.
