@@ -3550,3 +3550,11 @@ Added `MED-REPETTI2023-HA-SONORANTS-001` to the existing evidence matrix. The Ph
 - Exact-head tests [49834726310 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49834726310) and Pages deployment [49834726051 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49834726051). Post-merge main tests [49835700836 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49835700836) and Pages [49835700772 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49835700772).
 - The stale abstract-only statement is corrected. Four-way traditional analysis remains well_supported within its source tradition; Duan & Zhu's eight yin/yang categories remain analysis_dependent. No audio was accessed and no runtime tone model, IPA or Ukrainian mapping was promoted.
 - Full medial × onset × rime × tone/phonation/prosody coverage remains PARTIAL/TODO; four-tone vs eight-category adjudication remains unresolved.
+
+
+## 2026-12-16 — Ni (2025) onset-F0 evidence linkage
+
+- **DONE_VERIFIED (bounded evidence registration):** linked existing source `NI2025` to `CLM-NI2025-BIDIRECTIONAL-ONSET-F0-001` and `NI25-BIDIRECTIONAL-ONSET-F0-001`; source scope, exact locator, four Yangon-origin bilingual speakers, stimulus limits and reported pair statistics are recorded.
+- **PARTIAL:** this contributes one controlled phonetic F0 perturbation observation across four onset pairs; it does not populate other rimes, codas, medials, major vowels, Creaky/Checked tones, or spontaneous prosodic positions.
+- **WITHHELD:** no lexical tone, sandhi, surface IPA, Ukrainian output or runtime rule is derived. The source's mismatch between prose and confusion-matrix classifier accuracies and its /b–p/ versus /s–z/ effect-size wording are explicitly preserved as reporting caveats.
+- Full Burmese medial × onset × rime × tone/phonation/prosody remains PARTIAL/TODO; four-way and eight-category analyses remain separate and unresolved.
