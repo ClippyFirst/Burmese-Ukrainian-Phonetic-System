@@ -967,3 +967,8 @@ The Ishida 2026 descriptive patterns for U+103D are now represented as two provi
 - closed syllable + no dependent vowel sign + written base+asat coda → /ʊ/ nucleus (example နွမ်း).
 
 The implementation does not generalize to arbitrary medial-WA sequences, multiple medials, conjuncts, kinzi, or a coda-bearing explicit-vowel syllable. For the closed pattern, only /ʊ/ is exposed; the coda remains unresolved. Both paths retain ISHIDA2026 provenance, remain PROVISIONAL_SEGMENTAL_ONLY, and do not create canonical IPA, tone, phonation, quantity, or accuracy claims. The source claim is registered as CLM-MED-WA-001; rule-level records and Python/browser negative controls are added. This bounded diagnostic implementation does not complete the Yangon medial × rime × prosody matrix.
+
+
+## 2026-12-16 — new controlled acoustic cross-check for four medial-HA forms
+
+The evidence matrix now links Repetti-Ludlow (2023), Phonetica 80(6), to four exact orthographic forms: မှ, ညှ, ဝှ and လှ. The production study's controlled subset used nine speakers, /a/ only, high/low tone and phrase-medial tokens. It reports a separately identifiable spread-glottis period in 78% of voiceless-sonorant tokens, with 22% lacking a separately segmented period. This is useful evidence for the exact tested forms and for treating the voiceless-sonorant realization as variable; it does not establish every HA + onset combination, a complete vowel/rime mapping, or a deterministic phonetic threshold. The 78% Phonetica result remains separate from the 79% ICPhS result. All evidence remains runtime-withheld.
