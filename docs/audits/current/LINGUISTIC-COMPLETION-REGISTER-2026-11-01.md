@@ -3557,3 +3557,11 @@ Added `MED-REPETTI2023-HA-SONORANTS-001` to the existing evidence matrix. The Ph
 - Repository engineering gate: DONE_VERIFIED on main `d835fbed8bf06107ad0ade7c63f11c813730d59b`, tests [49837480754 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49837480754), Pages [49837480813 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49837480813).
 - `BUR-MEDIAL-PROSODY-001`: PARTIAL — Green (1995) 50-rhyme extraction, bounded HA acoustic evidence and sentence-level phonation sources do not constitute the full medial × onset × rime × tone/phonation/prosody cross-product. `BUR-TONE-ANALYSIS-001`: PARTIAL / unresolved — keep Green's four-category account distinct from Duan & Zhu's eight yin/yang proposal.
 - Remaining acceptance: source-matched lexical onset/rime crosswalks, coda and positional conditioning, multi-speaker tone/phonation evidence, connected-speech prosody, and negative/held-out tests. Unsupported cells stay withheld; no canonical IPA/Ukrainian values are inferred.
+
+
+## 2026-12-16 — Ni (2025) onset-F0 evidence linkage
+
+- **DONE_VERIFIED (bounded evidence registration):** linked existing source `NI2025` to `CLM-NI2025-BIDIRECTIONAL-ONSET-F0-001` and `NI25-BIDIRECTIONAL-ONSET-F0-001`; source scope, exact locator, four Yangon-origin bilingual speakers, stimulus limits and reported pair statistics are recorded.
+- **PARTIAL:** this contributes one controlled phonetic F0 perturbation observation across four onset pairs; it does not populate other rimes, codas, medials, major vowels, Creaky/Checked tones, compounds, or spontaneous prosodic positions.
+- **WITHHELD:** no lexical tone, sandhi, surface IPA, Ukrainian output or runtime rule is derived. The source's mismatch between prose and confusion-matrix classifier accuracies and its /b–p/ versus /s–z/ effect-size wording are explicitly preserved as reporting caveats.
+- Full Burmese medial × onset × rime × tone/phonation/prosody remains PARTIAL/TODO; four-way and eight-category analyses remain separate and unresolved.
