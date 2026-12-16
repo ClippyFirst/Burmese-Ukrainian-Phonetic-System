@@ -106,3 +106,25 @@ def test_tone_cue_and_contextual_tone_evidence_stays_profile_scoped():
     assert "southern Burmese" in dellwo["reported_realization"]
     assert "10 standard and 10 southern" in dellwo["profile_scope"]
     assert all(row["runtime_status"] == "WITHHELD" for row in (gruber, tian, dellwo))
+
+
+
+def test_mooney2021_yangon_rhyme_tone_and_phrase_context_is_source_scoped():
+    sources = {row["source_id"] for row in rows(DATA / "sources.csv")}
+    claims = {row["claim_id"] for row in rows(DATA / "source_claims.csv")}
+    evidence = {row["evidence_id"]: row for row in rows(DATA / "rime_prosody_evidence.csv")}
+    mooney = evidence["MOONEY21-YANGON-RHYME-PROSODY-001"]
+
+    assert "MOONEY2021" in sources
+    assert mooney["source_id"] == "MOONEY2021"
+    assert mooney["claim_id"] in claims
+    assert mooney["dimension"] == "tone_phonetics"
+    assert "one female native speaker" in mooney["profile_scope"]
+    assert "Yangon" in mooney["profile_scope"]
+    assert "CV" in mooney["environment"] and "CVN" in mooney["environment"] and "CVʔ" in mooney["environment"]
+    assert "declarative" in mooney["environment"] and "contrastive focus" in mooney["environment"] and "polar question" in mooney["environment"]
+    assert "around 102.3 ms" in mooney["reported_realization"]
+    assert "F0 was not significant" in mooney["reported_realization"]
+    assert "Pitch was significant in all three sentential contexts" in mooney["reported_realization"]
+    assert mooney["runtime_status"] == "WITHHELD"
+    assert "do not infer" in mooney["implementation_consequence"].lower()
