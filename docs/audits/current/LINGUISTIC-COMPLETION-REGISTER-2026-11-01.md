@@ -3491,3 +3491,15 @@ The subsequent documentation-only main checkpoint before this closeout was 071a9
 ## Post-merge verification — 2026-12-16
 
 PR #225 and merged main 813782be578c3179c6b4df65d56bccfd13368ac5 passed exact-head and exact-main CI. Tests: 365 passed + 68 subtests; browser suite: 82 passed; Pages deployment: SUCCESS. This verifies the documentation reconciliation and preserves the existing bounded runtime. The full medial × onset × rime × tone/phonation/prosody system remains TODO/evidence-limited; no linguistic coverage claim is upgraded by these engineering checks.
+
+
+## Exact-current-main reconciliation — 2026-12-16
+
+| Item | Status | Evidence / boundary |
+|---|---|---|
+| Current-main engineering verification | DONE_VERIFIED | `main` `da4e733c9c9a09482e443a2fb46b50df6373353c`; tests [49738386428](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49738386428) and Pages [49738386366](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49738386366) SUCCESS. Engineering consistency only; not full phonological coverage or pronunciation accuracy. |
+| Bounded YA/RA/WA/HA medial candidates | DONE_VERIFIED (bounded preview only) | Exact source-scoped candidate paths and parity remain in place; canonical IPA is not promoted by provisional candidates. |
+| Full medial × onset × rime × tone/phonation/prosody | TODO / evidence-limited | Requires lexeme-level source crosswalks, profile-specific coda/rime evidence, multi-speaker phonation/prosody evidence, negative examples and held-out checks. |
+| Independent IPA gold/audio adjudication | DEFERRED / OUT OF SCOPE | Preserve recorded owner scope; no gold labels or accuracy claims. |
+
+No language rule or data row was added by this reconciliation. Local tests were not run in the connector-only environment.
