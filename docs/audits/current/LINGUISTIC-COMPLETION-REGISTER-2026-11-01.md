@@ -3528,3 +3528,9 @@ Added `MED-REPETTI2023-HA-SONORANTS-001` to the existing evidence matrix. The Ph
 - **DONE_VERIFIED (evidence linkage):** added source claim `CLM-GREEN1995-MAJOR-RHYMES-001` and linked evidence row `GREEN1995-FIFTY-RHYMES-001` to the rime/prosody matrix.
 - **PARTIAL:** this closes the source table extraction only. The register has no lexical word list, no onset/medial cross-product and no sentence-level tone/phonation/prosody tokens. Green's four-way inventory remains separate from Duan & Zhu's eight-tone account.
 - Runtime promotion, IPA gold and Ukrainian mapping remain prohibited by the register's explicit policy. Full Burmese medial × onset × rime × tone/phonation/prosody coverage remains PARTIAL/TODO.
+
+## 2026-12-16 — Green (1995) rhyme register merge verification
+
+- **DONE_VERIFIED:** PR #231 merged as `fee9195ab23b823ae6f647603d945d5289288264`; exact PR-head tests [49819090690](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49819090690), PR-head Pages [49819090791](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49819090791), merged-main tests [49820695254](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49820695254) and merged-main Pages [49820695280](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49820695280) all SUCCESS.
+- **PARTIAL/TODO:** the 50-row Green table is a source-specific rime distribution, not the full medial × onset × rime × tone/phonation/prosody cross-product or lexical gold corpus. Four-tone and eight-category analyses remain separate and unresolved.
+- No runtime rule, IPA gold, Ukrainian mapping or pronunciation accuracy claim was added.
