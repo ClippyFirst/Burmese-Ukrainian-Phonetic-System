@@ -20,7 +20,7 @@ def test_rime_prosody_evidence_is_schema_shaped_linked_and_withheld():
     evidence = rows(DATA / "rime_prosody_evidence.csv")
     schema = json.loads((ROOT / "schemas" / "rime_prosody_evidence.schema.json").read_text(encoding="utf-8"))
 
-    assert len(evidence) == 19
+    assert len(evidence) == 20
     assert len({row["evidence_id"] for row in evidence}) == len(evidence)
     for row in evidence:
         jsonschema.validate(row, schema)
@@ -106,3 +106,21 @@ def test_tone_cue_and_contextual_tone_evidence_stays_profile_scoped():
     assert "southern Burmese" in dellwo["reported_realization"]
     assert "10 standard and 10 southern" in dellwo["profile_scope"]
     assert all(row["runtime_status"] == "WITHHELD" for row in (gruber, tian, dellwo))
+
+
+def test_ni2025_bidirectional_onset_f0_is_profile_scoped_and_withheld():
+    sources = {row["source_id"] for row in rows(DATA / "sources.csv")}
+    claims = {row["claim_id"] for row in rows(DATA / "source_claims.csv")}
+    evidence = {row["evidence_id"]: row for row in rows(DATA / "rime_prosody_evidence.csv")}
+    ni = evidence["NI25-BIDIRECTIONAL-ONSET-F0-001"]
+
+    assert ni["source_id"] in sources
+    assert ni["claim_id"] in claims
+    assert ni["dimension"] == "tone_phonetics"
+    assert "four native burmese–english bilinguals" in ni["profile_scope"].lower()
+    assert "all originally from yangon" in ni["profile_scope"].lower()
+    assert "following voiceless onset is associated with higher F0" in ni["reported_realization"]
+    assert "/d–t/" in ni["reported_realization"] and "not significant" in ni["reported_realization"]
+    assert "four onset pairs" in ni["environment"]
+    assert ni["runtime_status"] == "WITHHELD"
+    assert "Do not infer lexical tone" in ni["implementation_consequence"]
