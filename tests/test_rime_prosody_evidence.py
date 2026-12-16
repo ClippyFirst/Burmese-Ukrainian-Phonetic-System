@@ -115,6 +115,8 @@ def test_ni2025_bidirectional_onset_f0_is_profile_scoped_and_withheld():
     ni = evidence["NI25-BIDIRECTIONAL-ONSET-F0-001"]
 
     assert ni["source_id"] in sources
+    source_rows = {row["source_id"]: row for row in rows(DATA / "sources.csv")}
+    assert source_rows["NI2025"]["title"] == "Bidirectional Consonantal Effects on Vowel F0 Production in Burmese"
     assert ni["claim_id"] in claims
     assert ni["dimension"] == "tone_phonetics"
     assert "four native burmese–english bilinguals" in ni["profile_scope"].lower()
