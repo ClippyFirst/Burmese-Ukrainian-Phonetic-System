@@ -612,7 +612,7 @@
       "underlying_rime_candidates": [
         "/ei/"
       ],
-      "underlying_status": "SOURCE_ANALYSIS",
+      "underlying_status": "OPEN_ALLOPHONE",
       "source_surface_form": "e̠:",
       "tone_category": "low",
       "source_tone_mark": "underlined vowel",
@@ -631,7 +631,7 @@
       "underlying_rime_candidates": [
         "/ei/"
       ],
-      "underlying_status": "SOURCE_ANALYSIS",
+      "underlying_status": "OPEN_ALLOPHONE",
       "source_surface_form": "è:",
       "tone_category": "high",
       "source_tone_mark": "grave",
@@ -650,7 +650,7 @@
       "underlying_rime_candidates": [
         "/ei/"
       ],
-      "underlying_status": "SOURCE_ANALYSIS",
+      "underlying_status": "OPEN_ALLOPHONE",
       "source_surface_form": "é:",
       "tone_category": "creaky",
       "source_tone_mark": "acute",
@@ -745,7 +745,7 @@
       "underlying_rime_candidates": [
         "/au/"
       ],
-      "underlying_status": "SOURCE_ANALYSIS",
+      "underlying_status": "OPEN_ALLOPHONE",
       "source_surface_form": "ø̠:",
       "tone_category": "low",
       "source_tone_mark": "underlined vowel",
@@ -764,7 +764,7 @@
       "underlying_rime_candidates": [
         "/au/"
       ],
-      "underlying_status": "SOURCE_ANALYSIS",
+      "underlying_status": "OPEN_ALLOPHONE",
       "source_surface_form": "ø̀:",
       "tone_category": "high",
       "source_tone_mark": "grave",
@@ -783,7 +783,7 @@
       "underlying_rime_candidates": [
         "/au/"
       ],
-      "underlying_status": "SOURCE_ANALYSIS",
+      "underlying_status": "OPEN_ALLOPHONE",
       "source_surface_form": "ǿ:",
       "tone_category": "creaky",
       "source_tone_mark": "acute",
@@ -878,7 +878,7 @@
       "underlying_rime_candidates": [
         "/ou/"
       ],
-      "underlying_status": "SOURCE_ANALYSIS",
+      "underlying_status": "OPEN_ALLOPHONE",
       "source_surface_form": "o̠:",
       "tone_category": "low",
       "source_tone_mark": "underlined vowel",
@@ -897,7 +897,7 @@
       "underlying_rime_candidates": [
         "/ou/"
       ],
-      "underlying_status": "SOURCE_ANALYSIS",
+      "underlying_status": "OPEN_ALLOPHONE",
       "source_surface_form": "ò:",
       "tone_category": "high",
       "source_tone_mark": "grave",
@@ -916,7 +916,7 @@
       "underlying_rime_candidates": [
         "/ou/"
       ],
-      "underlying_status": "SOURCE_ANALYSIS",
+      "underlying_status": "OPEN_ALLOPHONE",
       "source_surface_form": "ó:",
       "tone_category": "creaky",
       "source_tone_mark": "acute",
