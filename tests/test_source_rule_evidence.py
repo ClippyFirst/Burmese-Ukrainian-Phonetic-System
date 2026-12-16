@@ -781,7 +781,7 @@ def test_kurabe_lee_sentence_phonation_study_is_scoped_and_not_promoted_to_runti
     assert claim["source_id"] == source["source_id"]
     assert claim["evidence_type"] == "experimental_acoustic_results"
     assert claim["status"] == "ANALYSIS_DEPENDENT"
-    assert "did not vary with L/H tone in V1–V3" in claim["claim"]
+    assert "did not vary with L/H tone in the first three vowel positions" in claim["claim"]
     assert "neither resolves four-tone vs eight-tone analyses" in claim["claim"]
     assert "open syllables only" in claim["scope"]
     assert not any(row["source_id"] == "KURABE_LEE2025" for row in rules), (
