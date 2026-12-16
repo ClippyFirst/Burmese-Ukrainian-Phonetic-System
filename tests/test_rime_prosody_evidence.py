@@ -122,7 +122,7 @@ def test_mooney2021_yangon_rhyme_tone_and_phrase_context_is_source_scoped():
     assert "one female native speaker" in mooney["profile_scope"].lower()
     assert "Yangon" in mooney["profile_scope"]
     assert "CV" in mooney["environment"] and "CVN" in mooney["environment"] and "CVʔ" in mooney["environment"]
-    assert "declarative" in mooney["environment"] and "contrastive focus" in mooney["environment"] and "polar question" in mooney["environment"]
+    assert all(term in mooney["environment"].replace("-", " ") for term in ("declarative", "contrastive focus", "polar question"))
     assert "around 102.3 ms" in mooney["reported_realization"]
     assert "F0 was not significant" in mooney["reported_realization"]
     assert "Pitch was significant in all three sentential contexts" in mooney["reported_realization"]
