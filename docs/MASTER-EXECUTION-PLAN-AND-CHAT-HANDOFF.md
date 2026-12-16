@@ -4247,3 +4247,10 @@ This section supersedes the earlier closeout sentence saying that no runtime cod
 - Exact PR-head tests [49819090690 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49819090690); exact PR-head Pages deployment [49819090791 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49819090791).
 - Exact merged-main tests [49820695254 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49820695254); merged-main Pages deployment [49820695280 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49820695280).
 - Bounded Green (1995) 50-rhyme extraction is DONE_VERIFIED. Full medial × onset × rime × tone/phonation/prosody remains PARTIAL/TODO; Green's four-way model remains separate from Duan & Zhu's eight-tone proposal. No runtime IPA or Ukrainian mapping was enabled.
+
+
+## Duan & Zhu (2025) source-scope consistency correction — 2026-12-16
+
+- Reconciled the older CLM-DUAN2025-TONE-001 row with the canonical DUAN2025 source record: full text inspected; no audio accessed; five mixed-region speakers, 89 word types and 694 valid tokens; T1/T3 inter- and intra-speaker variation noted.
+- Added a regression test asserting that source record, claim, sample and analysis registry remain consistent. The four-way traditional analysis remains well_supported; the eight-tone double-register proposal remains analysis_dependent and is not promoted to project consensus.
+- This is a provenance correction, not new phonological evidence or a runtime change. Full medial × onset × rime × tone/phonation/prosody remains PARTIAL/TODO.
