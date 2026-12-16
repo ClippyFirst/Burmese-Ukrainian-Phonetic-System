@@ -24,9 +24,11 @@ def test_green_1995_rhyme_distribution_preserves_source_constraints():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     rows = data["rhyme_records"]
     assert not any(row["source_rime_group"] == "/ɛ/" and row["coda"] == "N" for row in rows)
-    assert not any(row["source_rime_group"] in {"/ai/", "/ei/", "/au/", "/ou/"} and row["coda"] is None for row in rows)
     open_allophones = [row for row in rows if row["source_rime_group"] in {"/ei/", "/au/", "/ou/"} and row["coda"] is None]
     assert len(open_allophones) == 9
+    assert not any(row["source_rime_group"] == "/ai/" and row["coda"] is None for row in rows)
+    assert all(row["underlying_status"] == "OPEN_ALLOPHONE" for row in open_allophones)
+    assert all(row["source_surface_form"].endswith(":") and len(row["source_surface_form"].rstrip(":")) == 1 for row in open_allophones)
     assert all("allophone" in row["notes"].lower() for row in open_allophones)
     ambiguous = [row for row in rows if row["source_rime_group"] == "/ɛ/" and row["coda"] is None]
     assert len(ambiguous) == 3
