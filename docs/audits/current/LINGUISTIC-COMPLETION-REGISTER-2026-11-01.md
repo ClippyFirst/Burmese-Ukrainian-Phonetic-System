@@ -3487,3 +3487,7 @@ The subsequent documentation-only main checkpoint before this closeout was 071a9
 | Rime distribution and coda-conditioned vowels | PARTIAL / WITHHELD | Green (2005) and Mooney (2021) evidence is registered and schema-tested; open mid vowels, closed diphthongs, nasal vs checked distinctions and alternations are not a complete Burmese-script-to-IPA mapping. |
 | Tone × phonation × duration × prosody | PARTIAL / WITHHELD | Four-way traditional, eight-tone double-register, and TTS-oriented analyses remain distinct. No model is selected as a universal default; tone/phonation/quantity stay unresolved in runtime output. |
 | Full productive medial × onset × rime × prosody system | TODO / evidence-limited | Acceptance: lexeme-level source crosswalks for each productive family, profile definition, multi-speaker audio/IPA adjudication, explicit negative examples, held-out tests and Python/browser parity. |
+
+## Post-merge verification — 2026-12-16
+
+PR #225 and merged main 813782be578c3179c6b4df65d56bccfd13368ac5 passed exact-head and exact-main CI. Tests: 365 passed + 68 subtests; browser suite: 82 passed; Pages deployment: SUCCESS. This verifies the documentation reconciliation and preserves the existing bounded runtime. The full medial × onset × rime × tone/phonation/prosody system remains TODO/evidence-limited; no linguistic coverage claim is upgraded by these engineering checks.
