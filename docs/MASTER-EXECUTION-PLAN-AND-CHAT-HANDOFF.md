@@ -4254,3 +4254,11 @@ This section supersedes the earlier closeout sentence saying that no runtime cod
 - Reconciled the older CLM-DUAN2025-TONE-001 row with the canonical DUAN2025 source record: full text inspected; no audio accessed; five mixed-region speakers, 89 word types and 694 valid tokens; T1/T3 inter- and intra-speaker variation noted.
 - Added a regression test asserting that source record, claim, sample and analysis registry remain consistent. The four-way traditional analysis remains well_supported; the eight-tone double-register proposal remains analysis_dependent and is not promoted to project consensus.
 - This is a provenance correction, not new phonological evidence or a runtime change. Full medial × onset × rime × tone/phonation/prosody remains PARTIAL/TODO.
+
+
+## 2026-12-16 — Duan & Zhu source-scope correction merge verification
+
+- PR [#233](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/pull/233) merged as `0d0fcb2a45976e1007a28592a10b76115e319eb8`.
+- Exact-head tests [49834726310 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49834726310) and Pages deployment [49834726051 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49834726051). Post-merge main tests [49835700836 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49835700836) and Pages [49835700772 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49835700772).
+- The stale abstract-only statement is corrected. Four-way traditional analysis remains well_supported within its source tradition; Duan & Zhu's eight yin/yang categories remain analysis_dependent. No audio was accessed and no runtime tone model, IPA or Ukrainian mapping was promoted.
+- Full medial × onset × rime × tone/phonation/prosody coverage remains PARTIAL/TODO; four-tone vs eight-category adjudication remains unresolved.
