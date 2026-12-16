@@ -3565,3 +3565,10 @@ Added `MED-REPETTI2023-HA-SONORANTS-001` to the existing evidence matrix. The Ph
 - **PARTIAL:** this contributes one controlled phonetic F0 perturbation observation across four onset pairs; it does not populate other rimes, codas, medials, major vowels, Creaky/Checked tones, compounds, or spontaneous prosodic positions.
 - **WITHHELD:** no lexical tone, sandhi, surface IPA, Ukrainian output or runtime rule is derived. The source's mismatch between prose and confusion-matrix classifier accuracies and its /b–p/ versus /s–z/ effect-size wording are explicitly preserved as reporting caveats.
 - Full Burmese medial × onset × rime × tone/phonation/prosody remains PARTIAL/TODO; four-way and eight-category analyses remain separate and unresolved.
+
+
+## 2026-12-16 — Burmese Ni (2025) verification status
+
+- **DONE_VERIFIED:** PR #237 head `671050c5b8df1ced3db19e5e7fe0c9399afa61d7` passed hosted tests (372 + 68 subtests), Pages deployment and optional Epitran raw-output benchmark: runs 49905348078, 49905347922 and 49905347978.
+- **DONE_VERIFIED:** current main after PR #235 merge (`4f87178d781fe57372a85a361fe5819a80a199ba`) passed tests and Pages (49904031870, 49904031810).
+- PR #236 closed as superseded by #237; branch retained. PR #237 remains open for integration review.
