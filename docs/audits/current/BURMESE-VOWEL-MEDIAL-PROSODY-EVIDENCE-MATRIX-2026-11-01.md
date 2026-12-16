@@ -288,3 +288,11 @@ Source: Richard Ishida, [Burmese Orthography Notes](https://r12a.github.io/scrip
 The evidence registry is already broader than the runtime: four medials are orthographically established, while phonological rules are intentionally limited to source-located contexts. Green's 2005 source-scoped distribution claims (mid monophthongs /e o ɔ/ in open syllables; diphthongs with /ʔ/ or /N/; nasal-rhyme tone restrictions) and Mooney's experimental observations must remain evidence records, not universal spelling rules. The corresponding test suite asserts that these rows remain WITHHELD.
 
 The full cross-product remains TODO/evidence-limited. The four-tone traditional analysis, eight-tone double-register proposal and TTS synthesis model are separate analyses. Acceptance requires profile-specific lexical mappings, source locators, representative positive/negative cells, audio/phonation evidence and independently held-out evaluation. No unsupported runtime mappings were added.
+
+
+## 2026-12-16 — Repetti-Ludlow (2023) medial-HA evidence linked
+
+- **DONE_VERIFIED (evidence integration):** PR [#229](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/pull/229), merge SHA `77bc93f64a3b240f9c4a38795d330924d00a2b22`. The existing Phonetica 2023 source and claims are now linked from the medial evidence matrix for the four controlled forms မှ /m̥/, ညှ /ɲ̊/, ဝှ /w̥/, and လှ /l̥/.
+- Study scope is retained: nine speakers, /a/ only, high/low tones, phrase-medial tokens; separately segmented SG period 78%, no separate period 22%. This does not cover the full phonemic sonorant inventory or all prosodic positions. The separate ICPhS study's 79% result is not merged into this row.
+- Regression test enforces source linkage and `WITHHELD` runtime status. Exact PR-head tests [49812224312 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49812224312), including pytest, npm tests, build and browser tests.
+- **No status promotion:** the Burmese medial × onset × rime × tone/phonation/prosody matrix remains PARTIAL; no general HA rule or IPA gold is promoted.
