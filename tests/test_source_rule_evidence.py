@@ -776,13 +776,13 @@ def test_kurabe_lee_sentence_phonation_study_is_scoped_and_not_promoted_to_runti
     claim = claims["CLM-KURABE-LEE2025-SENTENCE-PHONATION-001"]
     assert source["type"] == "conference_paper"
     assert "1,024 vowel tokens" in source["scope"]
-    assert "aspirated onsets excluded" in source["scope"]
+    assert "aspirated onsets explicitly excluded" in source["scope"]
     assert "no coda/medial cross-product" in source["scope"]
     assert claim["source_id"] == source["source_id"]
     assert claim["evidence_type"] == "experimental_acoustic_results"
     assert claim["status"] == "ANALYSIS_DEPENDENT"
-    assert "did not produce a spectral-tilt shift" in claim["claim"]
-    assert "does not resolve four-tone vs eight-tone" in claim["claim"]
+    assert "did not vary with L/H tone in V1–V3" in claim["claim"]
+    assert "neither resolves four-tone vs eight-tone analyses" in claim["claim"]
     assert "open syllables only" in claim["scope"]
     assert not any(row["source_id"] == "KURABE_LEE2025" for row in rules), (
         "sentence-level preliminary evidence must not be promoted to a runtime rule"
