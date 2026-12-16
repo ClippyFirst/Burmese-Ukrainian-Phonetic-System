@@ -3557,3 +3557,11 @@ Added `MED-REPETTI2023-HA-SONORANTS-001` to the existing evidence matrix. The Ph
 - Repository engineering gate: DONE_VERIFIED on main `d835fbed8bf06107ad0ade7c63f11c813730d59b`, tests [49837480754 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49837480754), Pages [49837480813 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49837480813).
 - `BUR-MEDIAL-PROSODY-001`: PARTIAL — Green (1995) 50-rhyme extraction, bounded HA acoustic evidence and sentence-level phonation sources do not constitute the full medial × onset × rime × tone/phonation/prosody cross-product. `BUR-TONE-ANALYSIS-001`: PARTIAL / unresolved — keep Green's four-category account distinct from Duan & Zhu's eight yin/yang proposal.
 - Remaining acceptance: source-matched lexical onset/rime crosswalks, coda and positional conditioning, multi-speaker tone/phonation evidence, connected-speech prosody, and negative/held-out tests. Unsupported cells stay withheld; no canonical IPA/Ukrainian values are inferred.
+
+
+## 2026-12-17 — Mooney & Repetti-Ludlow (2021) bounded Yangon evidence
+
+- **PARTIAL (source evidence coverage):** added the existing MOONEY2021 source's single-speaker Yangon rhyme × tone × phrase-context observations to the machine-readable evidence register and linked claim. The study covers open CV, closed nasalized CVN and closed killed CVʔ, plus phrase-medial declarative, contrastive-focus and polar-question contexts.
+- **DONE_VERIFIED only after exact-head CI:** the source/claim/evidence linkage and schema/test acceptance must pass on the final PR head before engineering registration is marked complete.
+- **WITHHELD:** no formant-derived vowel value, lexical IPA, Ukrainian mapping, runtime tone rule or complete four-way/eight-category reconciliation is derived. One speaker, missing complete word list/token counts, no raw audio and no complete coda × tone × context cross-tabulation remain limitations.
+- **Overall Burmese matrix:** PARTIAL/TODO; full medial × onset × rime × tone/phonation × prosody cross-product remains unfilled. The four-category and eight-category analyses remain separate.
