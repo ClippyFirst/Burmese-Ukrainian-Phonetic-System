@@ -3550,3 +3550,10 @@ Added `MED-REPETTI2023-HA-SONORANTS-001` to the existing evidence matrix. The Ph
 - Exact-head tests [49834726310 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49834726310) and Pages deployment [49834726051 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49834726051). Post-merge main tests [49835700836 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49835700836) and Pages [49835700772 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49835700772).
 - The stale abstract-only statement is corrected. Four-way traditional analysis remains well_supported within its source tradition; Duan & Zhu's eight yin/yang categories remain analysis_dependent. No audio was accessed and no runtime tone model, IPA or Ukrainian mapping was promoted.
 - Full medial × onset × rime × tone/phonation/prosody coverage remains PARTIAL/TODO; four-tone vs eight-category adjudication remains unresolved.
+
+
+## 2026-12-16 current-main continuation reconciliation
+
+- Repository engineering gate: DONE_VERIFIED on main `d835fbed8bf06107ad0ade7c63f11c813730d59b`, tests [49837480754 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49837480754), Pages [49837480813 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49837480813).
+- `BUR-MEDIAL-PROSODY-001`: PARTIAL — Green (1995) 50-rhyme extraction, bounded HA acoustic evidence and sentence-level phonation sources do not constitute the full medial × onset × rime × tone/phonation/prosody cross-product. `BUR-TONE-ANALYSIS-001`: PARTIAL / unresolved — keep Green's four-category account distinct from Duan & Zhu's eight yin/yang proposal.
+- Remaining acceptance: source-matched lexical onset/rime crosswalks, coda and positional conditioning, multi-speaker tone/phonation evidence, connected-speech prosody, and negative/held-out tests. Unsupported cells stay withheld; no canonical IPA/Ukrainian values are inferred.
