@@ -4196,3 +4196,10 @@ This section supersedes the earlier closeout sentence saying that no runtime cod
 - No new generalized Burmese pronunciation rule was added: current source rows do not establish a complete medial × onset × rime × tone/phonation cross-product, and the competing four-tone/eight-tone analyses are not interchangeable.
 - Remaining acceptance: profile-specific lexical probes for every licensed medial × onset family; source-located rime spelling crosswalks; multi-speaker tone/phonation evidence; connected prosody and coda realization; independently reviewed held-out examples. Keep unsupported cells withheld.
 - Existing code and regression tests were preserved; exact-head CI status will be recorded after PR creation. Readiness remains partial research prototype.
+
+## Post-merge verification — 2026-12-16
+
+- PR #225 merged as 813782be578c3179c6b4df65d56bccfd13368ac5. Exact PR-head tests run 49736172205 SUCCESS; PR Pages build/deploy run 49736172088 SUCCESS.
+- Exact merged-main tests run 49736729383 SUCCESS; exact merged-main Pages build/deploy run 49736729372 SUCCESS.
+- Test evidence: 365 pytest tests and 68 subtests passed; browser suite reported 82 passed. These verify engineering consistency and browser behavior, not a full Burmese phonological cross-product or independent pronunciation accuracy.
+- Final main SHA for this continuation: 813782be578c3179c6b4df65d56bccfd13368ac5. No open PRs remain in this repository.
