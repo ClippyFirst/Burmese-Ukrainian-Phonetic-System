@@ -123,4 +123,4 @@ def test_ni2025_bidirectional_onset_f0_is_profile_scoped_and_withheld():
     assert "/d–t/" in ni["reported_realization"] and "not significant" in ni["reported_realization"]
     assert "four onset pairs" in ni["environment"]
     assert ni["runtime_status"] == "WITHHELD"
-    assert "not a lexical tone rule" in ni["implementation_consequence"]
+    assert "Do not infer lexical tone" in ni["implementation_consequence"]
