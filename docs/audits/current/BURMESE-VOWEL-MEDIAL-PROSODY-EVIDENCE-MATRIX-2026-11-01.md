@@ -309,3 +309,7 @@ The earlier extraction note that Green's 50-rhyme table could not be reconstruct
 - Quantity is recorded as predictable long-open vs short-closed, not as phonemic vowel length.
 
 The 50-row register is a complete transcription of this one source's major-syllable rhyme table, **not** a lexical word list, a medial × onset cross-product, a modern Yangon dialect gold corpus, or a tone/phonation/prosody surface model. Every row remains `SOURCE_REPORTED`, `ipa=null`, and runtime-withheld. No production rule changed.
+
+## 2026-12-16 — Green (1995) 50-rhyme register verification
+
+PR [#231](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/pull/231) merged as `fee9195ab23b823ae6f647603d945d5289288264`. Exact PR-head tests [49819090690](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49819090690), PR-head Pages deployment [49819090791](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49819090791), exact-main tests [49820695254](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49820695254) and exact-main Pages deployment [49820695280](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49820695280) all completed SUCCESS. The source-table extraction is DONE_VERIFIED; full onset/medial/rime/prosody cross-product remains PARTIAL. Four-way and eight-category tone analyses remain distinct.
