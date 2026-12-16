@@ -4271,3 +4271,12 @@ This section supersedes the earlier closeout sentence saying that no runtime cod
 - Evidence state: Green (1995) 50 ordered rhyme rows and Repetti-Ludlow (2023) medial-HA acoustic evidence are integrated; Duan & Zhu (2025) source scope is corrected. Green's four-way traditional analysis remains distinct from the eight-category yin/yang proposal; neither is silently collapsed into the other. Source-level evidence remains bounded and does not yet form the full medial × onset × rime × tone/phonation/prosody cross-product.
 - Remaining acceptance: licensed source-matched lexeme/onset/rime crosswalks; profile-specific coda and rime realization; multi-speaker tone/phonation evidence; connected-speech prosody; negative and held-out tests; and qualified analysis of competing tone-category accounts. No project IPA/Ukrainian mapping is promoted for unsupported cells. Local tests were not run in this connector-only environment; hosted main workflows are the available verification evidence.
 - Readiness: engineering-verified partial research prototype, not a linguistically validated/release-ready transcription system.
+
+
+## Ni (2025) Burmese onset-F0 evidence — 2026-12-16
+
+- Existing source record `NI2025` is now linked to claim `CLM-NI2025-BIDIRECTIONAL-ONSET-F0-001` and matrix row `NI25-BIDIRECTIONAL-ONSET-F0-001`; PR [#237](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/pull/237).
+- Direct scope: four Yangon-origin Burmese–English bilinguals; remote elicitation of /ʔə/ minor + open /a/ major syllables, High/Low major tone, four onset-voicing pairs, fixed carrier. F0 effects are reported anticipatorily and as carry-over. Three pair contrasts significant; /d–t/ same direction but not significant.
+- The source has internal reporting inconsistencies: prose identifies /b–p/ as largest although /s–z/ has the largest listed β; prose classifier means do not match the confusion-matrix totals. These are preserved as caveats.
+- **No runtime rule, IPA, Ukrainian mapping, lexical-tone contrast or general sandhi is introduced.** Row remains `WITHHELD`; evidence is limited to its experimental environment.
+- Full medial × onset × rime × tone/phonation/prosody remains PARTIAL/TODO. The Green/Watkins four-category tradition and Duan & Zhu's eight yin/yang proposal remain separate.
