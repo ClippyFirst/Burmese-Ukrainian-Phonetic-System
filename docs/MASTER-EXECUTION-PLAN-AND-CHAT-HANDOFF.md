@@ -4262,3 +4262,12 @@ This section supersedes the earlier closeout sentence saying that no runtime cod
 - Exact-head tests [49834726310 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49834726310) and Pages deployment [49834726051 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49834726051). Post-merge main tests [49835700836 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49835700836) and Pages [49835700772 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49835700772).
 - The stale abstract-only statement is corrected. Four-way traditional analysis remains well_supported within its source tradition; Duan & Zhu's eight yin/yang categories remain analysis_dependent. No audio was accessed and no runtime tone model, IPA or Ukrainian mapping was promoted.
 - Full medial × onset × rime × tone/phonation/prosody coverage remains PARTIAL/TODO; four-tone vs eight-category adjudication remains unresolved.
+
+
+## Ni (2025) Burmese onset-F0 evidence — 2026-12-16
+
+- Existing source record `NI2025` is now linked to claim `CLM-NI2025-BIDIRECTIONAL-ONSET-F0-001` and matrix row `NI25-BIDIRECTIONAL-ONSET-F0-001`; PR [#236](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/pull/236).
+- Direct scope: four Yangon-origin Burmese–English bilinguals; remote elicitation of /ʔə/ minor + open /a/ major syllables, High/Low major tone, four onset-voicing pairs, fixed carrier. F0 effects are reported anticipatorily and as carry-over. Three pair contrasts significant; /d–t/ same direction but not significant.
+- The source has internal reporting inconsistencies: prose identifies /b–p/ as largest although /s–z/ has the largest listed β; prose classifier means do not match the confusion-matrix totals. These are preserved as caveats.
+- **No runtime rule, IPA, Ukrainian mapping, lexical-tone contrast or general sandhi is introduced.** Row remains `WITHHELD`; evidence is limited to its experimental environment.
+- Full medial × onset × rime × tone/phonation/prosody remains PARTIAL/TODO. The Green/Watkins four-category tradition and Duan & Zhu's eight yin/yang proposal remain separate.
