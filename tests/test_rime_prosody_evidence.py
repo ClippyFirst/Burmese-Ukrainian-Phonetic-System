@@ -120,7 +120,7 @@ def test_ni2025_bidirectional_onset_f0_is_profile_scoped_and_withheld():
     assert "four native burmese–english bilinguals" in ni["profile_scope"].lower()
     assert "all originally from yangon" in ni["profile_scope"].lower()
     assert "following voiceless onset is associated with higher F0" in ni["reported_realization"]
-    assert "/d–t/" in ni["reported_realization"] and "not statistically significant" in ni["reported_realization"]
+    assert "/d–t/" in ni["reported_realization"] and "not significant" in ni["reported_realization"]
     assert "four onset pairs" in ni["environment"]
     assert ni["runtime_status"] == "WITHHELD"
     assert "not a lexical tone rule" in ni["implementation_consequence"]
