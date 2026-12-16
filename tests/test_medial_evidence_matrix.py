@@ -294,3 +294,30 @@ def test_exact_ha_mapping_rows_and_rules_are_source_linked():
         assert rule_ids[rule_id]["claim_id"] == "CLM-MED-H-001"
         assert rule_ids[rule_id]["status"] == "context_dependent"
         assert (ROOT / rule_ids[rule_id]["test_reference"]).is_file()
+
+def test_repetti_ludlow_2023_ha_sonorant_evidence_is_bounded_and_withheld():
+    matrix = {row["evidence_id"]: row for row in rows("medial_evidence_matrix.csv")}
+    sources = {row["source_id"] for row in rows("sources.csv")}
+    claims = {row["claim_id"]: row for row in rows("source_claims.csv")}
+    row = matrix["MED-REPETTI2023-HA-SONORANTS-001"]
+
+    assert row["source_ids"] == "REPETTI2023_BURMESE"
+    assert row["source_ids"] in sources
+    assert row["unicode"] == (
+        "U+1019 U+103E; U+100A U+103E; "
+        "U+101D U+103E; U+101C U+103E"
+    )
+    assert row["project_runtime_status"] == "WITHHELD"
+    assert row["evidence_level"] == "controlled_acoustic_production_study"
+    assert "78%" in row["attested_phonological_behavior"]
+    assert "22%" in row["attested_phonological_behavior"]
+    assert "phrase-medial" in row["environment"]
+    assert "one /a/ nucleus" in row["environment"]
+    assert "not the separate ICPhS 2023 79% result" in row["notes"]
+
+    for claim_id in (
+        "CLM-REPETTI2023-EXPERIMENT-SCOPE-001",
+        "CLM-REPETTI2023-SG-VARIATION-001",
+    ):
+        assert claims[claim_id]["source_id"] == row["source_ids"]
+        assert claims[claim_id]["status"] == "DOCUMENTARY"
