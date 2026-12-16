@@ -3534,3 +3534,11 @@ Added `MED-REPETTI2023-HA-SONORANTS-001` to the existing evidence matrix. The Ph
 - **DONE_VERIFIED:** PR #231 merged as `fee9195ab23b823ae6f647603d945d5289288264`; exact PR-head tests [49819090690](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49819090690), PR-head Pages [49819090791](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49819090791), merged-main tests [49820695254](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49820695254) and merged-main Pages [49820695280](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49820695280) all SUCCESS.
 - **PARTIAL/TODO:** the 50-row Green table is a source-specific rime distribution, not the full medial × onset × rime × tone/phonation/prosody cross-product or lexical gold corpus. Four-tone and eight-category analyses remain separate and unresolved.
 - No runtime rule, IPA gold, Ukrainian mapping or pronunciation accuracy claim was added.
+
+
+## 2026-12-16 — Burmese four-way/eight-category source-scope reconciliation
+
+- DONE_VERIFIED (provenance consistency): reconciled CLM-DUAN2025-TONE-001 with the canonical DUAN2025 source record. Both now state that the full text was inspected, no audio was accessed, and the eight-category proposal remains a competing author analysis.
+- PARTIAL / unresolved: Green's four-way analysis remains well_supported within its source tradition; Duan & Zhu's eight yin/yang categories remain analysis_dependent. These labels describe different analytical proposals and are not collapsed into a project consensus.
+- Acceptance criterion: comparable profile-controlled lexical rime × tone × phonation data across multiple speakers and prosodic positions, with explicit category diagnostics, independent specialist review and held-out evidence. The existing five-speaker/89-word/694-token mixed-region source sample and preliminary four-speaker sentence study do not complete that requirement.
+- No runtime tone classifier, IPA value, Ukrainian mapping or accuracy claim was added.
