@@ -787,3 +787,32 @@ def test_kurabe_lee_sentence_phonation_study_is_scoped_and_not_promoted_to_runti
     assert not any(row["source_id"] == "KURABE_LEE2025" for row in rules), (
         "sentence-level preliminary evidence must not be promoted to a runtime rule"
     )
+
+
+def test_duan_2025_full_text_scope_is_consistent_and_eight_tone_account_stays_competing():
+    sources = {row["source_id"]: row for row in _rows(DATA / "sources.csv")}
+    claims = {row["claim_id"]: row for row in _rows(DATA / "source_claims.csv")}
+    analyses = {row["analysis_id"]: row for row in _rows(DATA / "tone_analyses.csv")}
+
+    source = sources["DUAN2025"]
+    assert "Full text inspected" in source["scope"]
+    assert "five speakers" in source["scope"]
+    assert "694 valid word tokens" in source["scope"]
+    assert "no audio accessed" in source["scope"]
+
+    tone_claim = claims["CLM-DUAN2025-TONE-001"]
+    assert tone_claim["source_id"] == "DUAN2025"
+    assert "full text was inspected" in tone_claim["claim"]
+    assert "no audio was accessed" in tone_claim["claim"]
+    assert "not project consensus" in tone_claim["claim"]
+    assert "§§1.1-2.2" in tone_claim["scope"]
+
+    sample = claims["CLM-DUAN25-SAMPLE-001"]
+    variation = claims["CLM-DUAN25-VARIATION-001"]
+    assert "694 valid word tokens" in sample["claim"]
+    assert "T1 and T3" in variation["claim"]
+
+    assert analyses["four_way_traditional"]["status"] == "well_supported"
+    assert analyses["eight_tone_double_register"]["status"] == "analysis_dependent"
+    assert analyses["eight_tone_double_register"]["source_id"] == "DUAN2025"
+    assert analyses["four_way_traditional"]["source_id"] != analyses["eight_tone_double_register"]["source_id"]
