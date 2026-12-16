@@ -263,3 +263,9 @@ The Ishida Burmese Orthography Notes give exact onset outcomes for the listed ve
 The implementation is an exact allowlist, not a productive rule over all velar consonants or all medial combinations. Non-listed sequences, coda-bearing forms and multi-medial combinations remain withheld. Seven source-linked rows were added to `data/burmese/medial_evidence_matrix.csv`, and positive/negative regression cases were added in Python and browser tests. Independent IPA gold remains deferred/out of scope.
 
 Source: Richard Ishida, [Burmese Orthography Notes](https://r12a.github.io/scripts/mymr/my.html), “Onsets”, “Medial YA and RA”, and “Consonant sounds to characters”.
+
+## Continuation reconciliation — 2026-12-16
+
+The evidence registry is already broader than the runtime: four medials are orthographically established, while phonological rules are intentionally limited to source-located contexts. Green's 2005 source-scoped distribution claims (mid monophthongs /e o ɔ/ in open syllables; diphthongs with /ʔ/ or /N/; nasal-rhyme tone restrictions) and Mooney's experimental observations must remain evidence records, not universal spelling rules. The corresponding test suite asserts that these rows remain WITHHELD.
+
+The full cross-product remains TODO/evidence-limited. The four-tone traditional analysis, eight-tone double-register proposal and TTS synthesis model are separate analyses. Acceptance requires profile-specific lexical mappings, source locators, representative positive/negative cells, audio/phonation evidence and independently held-out evaluation. No unsupported runtime mappings were added.

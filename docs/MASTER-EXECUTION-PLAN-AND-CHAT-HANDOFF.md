@@ -4187,3 +4187,12 @@ This section supersedes the earlier closeout sentence saying that no runtime cod
 - **PARTIAL:** full medial × onset × rime × tone/phonation/prosody coverage and profile-specific realization remain incomplete.
 - **DEFERRED / OUT OF SCOPE:** independent IPA gold/audio adjudication. Gold remains empty; no empirical accuracy claim.
 - Readiness: engineering-verified partial research prototype, not linguistically release-ready.
+
+## Continuation — medial/rime/prosody evidence reconciliation (2026-12-16)
+
+- Starting main: 5c6f6589ce4655061afb58fda571911d49c71aa2; branch: research/phonology-coverage-2026-12-16.
+- Reconciled the requested full medial × onset × rime × tone/phonation/prosody work against the current implementation and evidence registries. The four Unicode medials YA/RA/WA/HA are inventoried; runtime contains bounded source-scoped YA/RA, WA and HA candidate rules with Python/browser parity and regression coverage. These are not a productive full cross-product.
+- Green (2005) and Mooney (2021) rime/prosody evidence already records diphthong/coda restrictions, open-only mid vowels, nasal-rhyme tone restrictions, coda nasalization, vowel alternation and experimental scope. Evidence tests explicitly require runtime_status=WITHHELD; do not turn these claims into generic orthographic lookup rules without reviewed lexeme-to-phoneme correspondences.
+- No new generalized Burmese pronunciation rule was added: current source rows do not establish a complete medial × onset × rime × tone/phonation cross-product, and the competing four-tone/eight-tone analyses are not interchangeable.
+- Remaining acceptance: profile-specific lexical probes for every licensed medial × onset family; source-located rime spelling crosswalks; multi-speaker tone/phonation evidence; connected prosody and coda realization; independently reviewed held-out examples. Keep unsupported cells withheld.
+- Existing code and regression tests were preserved; exact-head CI status will be recorded after PR creation. Readiness remains partial research prototype.

@@ -3477,3 +3477,13 @@ The subsequent documentation-only main checkpoint before this closeout was 071a9
 - Full medial × onset × rime × tone/phonation/prosody coverage remains **PARTIAL**; do not generalize the seven candidates into a productive Cartesian rule.
 - `BUR-GOLD-001`: **DEFERRED / OUT OF SCOPE** for this engineering pass. Gold remains empty and empirical accuracy is not claimed.
 - Repository readiness remains an engineering-verified partial research prototype, not linguistically release-ready.
+
+## Continuation checkpoint — Burmese cross-product acceptance (2026-12-16)
+
+| Workstream | Status | Evidence / acceptance |
+|---|---|---|
+| Four Unicode medial inventory | DONE_VERIFIED | YA/RA/WA/HA are explicitly inventoried in data/burmese/medials.csv. |
+| Source-backed YA/RA/WA/HA runtime contexts | PARTIAL | Bounded provisional patterns exist with regressions; they do not cover every onset × medial × rime environment and are not promoted to general IPA. |
+| Rime distribution and coda-conditioned vowels | PARTIAL / WITHHELD | Green (2005) and Mooney (2021) evidence is registered and schema-tested; open mid vowels, closed diphthongs, nasal vs checked distinctions and alternations are not a complete Burmese-script-to-IPA mapping. |
+| Tone × phonation × duration × prosody | PARTIAL / WITHHELD | Four-way traditional, eight-tone double-register, and TTS-oriented analyses remain distinct. No model is selected as a universal default; tone/phonation/quantity stay unresolved in runtime output. |
+| Full productive medial × onset × rime × prosody system | TODO / evidence-limited | Acceptance: lexeme-level source crosswalks for each productive family, profile definition, multi-speaker audio/IPA adjudication, explicit negative examples, held-out tests and Python/browser parity. |
