@@ -3542,3 +3542,11 @@ Added `MED-REPETTI2023-HA-SONORANTS-001` to the existing evidence matrix. The Ph
 - PARTIAL / unresolved: Green's four-way analysis remains well_supported within its source tradition; Duan & Zhu's eight yin/yang categories remain analysis_dependent. These labels describe different analytical proposals and are not collapsed into a project consensus.
 - Acceptance criterion: comparable profile-controlled lexical rime × tone × phonation data across multiple speakers and prosodic positions, with explicit category diagnostics, independent specialist review and held-out evidence. The existing five-speaker/89-word/694-token mixed-region source sample and preliminary four-speaker sentence study do not complete that requirement.
 - No runtime tone classifier, IPA value, Ukrainian mapping or accuracy claim was added.
+
+
+## 2026-12-16 — Duan & Zhu source-scope correction merge verification
+
+- PR [#233](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/pull/233) merged as `0d0fcb2a45976e1007a28592a10b76115e319eb8`.
+- Exact-head tests [49834726310 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49834726310) and Pages deployment [49834726051 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49834726051). Post-merge main tests [49835700836 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49835700836) and Pages [49835700772 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49835700772).
+- The stale abstract-only statement is corrected. Four-way traditional analysis remains well_supported within its source tradition; Duan & Zhu's eight yin/yang categories remain analysis_dependent. No audio was accessed and no runtime tone model, IPA or Ukrainian mapping was promoted.
+- Full medial × onset × rime × tone/phonation/prosody coverage remains PARTIAL/TODO; four-tone vs eight-category adjudication remains unresolved.
