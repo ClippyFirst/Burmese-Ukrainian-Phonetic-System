@@ -4307,3 +4307,11 @@ The Burmese Speech Collection is listed under MDC DLA-1.0. General terms allow d
 
 ### 2026-12-17 — Burmese corpus scale verified from catalogue
 The MDC candidate is described as 41 hours of native Burmese read speech (7.21 GB WAV/TSV) with manually verified transcripts and gender/age balance. Speaker count, dialect/region, lexical distribution and phonological/prosodic labels remain unspecified. This improves the acquisition lead but does not fill any matrix cells. Access remains request/purchase gated under MDC DLA-1.0; no purchase or data download was made.
+
+
+### 2026-12-17 — Burmese evidence closeout
+- PR #238 branch: `research/burmese-mooney21-rhyme-prosody-evidence-2026-12-17`; final evidence/test head `d08b6ff56dff9063fef55c671bef503cf0cb97c4` (49 ahead / 0 behind).
+- Python [50013928609 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50013928609): 376 passed + 68 subtests; Node 67 passed; Chromium 82 passed.
+- Optional raw-output/CRF/Google-FST checks [50013928585 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50013928585); production build passed; Pages deployment skipped on PR.
+- Evidence additions: Duan & Zhu (2025) eight-category modal/breathy analysis remains separate from four-tone analyses; Mozilla Data Collective 41-hour read-speech candidate is registered as access-gated under MDC DLA-1.0, with rights restrictions and no phonological cell promoted. The previously excluded OpenSLR SLR80 source remains excluded.
+- Remaining acceptance blocker: a rights-cleared, token-level multi-speaker dataset cross-tabbed by onset × medial × rime/coda × tone/phonation × prosody; the MDC candidate has no public speaker count, dialect distribution or phonetic labels and has not been acquired.
