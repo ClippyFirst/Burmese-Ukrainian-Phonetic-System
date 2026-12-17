@@ -2,7 +2,7 @@
 
 ## Purpose and interpretation
 
-This document consolidates the repository's existing source-backed evidence into a single, inspectable matrix. Its machine-readable companion is `data/burmese/full_phonological_evidence_matrix.csv` (37 rows, 15 dimensions). It is a **complete map of the currently registered evidence and its limits**, not a claim that every phonological combination has been empirically observed.
+This document consolidates the repository's existing source-backed evidence into a single, inspectable matrix. Its machine-readable companion is `data/burmese/full_phonological_evidence_matrix.csv` (38 rows, 15 dimensions). It is a **complete map of the currently registered evidence and its limits**, not a claim that every phonological combination has been empirically observed.
 
 The user's available scope excludes new audio access and independent annotators. Therefore the matrix does not invent missing lexical forms, IPA, measurements, tone labels, or Ukrainian outputs. All rows keep `runtime_status=WITHHELD`. Existing bounded runtime candidates elsewhere in the repository are not generalized by this consolidation.
 
@@ -30,14 +30,14 @@ The user's available scope excludes new audio access and independent annotators.
 | Coda × tone | 1 | Nasal-rhyme tone restriction |
 | Rime × coda | 4 | Diphthongs, mid vowels, schwa and closed-syllable alternation |
 | Tone | 1 | Traditional four-way analysis |
-| Tone × phonation | 1 | Duan & Zhu's competing eight-category modal/breathy analysis |
+| Tone × phonation | 2 | Duan & Zhu's competing eight-category modal/breathy analysis; Gruber & Feizollahi's limited five-vowel × four-register cue study |
 | Tone × onset | 1 | Ni (2025) onset-conditioned F0 result |
 | Phonation | 3 | Creaky, breathy and voiceless-sonorant spread-glottis evidence |
 | Prosody | 4 | Minor syllable position, isolation/sentence frames, induced creaky tone |
 | Profile | 2 | Standard/southern cue weighting and historical/dialectal medial differences |
 | Full cross-dimension | 1 | Explicitly uncovered lexical cross-product |
 
-The creaky and breathy evidence rows are counted under `phonation`, not as separate `tone × phonation` interaction rows.\n\nCoverage statuses across 37 rows: 14 source-scoped attested, 12 source-scoped partial, 6 profile-limited, 2 orthographic-only, 2 competing analyses, and 1 not covered. These counts describe matrix rows, not the percentage of Burmese phonology known.
+The creaky and breathy evidence rows are counted under `phonation`, not as separate `tone × phonation` interaction rows.\n\nCoverage statuses across 38 rows: 14 source-scoped attested, 13 source-scoped partial, 6 profile-limited, 2 orthographic-only, 2 competing analyses, and 1 not covered. These counts describe matrix rows, not the percentage of Burmese phonology known.
 
 ## 2. Structural and segmental baseline
 
@@ -120,3 +120,10 @@ The single **tone × onset** row is now linked to detailed evidence row `NI25-BI
 Ni reports anticipatory and carry-over F0 perturbation in a restricted disyllabic `/ʔə/ + /a/` carrier-sentence task with four Yangon-origin Burmese–English bilinguals and four onset-voicing pairs. Three pair contrasts are significant; `/d–t/` is not. This is a bounded phonetic F0 observation, not a new lexical tone, general sandhi rule, isolated IPA value or Ukrainian mapping. Runtime remains `WITHHELD`.
 
 The paper calls `/b–p/` the largest effect although the listed coefficient is numerically largest for `/s–z/`; prose classifier accuracies also differ from diagonal accuracies calculated from the displayed confusion matrices. Both reporting caveats remain explicit in the source-linked record.
+
+
+## Addendum — Gruber & Feizollahi (2006) vowel/register cue experiment
+
+A newly registered abstract-level study adds a narrow **five vowel qualities × four source-described register categories** acoustic design slice. Four speakers produced 20 words (5 vowel qualities × high, low, creaky and killed registers), with five consecutive repetitions in a frame sentence surrounded by low-register syllables. The abstract reports F0 sampling at vowel quartiles and peaks/valleys, plus H1-H2 spectral slope from a 50-ms FFT window. Pitch height and timing differed consistently across registers; spectral slope did not differ significantly. [DOI 10.1121/1.4786672](https://doi.org/10.1121/1.4786672).
+
+**Evidence boundary:** this is a conference abstract, not a full-text or audio review. It does not identify the speakers' dialect, lexical items, coda/medial environments or token-level measurements. It therefore supports a source-scoped partial cue-design record only; it does not establish a Yangon-specific rule, a four-way classifier, lexical IPA, or a resolution of the competing four- versus eight-category analyses. Runtime remains WITHHELD.
