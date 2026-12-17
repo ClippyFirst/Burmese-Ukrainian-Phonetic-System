@@ -353,3 +353,11 @@ The existing source NI2025 and claim CLM-NI25-ONSET-F0-001 are now represented b
 - **F0 result:** voiceless onsets were associated with higher F0. Reported pair contrasts: /b/–/p/ β=2.46 (p=.036), /g/–/k/ β=2.98 (p=.011), /s/–/z/ β=3.84 (p=.001), /d/–/t/ β=1.88 (p=.108; not significant). Minor-syllable F0 classified upcoming onset voicing at 61.7%, while following H/L tone classification was 47.2%.
 - **Boundary:** no complete lexical item list, target count or token-level data; no medial manipulation, coda, other major vowel, Creaky/Checked tone, spontaneous speech or complete Yangon dialect survey. Remote Zoom recordings and four-speaker bilingual sample limit generalization.
 - **Implementation:** evidence-only; runtime_status=WITHHELD. This does not add an onset-to-F0 rule, tone assignment, IPA, or Ukrainian mapping.
+
+
+## Ni (2025) evidence verification closeout — 2026-12-17
+
+- Evidence/test head: 3862ff3c87d24815993d5ffbeac1028b31225c80.
+- Exact push workflow [49997264051 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49997264051): 373 Python tests + 68 subtests, 67 Node tests, generated-data/build checks and 82 Chromium browser tests.
+- This verifies the bounded NI2025 evidence row, schema linkage and regression assertions. It does not validate the full medial × onset × rime × tone/phonation × prosody matrix.
+- PR #238 remains open in Draft and unmerged. No deployment was performed.

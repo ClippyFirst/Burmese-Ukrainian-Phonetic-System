@@ -4289,3 +4289,11 @@ This section supersedes the earlier closeout sentence saying that no runtime cod
 - Added evidence row NI25-ONSET-VOICING-F0-001, linked to existing source NI2025 and claim CLM-NI25-ONSET-F0-001.
 - The row captures the four Yangon-origin speakers, fixed /ʔə/ + open /a/ targets, four voiced–voiceless obstruent pairs, H/L only, carrier-sentence repetition design, pair-specific F0 coefficients and the 61.7%/47.2% classification contrast.
 - This is an onset perturbation slice, not a medial/rhyme/tone/prosody cross-product. No item list or token-level measurements are available. runtime_status=WITHHELD; no IPA or Ukrainian rule follows.
+
+
+## Ni (2025) evidence verification closeout — 2026-12-17
+
+- Evidence/test head: 3862ff3c87d24815993d5ffbeac1028b31225c80.
+- Exact push workflow [49997264051 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49997264051): 373 Python tests + 68 subtests, 67 Node tests, generated-data/build checks and 82 Chromium browser tests.
+- This verifies the bounded NI2025 evidence row, schema linkage and regression assertions. It does not validate the full medial × onset × rime × tone/phonation × prosody matrix.
+- PR #238 remains open in Draft and unmerged. No deployment was performed.

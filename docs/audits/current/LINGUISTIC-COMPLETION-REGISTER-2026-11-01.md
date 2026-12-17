@@ -3575,3 +3575,11 @@ Added `MED-REPETTI2023-HA-SONORANTS-001` to the existing evidence matrix. The Ph
 | BUR-NI25-ONSET-F0-GENERALIZATION-001 | PARTIAL / EVIDENCE-LIMITED | Only four Yangon-origin bilingual speakers, fixed /ʔə/ + open /a/, four onset pairs and H/L in one carrier sentence. Acceptance requires broader lexical items, other rhyme/coda/medial environments, tone categories, token-level data and independently replicated speakers. |
 
 No tone-to-IPA, onset-to-F0 runtime rule or Ukrainian mapping is authorized.
+
+
+## Ni (2025) evidence verification closeout — 2026-12-17
+
+- Evidence/test head: 3862ff3c87d24815993d5ffbeac1028b31225c80.
+- Exact push workflow [49997264051 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49997264051): 373 Python tests + 68 subtests, 67 Node tests, generated-data/build checks and 82 Chromium browser tests.
+- This verifies the bounded NI2025 evidence row, schema linkage and regression assertions. It does not validate the full medial × onset × rime × tone/phonation × prosody matrix.
+- PR #238 remains open in Draft and unmerged. No deployment was performed.
