@@ -1,3 +1,8 @@
+## MEKONGPHON-CROSSCHECK-MY-ATTRIBUTION-001 — DONE_VERIFIED (engineering)
+
+- The generic Burmese verifier wrapper requires an explicit provider identity and exact `my` language match; it cannot default an unrelated engine to the MekongPhon name.
+- Tests #50125248649 passed: 382 Python tests +68 subtests and 82 browser tests. Actual Burmese MekongPhon model remains BLOCKED pending a Burmese-specific immutable checkpoint, compatible license/provenance and independent profile-matched evaluation.
+
 ## MEKONGPHON-CROSSCHECK-MY-001 — PARTIAL
 
 - Added the confidence-gated primary-first verifier contract and regression tests.
