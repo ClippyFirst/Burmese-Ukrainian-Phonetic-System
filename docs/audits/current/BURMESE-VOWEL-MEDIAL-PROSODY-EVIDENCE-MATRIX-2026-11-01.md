@@ -371,3 +371,20 @@ The MDC catalogue describes this as 41 hours of read speech from native Burmese 
 - Python [50013928609 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50013928609): 376 tests + 68 subtests passed. Node: 67 passed; Chromium: 82 passed.
 - The companion push run [50013928585 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50013928585) completed raw-output and CRF-baseline checks and the optional Google-FST raw-output benchmark successfully. Production build succeeded; deployment was skipped for this PR.
 - A CSV quoting issue in the first MDC rights-note attempt caused one schema failure; the row was re-serialized with correct quoting and the exact-head test run passed. No runtime pronunciation code or generated data changed.
+
+
+## 2026-12-17 — Quantitative audit of Green (1995)'s existing 50-rhyme register
+
+The 50 source rows distribute as follows:
+
+| Dimension | Count |
+|---|---:|
+| Low / high / creaky / checked | 14 / 14 / 14 / 8 |
+| Open / nasal / glottal coda | 21 / 21 / 8 |
+| CV / CVC / CVVC | 21 / 13 / 16 |
+| Rime groups /i,u,a,ei,au,ou/ | 7 rows each |
+| Rime groups /ɛ,ai/ | 4 rows each |
+
+The table is a source-level four-way major-syllable analysis, not a lexical corpus or a measured speaker sample. It contains no onset or medial cross-product and no tone-by-prosodic-position measurements. Green explicitly treats /ɛN/ as an accidental gap, not a categorical ban. All source rows retain null project IPA. Regression coverage is in \`tests/test_green1995_coverage_summary.py\`; full interpretation and cross-study coverage are in \`docs/research/BURMESE-AVAILABLE-EVIDENCE-QUANTITATIVE-SNAPSHOT-2026-12-17.md\`.
+
+No full Burmese matrix cell is promoted from these counts.
