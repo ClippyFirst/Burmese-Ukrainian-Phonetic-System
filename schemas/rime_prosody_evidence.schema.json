@@ -36,8 +36,7 @@
         "vowel_coda_alternation",
         "tone_phonetics",
         "phonation_coda_interaction",
-        "source_scope",
-        "onset_f0_perturbation"
+        "source_scope"
       ]
     },
     "environment": {

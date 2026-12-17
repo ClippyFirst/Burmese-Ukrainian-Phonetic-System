@@ -20,7 +20,7 @@ def test_rime_prosody_evidence_is_schema_shaped_linked_and_withheld():
     evidence = rows(DATA / "rime_prosody_evidence.csv")
     schema = json.loads((ROOT / "schemas" / "rime_prosody_evidence.schema.json").read_text(encoding="utf-8"))
 
-    assert len(evidence) == 21
+    assert len(evidence) == 20
     assert len({row["evidence_id"] for row in evidence}) == len(evidence)
     for row in evidence:
         jsonschema.validate(row, schema)
@@ -128,22 +128,3 @@ def test_mooney2021_yangon_rhyme_tone_and_phrase_context_is_source_scoped():
     assert "Pitch was significant in all three sentential contexts" in mooney["reported_realization"]
     assert mooney["runtime_status"] == "WITHHELD"
     assert "do not infer" in mooney["implementation_consequence"].lower()
-
-
-def test_ni2025_yangon_onset_f0_is_a_bounded_carrier_sentence_slice():
-    sources = {row["source_id"] for row in rows(DATA / "sources.csv")}
-    claims = {row["claim_id"] for row in rows(DATA / "source_claims.csv")}
-    evidence = {row["evidence_id"]: row for row in rows(DATA / "rime_prosody_evidence.csv")}
-    ni = evidence["NI25-ONSET-VOICING-F0-001"]
-
-    assert "NI2025" in sources
-    assert ni["claim_id"] in claims
-    assert ni["dimension"] == "onset_f0_perturbation"
-    assert "/ʔə/" in ni["environment"] and "open major /a/" in ni["environment"]
-    assert "four onset-voicing pairs" in ni["environment"]
-    assert "β=2.46" in ni["reported_realization"]
-    assert "p=.108 (not significant)" in ni["reported_realization"]
-    assert "61.7%" in ni["reported_realization"] and "47.2%" in ni["reported_realization"]
-    assert "Four native Burmese–English bilinguals" in ni["profile_scope"]
-    assert ni["runtime_status"] == "WITHHELD"
-    assert "do not infer" in ni["implementation_consequence"].lower()
