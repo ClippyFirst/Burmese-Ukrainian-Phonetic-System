@@ -1,0 +1,114 @@
+# Burmese full phonological evidence matrix — 2026-12-17
+
+## Purpose and interpretation
+
+This document consolidates the repository's existing source-backed evidence into a single, inspectable matrix. Its machine-readable companion is `data/burmese/full_phonological_evidence_matrix.csv` (37 rows, 15 dimensions). It is a **complete map of the currently registered evidence and its limits**, not a claim that every phonological combination has been empirically observed.
+
+The user's available scope excludes new audio access and independent annotators. Therefore the matrix does not invent missing lexical forms, IPA, measurements, tone labels, or Ukrainian outputs. All rows keep `runtime_status=WITHHELD`. Existing bounded runtime candidates elsewhere in the repository are not generalized by this consolidation.
+
+### Coverage vocabulary
+
+| Status | Meaning |
+|---|---|
+| `SOURCE_SCOPED_ATTESTED` | A named source explicitly supports this bounded structural or distributional claim. |
+| `SOURCE_SCOPED_PARTIAL` | Some evidence exists, but the interaction or lexical distribution is incomplete. |
+| `PROFILE_LIMITED` | The result is tied to a restricted speaker, dialect, elicitation or sentence context. |
+| `ORTHOGRAPHIC_ONLY` | Script structure is documented; phonological value is not thereby established. |
+| `COMPETING_ANALYSIS` | A published analysis is recorded but is not project consensus. |
+| `NOT_COVERED` | The requested joint cell is not observed in available source material. |
+
+## 1. Coverage inventory
+
+| Dimension | Rows | What is represented |
+|---|---:|---|
+| Syllable structure | 2 | Major/minor syllable templates and restrictions |
+| Onset | 4 | Simple and CG onset classes, segmental register, minor onset restriction |
+| Onset × prosody | 1 | Major-to-minor onset reduction |
+| Medial | 6 | YA/RA/WA/HA, multiple orthographic medials, glide realization |
+| Rime | 2 | Green's 50-rhyme register and source vowel inventory |
+| Coda | 3 | /N/, /ʔ/, and orthographic final markers |
+| Coda × tone | 1 | Nasal-rhyme tone restriction |
+| Rime × coda | 4 | Diphthongs, mid vowels, schwa and closed-syllable alternation |
+| Tone | 1 | Traditional four-way analysis |
+| Tone × phonation | 2 | Competing eight-category analysis and creaky/breathy interactions |
+| Tone × onset | 1 | Ni (2025) onset-conditioned F0 result |
+| Phonation | 3 | Creaky, breathy and voiceless-sonorant spread-glottis evidence |
+| Prosody | 4 | Minor syllable position, isolation/sentence frames, induced creaky tone |
+| Profile | 2 | Standard/southern cue weighting and historical/dialectal medial differences |
+| Full cross-dimension | 1 | Explicitly uncovered lexical cross-product |
+
+Coverage statuses across 37 rows: 14 source-scoped attested, 12 source-scoped partial, 6 profile-limited, 2 orthographic-only, 2 competing analyses, and 1 not covered. These counts describe matrix rows, not the percentage of Burmese phonology known.
+
+## 2. Structural and segmental baseline
+
+- Green's major syllable is represented as `C(G)V((V)C)`; major syllables may have simple C or complex CG onsets.
+- Green's minor syllables are schwa-only, open, toneless, simple-onset and non-final in the described foot analysis. Reduction of a major syllable may delete the second member of a complex onset when it becomes minor.
+- The repository's `ipa_onsets.csv` contains 30 grapheme-to-source-IPA entries with mixed statuses. These are source-backed registry entries, not an independently adjudicated complete lexical onset inventory. The conflict between Green's /s/ and LREC 2020's /tʃ/ treatment of စ remains visible.
+- `ipa_vowels.csv` contains 13 vowel-related entries with established, analysis-dependent or context-dependent status. It does not amount to a complete lexical vowel × coda × tone table.
+- The Unicode vowel-sign and final-marker registries are orthographic inventories. U+103A asat, U+1036 anusvara, U+1038 visarga and kinzi must not be treated as interchangeable phonological codas.
+
+## 3. Medials and onset interactions
+
+The matrix separates:
+1. **Unicode/script facts:** four basic medial signs and documented multiple-medial sequences.
+2. **Phonological onset clusters:** Green's CG onset class and Watkins' /j,w/ glide observations.
+3. **Source-scoped modern candidates:** Ishida's YA/RA palatalization, WA open/closed behavior and exact HA combinations.
+4. **Historical/dialectal analyses:** Written Burmese, Rangoon and regional reflexes.
+
+YA and RA cannot be assigned a universal /j/ or /r/ value solely from their grapheme names. WA has a narrowly described /w/ open-syllable versus /ʊ/ closed-syllable distinction. HA evidence is exact-sequence/context dependent. Two- and three-medial spellings remain orthographic-only unless an exact source supplies phonological behavior. Historical -r-, -y-, -w- and -h notation is not silently mapped to modern Unicode signs.
+
+## 4. Rime, coda and vowel interactions
+
+Green's 50 major-rhyme records remain a separate four-way source analysis:
+- 14 low, 14 high, 14 creaky and 8 checked rows;
+- 21 open, 21 nasal /N/ and 8 glottal /ʔ/ rows;
+- 21 CV, 13 CVC and 16 CVVC shapes;
+- /i,u,a,ei,au,ou/ have 7 rows each; /ɛ,ai/ have 4 each.
+
+The table has no accompanying lexical word list, onset/medial cross-product or prosodic-position token data. Its transcription is retained as source notation; no IPA values are inferred into the structured register.
+
+Source-scoped distributional constraints:
+- /N/ is a placeless nasal coda; Green describes preceding-vowel nasalization and approximate place realization conditioned by monophthong versus diphthong.
+- /ʔ/ is a segmental glottal coda associated with checked syllables in the four-way analysis; it is not synonymous with creaky phonation.
+- Nasal rhymes allow low, high and creaky categories in Green's analysis; checked is excluded there.
+- Diphthongs /ei, ai, ou, au/ occur in closed syllables in Green's distribution.
+- The cited /e, o, ɔ/ mid monophthongs occur only open; /ə/ is open or before /ʔ/, but not /N/.
+- Mooney & Repetti-Ludlow's closed-vowel alternation is a distinct, tone-independent sonority-based proposal from a one-speaker experimental sample. It is not merged into Green's inventory.
+
+## 5. Tone, phonation and prosody
+
+Do not average or collapse the competing accounts.
+
+**Traditional four-way analysis (Green):** low, high, creaky and checked categories; pitch, phonation, duration and vowel quality contribute. Checked is constrained by the coda environment in the source account.
+
+**Eight-category double-register proposal (Duan & Zhu, 2025):** four modal-voiced categories and four breathy-voiced lower-register categories from five mixed-region speakers and 694 valid tokens. This is a competing author analysis, not a project consensus or a token-level lexical crosswalk.
+
+**Onset-conditioned F0 (Ni, 2025):** four Yangon-origin Burmese-English bilingual speakers in a restricted /ʔə/ + open /a/ carrier-sentence frame. Reported coefficients: /b–p/ β=2.46, p=.036; /g–k/ β=2.98, p=.011; /s–z/ β=3.84, p=.001; /d–t/ β=1.88, p=.108. This does not establish a lexical tone rule, general onset voicing rule, coda interaction or broad prosodic model.
+
+**Mooney & Repetti-Ludlow (2021):** one native Yangon speaker; open CV, nasalized CVN and killed CVʔ elicitation; isolation and phrase-medial declarative, contrastive-focus and polar-question frames. In isolation, duration and voice-quality measures distinguished the source's four categories while F0 did not distinguish all four jointly; selected pairwise F0 effects were reported. In sentence contexts, pitch remained significant and duration distinctions were largely neutralized. No complete item × coda × tone × context table is available.
+
+**Other phonation evidence:** Repetti-Ludlow's restricted voiceless-sonorant study reports a separately segmented spread-glottis period in 78% of target tokens; this is not vowel breathiness or an eight-tone register. Kurabe & Lee (2025) use four speakers, open syllables and voiced onsets only; their preliminary sentence-level H1*-H2* results do not settle the role of phonation in tone categories. Nishi's induced creaky-tone description is optional and conditioned by syntax, pragmatics and prosodic-word domains.
+
+## 6. Explicitly unknown cells
+
+The matrix does **not** contain a complete matched lexical table for:
+
+`speaker × lexical item × onset × medial × vowel/rime × coda × tone × phonation × prosodic position/context`.
+
+In particular, no available source jointly supplies:
+- all base consonants × YA/RA/WA/HA × rimes;
+- every vowel × /N/ or /ʔ/ × tone category;
+- tone × phonation × coda × phrase position for the same items and speakers;
+- complete lexical identities, speaker IDs, repetitions and token-level acoustic measurements across these factors;
+- independent, adjudicated IPA for held-out items.
+
+The Mozilla Data Collective and VOA Myanmar Voices entries remain candidate corpus metadata only. They do not provide accessible, verified speaker-linked phonetic labels for this work. The user has explicitly stated that new audio and independent-annotator access are unavailable. These cells therefore remain unknown/blocked rather than guessed.
+
+## 7. Engineering and linguistic status
+
+- **DONE_VERIFIED:** consolidate the currently available source claims into a 37-row, 15-dimension machine-readable matrix; source IDs and evidence locators are checked by tests.
+- **PARTIAL:** the empirical phonological system itself. The matrix is complete as an evidence/uncertainty map, not as a complete observed Cartesian grammar.
+- **WITHHELD:** all new matrix entries at runtime. No IPA, tone classifier, Ukrainian adaptation or generated pronunciation is enabled by this documentation work.
+- **DEFERRED:** independent IPA gold and any further audio-derived cross-product. No user-provided access exists; do not reopen this workstream unless access changes.
+
+The matrix complements rather than replaces `medial_evidence_matrix.csv`, `onset_cluster_evidence.csv`, `rime_prosody_evidence.csv`, `phonological_rules.csv`, `phonotactics.csv`, `green-1995-major-rhymes.json` and the source/claim registries. It is a consolidated index across those sources, not a new source of phonetic facts.
