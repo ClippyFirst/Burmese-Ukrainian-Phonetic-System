@@ -1,3 +1,10 @@
+## Cross-check attribution hardening — 2026-12-17
+
+- Burmese `CrossCheckEngine` now requires an explicit `verifier_id`; an injected Google WFST, myG2P, Epitran or other comparator cannot silently be labelled MekongPhon.
+- No Burmese MekongPhon checkpoint was added. The actual second model remains BLOCKED; do not activate an arbitrary provider as a substitute.
+- Tests workflow #50125248649 passed on `f6f903da7af9164de983195d2c2ee2c7156e13e1`: 382 Python tests +68 subtests and 82 browser tests. Pages deployment was pending at checkpoint.
+- Independent adjudicated Burmese IPA gold remains 0; no pronunciation accuracy claim is made.
+
 ## MekongPhon Cross-Check implementation checkpoint — 2026-12-17
 
 - Added `src/burmese_ukrainian/crosscheck.py`: primary-first confidence gate with explicit language-match enforcement, uncertainty triggers, provenance-bearing provisional candidates and fail-closed verifier errors. Canonical Burmese IPA/Ukrainian fields are never overwritten.
