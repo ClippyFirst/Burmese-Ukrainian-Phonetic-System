@@ -56,4 +56,5 @@ def test_language_mismatch_is_rejected():
 def test_explicit_uncertainty_markers_trigger_crosscheck():
     assert needs_crosscheck({"ipa": "kʰmae???"})
     assert needs_crosscheck({"ipa": "mjəmà", "confidence_tier": "C"})
+    assert needs_crosscheck({"ipa": "mjəmà", "profile_status": "PROFILE_SCOPED_NOT_INDEPENDENTLY_ADJUDICATED"})
     assert not needs_crosscheck({"ipa": "mjəmà", "ipa_status": "ESTABLISHED"})
