@@ -9,7 +9,7 @@ from __future__ import annotations
 from typing import Any
 
 from .ipa import ONSET_IPA, to_ipa
-from .practical import transcribe_ipa
+from .practical import transcribe_ipa, transcribe_ipa_candidate
 from .unicode import is_myanmar
 
 
@@ -124,6 +124,44 @@ def _phonology_layer_status(syllables: list[dict[str, Any]]) -> str:
     return "NOT_ESTABLISHED"
 
 
+def _typed_ipa_candidate(
+    syllables: list[dict[str, Any]], raw_ipa: str, *, profile: str, engine_id: str,
+) -> dict[str, Any]:
+    """Build an inspectable segmental IPA envelope with source and prosodic gaps."""
+    segments: list[dict[str, Any]] = []
+    boundaries = [0]
+    unresolved_features = ["tone", "phonation", "quantity", "profile_adjudication"]
+    for syllable_index, syllable in enumerate(syllables):
+        phonology = syllable.get("phonology") or {}
+        for segment in phonology.get("segments", []):
+            segments.append({**segment, "syllable_index": syllable_index})
+        for feature in phonology.get("unresolved_features", []):
+            if feature not in unresolved_features:
+                unresolved_features.append(feature)
+        boundaries.append(len(segments))
+    source_ids = list(dict.fromkeys(
+        source for segment in segments for source in segment.get("evidence", [])
+    ))
+    return {
+        "kind": "IPA_CANDIDATE",
+        "notation": "IPA",
+        "provider": "PROJECT_RULES",
+        "raw": raw_ipa,
+        "status": "PARTIAL",
+        "profile": profile,
+        "prosody_status": "not_established",
+        "phonetic_completeness": "SEGMENTAL_ONLY",
+        "segments": segments,
+        "syllable_boundaries": boundaries,
+        "unresolved_features": unresolved_features,
+        "provenance": {
+            "engine": engine_id,
+            "profile_id": profile,
+            "source_ids": source_ids,
+        },
+    }
+
+
 class RuleBasedBurmeseEngine:
     """Deterministic Myanmar-script phonology for the selected Yangon profile."""
 
@@ -142,7 +180,19 @@ class RuleBasedBurmeseEngine:
         ipa_parts = [item["ipa"] for item in syllables] if segmental_complete else []
         ipa = " ".join(ipa_parts) if segmental_complete else None
 
-        practical_parts = [transcribe_ipa(part) for part in ipa_parts] if segmental_complete else []
+        ipa_candidate = (
+            _typed_ipa_candidate(syllables, ipa, profile=self.profile, engine_id=self.engine_id)
+            if segmental_complete else None
+        )
+        practical_parts = (
+            [
+                transcribe_ipa_candidate(_typed_ipa_candidate(
+                    [syllable], syllable["ipa"], profile=self.profile, engine_id=self.engine_id,
+                ))
+                for syllable in syllables
+            ]
+            if segmental_complete else []
+        )
         practical_complete = bool(practical_parts) and all(
             part.get("text") is not None for part in practical_parts
         )
@@ -164,17 +214,6 @@ class RuleBasedBurmeseEngine:
             "analysis_dependent" if segmental_complete or "analysis_dependent" in phonetic_statuses
             else "not_established"
         )
-        ipa_candidate = ({
-            "kind": "IPA_CANDIDATE",
-            "notation": "IPA",
-            "provider": "PROJECT_RULES",
-            "raw": ipa,
-            "status": "PARTIAL",
-            "profile": self.profile,
-            "prosody_status": "not_established",
-            "phonetic_completeness": "SEGMENTAL_ONLY",
-            "provenance": {"engine": self.engine_id, "profile_id": self.profile},
-        } if segmental_complete else None)
         return {
             "input": text,
             "normalized": result.get("normalized", text),
