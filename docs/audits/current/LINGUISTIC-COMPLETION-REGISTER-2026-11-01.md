@@ -3573,3 +3573,5 @@ The Ni (2025) bidirectional onset-F0 evidence is already represented in parallel
 
 
 | BURMESE-MDC-CORPUS-001 | BLOCKED | Mozilla Data Collective lists WAV/TSV, speaker_id, verified transcripts and demographic/topic metadata, but no public sample size, dialect composition or phonetic labels; access is request-gated or paid under MDC DLA-1.0. No files acquired. | Authorized access and rights review; verify regional variety and speaker/item distribution; annotate token-level onset, medial, rime, tone/phonation and prosodic context before adding any matrix coverage. |
+
+| BURMESE-DUAN2025-TONE-001 | PARTIAL | Duan & Zhu (2025) describe four modal and four breathy-voiced lower-register tone categories from five mixed-regional speakers and 694 valid tokens; no token-level cross-tab across onset, medial, rime/coda and prosodic context is registered. | Obtain source-located lexical/token tables or authorized recordings; verify Yangon-specific applicability and map speaker × item × onset × medial × rime/coda × tone/phonation × prosody before using the eight-way analysis as a lexical rule. |
