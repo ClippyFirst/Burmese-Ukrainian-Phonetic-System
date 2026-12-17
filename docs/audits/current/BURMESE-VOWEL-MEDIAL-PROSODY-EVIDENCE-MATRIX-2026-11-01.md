@@ -334,3 +334,7 @@ The four-way Green/Watkins tradition and Duan & Zhu's eight-category double-regi
 - Full medial × onset × rime × tone/phonation/prosody coverage remains PARTIAL/TODO; four-tone vs eight-category adjudication remains unresolved.
 
 **Cross-check candidate exclusion (2026-12-17):** `kyaw-yethu/burmese-G2P` ver2 emits IPA but is licensed CC BY-NC-SA 4.0 and trained from `myg2p.ver2.0.txt`; upstream `ye-kyaw-thu/myG2P` also declares CC BY-NC-SA 4.0. This is neither an independent lexical source nor cleared for redistribution here. No checkpoint/code imported; Burmese second engine remains BLOCKED pending a compatible license/permission and independent profile-matched evaluation. See the cross-check handoff for the source review.
+
+## 2026-12-17 — Cross-check language boundary and candidate status
+
+The Burmese CrossCheckEngine now accepts only `my/my`; the Khmer repository's adapter accepts only `km/km`. This prevents a matching but wrong language pair from crossing repository boundaries. Unresolved candidates are required to retain typed IPA metadata. These are engineering guards only and add no phonological evidence. Burmese independent adjudicated IPA gold remains 0; the full vowel × medial × coda × tone/phonation × prosody matrix remains PARTIAL.

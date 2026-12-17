@@ -266,3 +266,10 @@ Current source registry after the SIGMORPHON candidate registration: **107 sourc
 - The reviewed package metadata does not establish the exact Myanmar model asset, per-language training lineage, underlying dataset licenses, model revision or pronunciation profile. Because the package names Epitran among its source families, independence from the existing Epitran comparator is also not established.
 - **BLOCKED:** do not count it as an independent vote or integrate it until the exact `my` asset, source lineage, data licenses and immutable artifact revision are verified. It was not downloaded, executed, redistributed or vendored. This is a research lead, not an evaluated model.
 - Sources: https://pypi.org/project/g2p2/0.3.0/ ; https://pypi.org/project/g2p2-group-sea/0.3.0/ ; https://pypi.org/project/g2p2-models/0.3.0/ .
+
+## 2026-12-17 — Final Burmese cross-check language and typed-IPA verification
+
+- Exact-head PR #241 test run [50147572123 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50147572123): 392 Python +68 subtests, wheel, npm audit 0 vulnerabilities, build, generated-data drift, npm tests, 82 Chromium. Pages build [50147572080 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50147572080); PR deploy skipped.
+- Burmese cross-check wrapper now accepts only `my/my`; Khmer wrapper accepts only `km/km`. Typed unresolved candidates require IPA notation, supported kind and status. These are engineering boundaries, not new phonological evidence.
+- Optional raw-output diagnostics [50147572200 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50147572200): Epitran report `1e94af67f098cf9cce482b8010dc43a3a7313f8524a7e6f2e153a12ce3a60fba`; Google WFST 6/6 structural-only outputs, 0 runtime errors, gold=0, accuracy=null; CRF 100 outputs, 84 source-concordant, gold=0, accuracy=null, possible training overlap.
+- SIGMORPHON use still blocked pending organizer approval. g2p2 0.3.0 remains a blocked lead due missing per-language asset/source-data lineage. Burmese independent IPA gold=0; accuracy NOT_ASSESSED.
