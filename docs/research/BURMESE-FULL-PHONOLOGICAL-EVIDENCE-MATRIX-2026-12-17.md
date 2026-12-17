@@ -87,7 +87,7 @@ Do not average or collapse the competing accounts.
 
 **Mooney & Repetti-Ludlow (2021):** one native Yangon speaker; open CV, nasalized CVN and killed CVʔ elicitation; isolation and phrase-medial declarative, contrastive-focus and polar-question frames. In isolation, duration and voice-quality measures distinguished the source's four categories while F0 did not distinguish all four jointly; selected pairwise F0 effects were reported. In sentence contexts, pitch remained significant and duration distinctions were largely neutralized. No complete item × coda × tone × context table is available.
 
-**Other phonation evidence:** Repetti-Ludlow's restricted voiceless-sonorant study reports a separately segmented spread-glottis period in 78% of target tokens; this is not vowel breathiness or an eight-tone register. Kurabe & Lee (2025) use four speakers, open syllables and voiced onsets only; their preliminary sentence-level H1*-H2* results do not settle the role of phonation in tone categories. Nishi's induced creaky-tone description is optional and conditioned by syntax, pragmatics and prosodic-word domains.
+**Other phonation evidence:** Repetti-Ludlow's restricted voiceless-sonorant study reports a separately segmented spread-glottis period in 78% of target tokens; this is not vowel breathiness or an eight-tone register. Kurabe & Lee (2025) use four speakers, open syllables and voiced onsets only; their preliminary sentence-level H1*-H2* results do not settle the role of phonation in tone categories. Tian's induced creaky-tone description is optional and conditioned by syntax, pragmatics and prosodic-word domains.
 
 ## 6. Explicitly unknown cells
 
