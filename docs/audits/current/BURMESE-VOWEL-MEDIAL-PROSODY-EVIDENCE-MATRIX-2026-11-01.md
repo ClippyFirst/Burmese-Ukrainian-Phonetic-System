@@ -353,3 +353,8 @@ Mozilla Data Collective lists a separate **Burmese Speech Collection** (dataset 
 ### Duan & Zhu (2025): eight-tone analysis is a separate mixed-regional evidence layer
 
 The open-access article (CC BY 4.0) proposes four modal-voiced tones in a modal register and four breathy-voiced tones in a lower register. Its recorded design is five speakers aged 22–38 (two Yangon, two Taunggyi, one Mandalay region), 89 words (80 monosyllabic and nine disyllabic), read twice, with 694 valid word tokens. This contributes a source-attested tone/phonation analysis, but the sample is not Yangon-only and the registered evidence does not provide an onset × medial × rime × coda × tone × prosody token table. Keep this eight-category analysis distinct from the four-category accounts; no individual lexical tone label or runtime rule is derived from it.
+
+
+### MDC DLA-1.0 access terms — 2026-12-17
+
+The dataset's listed licence identifier is MDC DLA-1.0. The general licence permits sharing derived analyses/outputs only where they do not disclose or redistribute licensed data; it restricts dataset re-hosting/redistribution, substantial derivative datasets, and AI/ML training intended to reproduce the licensed data. The dataset-specific datasheet restrictions must also be reviewed before access. No access request, acceptance, purchase, download or analysis has been performed. Any future use would retain only non-disclosing derived evidence and would not copy source audio/transcripts into the repository. See the [MDC DLA 1.0 terms](https://community.mozilladatacollective.com/mdc-data-licence-agreement-1-0/).
