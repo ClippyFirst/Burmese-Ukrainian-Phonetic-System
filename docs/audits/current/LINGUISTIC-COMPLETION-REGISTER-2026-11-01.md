@@ -2,7 +2,7 @@
 
 - Added the confidence-gated primary-first verifier contract and regression tests.
 - No Burmese MekongPhon model is available or validated. The Khmer checkpoint is explicitly incompatible and rejected by language matching.
-- Remains PARTIAL/BLOCKED for the actual second engine until a Burmese-specific immutable checkpoint, license/provenance review, profile match and independent evaluation are available.
+- Engineering gate: DONE_VERIFIED — exact-head tests #50100143159 and Pages build/deploy #50100143151 passed on `256dd93951defeefdc471cfe0475c4c82212dd7b`. Actual Burmese second engine: BLOCKED — requires a Burmese-specific immutable checkpoint, license/provenance review, profile match and independent evaluation.
 
 ## Burmese Wiktionary IPA source review — 2026-11-04
 
