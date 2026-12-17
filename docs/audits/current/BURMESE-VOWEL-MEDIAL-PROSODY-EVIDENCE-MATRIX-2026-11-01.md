@@ -1,3 +1,7 @@
+## Cross-engine verification note — 2026-12-17
+
+The new confidence-gated verifier contract does not add Burmese phonological evidence. No Khmer model output may be imported as Burmese evidence. Burmese vowel, medial, coda, tone, phonation and prosody cells retain their existing source-scoped statuses; independent adjudicated IPA gold remains 0.
+
 # Burmese vowel × medial × checked-syllable × prosody evidence matrix — 2026-11-01
 
 **Profile:** Modern Standard Burmese is the initial target, but historical analyses, dialects and competing phonological conventions remain separate. This matrix records published analyses; it is not an adjudicated lexical corpus.
