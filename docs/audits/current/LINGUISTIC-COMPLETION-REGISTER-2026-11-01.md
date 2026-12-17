@@ -3564,3 +3564,15 @@ Added `MED-REPETTI2023-HA-SONORANTS-001` to the existing evidence matrix. The Ph
 | ID | Status | Evidence | Acceptance boundary |
 |---|---|---|---|
 | BUR-IPA-TYPED-ADAPTER-001 | DONE_VERIFIED (engineering contract) | PR #240; full-suite runs [50061632104](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50061632104) and [50061388372](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50061388372). | Python and browser IPA candidates carry source-linked segments, syllable boundaries and unresolved prosodic features; target adaptation consumes the typed candidate envelope. Python, wheel, Node, generated-data and Chromium checks pass. This does not validate phonological accuracy or promote gold labels. |
+
+## 2026-12-17 — Burmese research completion register reconciliation
+
+| ID | Status | Evidence | Acceptance boundary |
+|---|---|---|---|
+| BURMESE-FULL-EVIDENCE-MATRIX-001 | DONE_VERIFIED (evidence consolidation only) | `data/burmese/full_phonological_evidence_matrix.csv`; 37 source-linked rows, 15 dimensions; tests in `tests/test_full_phonological_evidence_matrix.py`. | Complete map of registered evidence/unknowns only; all runtime_status values WITHHELD. Does not complete empirical Cartesian phonology. |
+| BURMESE-MOONEY2021-PROSODY-001 | DONE_VERIFIED (bounded evidence registration) | `MOONEY21-YANGON-RHYME-PROSODY-001`; one female Yangon speaker; CV/CVN/CVʔ; phrase-medial declarative/focus/question contexts. | Single-speaker and partial-item limits; no complete coda × tone × context cross-tab, audio, lexical list or F1/F2. No runtime inference. |
+| BURMESE-NI2025-ONSET-F0-001 | DONE_VERIFIED (bounded evidence registration) | `NI25-BIDIRECTIONAL-ONSET-F0-001`; four Yangon-origin bilingual speakers; four onset pairs; fixed /ʔə/ + /a/ carrier. | F0 perturbation only; not lexical tone/sandhi; no coda or lexical IPA; runtime WITHHELD. |
+| BURMESE-DUAN2025-TONE-001 | PARTIAL | Five mixed-regional speakers, 89 words, 694 valid tokens; competing eight-category analysis. | No token-level crosswalk across onset, medial, rime/coda and prosody; do not collapse with Green's four-way account. |
+| BURMESE-MDC-CORPUS-001 | BLOCKED (access/rights) | MDC catalog: 41 h, 7.21 GB, verified transcript metadata; speaker count/dialect/phonological labels not public; MDC DLA-1.0 and paid/request access. | Authorized acquisition and license review; speaker/dialect/token audit and independent annotation required. |
+| BURMESE-VOA-CORPUS-001 | BLOCKED (provenance/annotation) | Dataset card claims ~8,200 h, ~1.48M chunks and 1,424,257 ASR text pairs; no human speaker IDs/phonological labels; shard metadata inconsistent. | Verify item-level rights/provenance and create human-verified speaker-linked annotation before research use as evidence. |
+| BURMESE-INDEPENDENT-IPA-GOLD-001 | BLOCKED | No independent adjudicated Burmese IPA gold in current repository. | Need authorized speaker-linked audio, trained annotators, profile-scoped IPA protocol, adjudication and held-out lexical splits. |

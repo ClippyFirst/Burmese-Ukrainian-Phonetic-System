@@ -328,3 +328,11 @@ The four-way Green/Watkins tradition and Duan & Zhu's eight-category double-regi
 - Exact-head tests [49834726310 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49834726310) and Pages deployment [49834726051 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49834726051). Post-merge main tests [49835700836 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49835700836) and Pages [49835700772 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49835700772).
 - The stale abstract-only statement is corrected. Four-way traditional analysis remains well_supported within its source tradition; Duan & Zhu's eight yin/yang categories remain analysis_dependent. No audio was accessed and no runtime tone model, IPA or Ukrainian mapping was promoted.
 - Full medial × onset × rime × tone/phonation/prosody coverage remains PARTIAL/TODO; four-tone vs eight-category adjudication remains unresolved.
+
+## 2026-12-17 — Full source-linked Burmese matrix update
+
+- Machine-readable matrix: 37 unique rows / 15 dimensions, linked to registered sources; all records remain `WITHHELD`.
+- Rime/prosody ledger: 23 rows including Mooney (2021) single-speaker Yangon phrase-context evidence and Ni (2025) four-speaker Yangon-origin onset-F0 evidence.
+- Keep Green's four-way account and Duan & Zhu's eight-category proposal separate. Ni's onset-F0 effects are not lexical tone or sandhi; Mooney's data do not provide a complete coda × tone × prosody cross-tab.
+- MDC and VOA are candidate corpus metadata only. Neither provides a presently authorized, speaker-linked, phonologically annotated gold set in the repository.
+- Runtime IPA and Ukrainian mappings remain unchanged. Full cross-product remains PARTIAL; independent adjudicated IPA gold remains 0.
