@@ -4287,3 +4287,9 @@ This section supersedes the earlier closeout sentence saying that no runtime cod
 ## Cross-PR evidence reconciliation — Ni (2025) — 2026-12-17
 
 The Ni (2025) bidirectional onset-F0 evidence is already represented in parallel open PR #237: source NI2025, claim CLM-NI2025-BIDIRECTIONAL-ONSET-F0-001, evidence row NI25-BIDIRECTIONAL-ONSET-F0-001 and its regression coverage. PR #238 deliberately does not duplicate those files or claims; its scope remains Mooney & Repetti-Ludlow (2021) Yangon rhyme/prosody evidence. PR #237 remains open and unmerged; preserve it for review rather than porting the same evidence into this branch.
+
+
+### 2026-12-17 — Burmese corpus candidate triage
+- Registered Mozilla Data Collective's Burmese Speech Collection as `MDC_BURMESE_2026` / `CLM-MDC-BURMESE-001`; the catalog reports WAV/TSV and speaker-linked transcript metadata, but no phonetic labels or dialect-balanced sample details.
+- Access is gated (request/purchase) under catalog identifier `MDC DLA-1.0`; no files acquired, no purchase or access request made, and no license permissions beyond the catalog metadata assumed.
+- Status: **BLOCKED candidate** for full cross-product work. It does not populate any medial/onset/rime/tone/phonation/prosody cell. Acceptance: authorized acquisition + rights review + verified dialect/speaker/task metadata + token-level annotation.
