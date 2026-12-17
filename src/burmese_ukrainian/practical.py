@@ -262,3 +262,35 @@ def transcribe_ipa(ipa: str) -> dict:
         "prosody": prosody,
         "unsupported": None,
     }
+
+
+
+def transcribe_ipa_candidate(candidate: dict) -> dict:
+    """Adapt a source-backed typed IPA candidate, never source graphemes.
+
+    The envelope carries segment provenance and syllable boundaries. This
+    adapter validates that boundary before passing only its raw IPA to the
+    existing IPA-to-Ukrainian renderer.
+    """
+    if not isinstance(candidate, dict) or candidate.get("kind") != "IPA_CANDIDATE":
+        raise TypeError("Burmese Ukrainian adaptation requires a typed IPA_CANDIDATE")
+    if candidate.get("notation") != "IPA" or candidate.get("status") != "PARTIAL":
+        raise ValueError("Only a segmental-only IPA candidate may enter this adapter")
+    raw = candidate.get("raw")
+    segments = candidate.get("segments")
+    boundaries = candidate.get("syllable_boundaries")
+    if not isinstance(raw, str) or not raw.strip():
+        raise ValueError("Typed IPA candidate must contain non-empty raw IPA")
+    if not isinstance(segments, list) or not segments:
+        raise ValueError("Typed IPA candidate must contain source-linked segments")
+    if not isinstance(boundaries, list) or len(boundaries) < 2:
+        raise ValueError("Typed IPA candidate must contain syllable boundaries")
+    if boundaries[0] != 0 or boundaries[-1] != len(segments):
+        raise ValueError("Typed IPA syllable boundaries must span all IPA segments")
+    if any(not isinstance(value, int) for value in boundaries) or any(
+        right <= left for left, right in zip(boundaries, boundaries[1:])
+    ):
+        raise ValueError("Typed IPA syllable boundaries must be strictly increasing integers")
+    if any(not isinstance(item, dict) or not item.get("ipa") or not item.get("evidence") for item in segments):
+        raise ValueError("Every typed IPA segment must retain IPA and source evidence")
+    return transcribe_ipa(raw)

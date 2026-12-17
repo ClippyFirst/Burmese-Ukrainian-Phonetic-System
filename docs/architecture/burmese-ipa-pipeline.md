@@ -86,3 +86,16 @@ Do not add phonological values from external engine output alone. Do not promote
 ## Evidence and release boundary
 
 This change improves engineering consistency and inspectability; it adds no new Burmese phonological realization, IPA label, Ukrainian mapping or gold-corpus entry. Independent adjudicated Burmese IPA gold remains zero and empirical accuracy remains unmeasured. The repository remains a partial research prototype, not a linguistically validated production release.
+
+
+## Runtime typed IPA adapter envelope — 2026-12-17
+
+The Python and browser engines now carry the same inspectable candidate envelope across the target boundary:
+
+- kind=IPA_CANDIDATE, notation=IPA, source profile and provider;
+- raw IPA plus source-linked segment objects (including evidence locators where present);
+- cumulative syllable_boundaries indexing those segments;
+- unresolved_features for tone, phonation, quantity and profile adjudication whenever those dimensions are not established;
+- provenance including the source-side engine, profile and source IDs.
+
+The Ukrainian adapter validates that it received an IPA candidate and consumes only its raw IPA string. It does not inspect Myanmar graphemes, romanization, or source spelling. Per-syllable adaptation preserves existing practical-output spacing. External diagnostic candidates remain distinct from the selected project candidate. This is an engineering boundary improvement, not a new phonological analysis: segmental-only candidates remain partial and prosodic completeness remains withheld.
