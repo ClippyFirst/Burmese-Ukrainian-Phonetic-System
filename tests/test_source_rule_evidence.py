@@ -831,3 +831,16 @@ def test_mozilla_burmese_collection_source_record_captures_actual_audio_and_acce
     # Catalog claims do not establish phonetic labels or the full
     # medial × onset × rime × tone/phonation × prosody cross-product.
     assert "phonological/prosodic annotation remain unspecified" in source["scope"]
+
+
+def test_voa_myanmar_voices_is_labeled_as_noisy_unverified_discovery_audio():
+    sources = {row["source_id"]: row for row in _rows(DATA / "sources.csv")}
+    source = sources["VOA_MYANMAR_VOICES_2026"]
+    assert "8,200 hours" in source["scope"]
+    assert "1.48 million chunks" in source["scope"]
+    assert "1,424,257 (key, text) pairs" in source["scope"]
+    assert "myanmar_asr v8 model" in source["scope"]
+    assert "about 9%" in source["scope"]
+    assert "No human speaker IDs" in source["scope"]
+    assert "internally inconsistent" in source["scope"]
+    assert "not a gold transcript or speaker-linked phonological corpus" in source["scope"]
