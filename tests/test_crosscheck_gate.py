@@ -16,7 +16,7 @@ def test_confident_result_skips_verifier_and_preserves_canonical_fields():
     calls = []
     result = CrossCheckEngine(
         primary, lambda text: calls.append(text) or {},
-        language="my", verifier_language="my",
+        language="my", verifier_language="my", verifier_id="test-provider",
     ).analyze("မြန်မာ")
     assert calls == []
     assert result["crosscheck"]["status"] == "SKIPPED_CONFIDENT"
@@ -28,7 +28,7 @@ def test_uncertain_result_runs_verifier_but_never_promotes_candidate():
     result = CrossCheckEngine(
         primary,
         lambda text: {"ipa": "mjəmà", "provenance": {"revision": "pinned-test"}},
-        language="my", verifier_language="my",
+        language="my", verifier_language="my", verifier_id="test-provider",
     ).analyze("မြန်မာ")
     assert result["crosscheck"]["status"] == "CANDIDATE_AVAILABLE"
     assert result["crosscheck"]["candidate"]["ipa_raw"] == "mjəmà"
@@ -41,7 +41,7 @@ def test_comparable_candidates_report_exact_agreement_without_promotion():
     primary = Engine({"ipa": "mjəmà", "ipa_status": "ESTABLISHED", "confidence_tier": "C"})
     result = CrossCheckEngine(
         primary, lambda text: {"ipa": "mjəmà", "provenance": {"revision": "pinned-test"}},
-        language="my", verifier_language="my",
+        language="my", verifier_language="my", verifier_id="test-provider",
     ).analyze("test")
     assert result["crosscheck"]["comparison"]["relation"] == "EXACT_AGREEMENT"
     assert result["ipa"] == "mjəmà"
@@ -51,7 +51,7 @@ def test_candidate_status_is_normalized_to_partial_provisional():
     primary = Engine({"ipa": None, "ipa_status": "NOT_ESTABLISHED"})
     result = CrossCheckEngine(
         primary, lambda text: {"ipa": "kʰa", "status": "candidate", "provenance": {"engine": "existing-my-provider"}},
-        language="my", verifier_language="my",
+        language="my", verifier_language="my", verifier_id="test-provider",
     ).analyze("test")
     assert result["crosscheck"]["status"] == "CANDIDATE_AVAILABLE"
     assert result["crosscheck"]["candidate"]["provider_status"] == "PARTIAL"
@@ -61,7 +61,7 @@ def test_verifier_rejects_unsupported_candidate_kind():
     primary = Engine({"ipa": None, "ipa_status": "NOT_ESTABLISHED"})
     result = CrossCheckEngine(
         primary, lambda text: {"ipa": "k", "kind": "MYANMAR_ROMANIZATION", "provenance": {"revision": "x"}},
-        language="my", verifier_language="my",
+        language="my", verifier_language="my", verifier_id="test-provider",
     ).analyze("မြန်မာ")
     assert result["crosscheck"]["status"] == "VERIFIER_FAILED"
 
@@ -70,7 +70,7 @@ def test_verifier_failure_does_not_erase_primary_result():
     primary = Engine({"ipa": None, "ipa_status": "NOT_ESTABLISHED"})
     result = CrossCheckEngine(
         primary, lambda text: {"ipa": "mjəmà"},
-        language="my", verifier_language="my",
+        language="my", verifier_language="my", verifier_id="test-provider",
     ).analyze("မြန်မာ")
     assert result["crosscheck"]["status"] == "VERIFIER_FAILED"
     assert result["ipa"] is None
@@ -101,6 +101,6 @@ def test_evidence_tier_b_proposed_result_is_string_comparable():
     })
     result = CrossCheckEngine(
         primary, lambda text: {"ipa": "mjəmà", "provenance": {"revision": "pinned-test"}},
-        language="my", verifier_language="my",
+        language="my", verifier_language="my", verifier_id="test-provider",
     ).analyze("test")
     assert result["crosscheck"]["comparison"]["relation"] == "EXACT_AGREEMENT"
