@@ -20,7 +20,7 @@ def test_rime_prosody_evidence_is_schema_shaped_linked_and_withheld():
     evidence = rows(DATA / "rime_prosody_evidence.csv")
     schema = json.loads((ROOT / "schemas" / "rime_prosody_evidence.schema.json").read_text(encoding="utf-8"))
 
-    assert len(evidence) == 23
+    assert len(evidence) == 24
     assert len({row["evidence_id"] for row in evidence}) == len(evidence)
     for row in evidence:
         jsonschema.validate(row, schema)
@@ -184,3 +184,23 @@ def test_mdc_burmese_candidate_has_corpus_scale_but_no_phonetic_factor_labels():
     assert "speaker count" in candidate["profile_scope"]
     assert candidate["tone_class"] == "not annotated"
     assert candidate["runtime_status"] == "WITHHELD"
+
+
+def test_gruber_feizollahi_2006_vowel_register_acoustics_remains_abstract_scoped():
+    sources = {row["source_id"] for row in rows(DATA / "sources.csv")}
+    claims = {row["claim_id"] for row in rows(DATA / "source_claims.csv")}
+    evidence = {row["evidence_id"]: row for row in rows(DATA / "rime_prosody_evidence.csv")}
+    row = evidence["GRUBER-FEIZOLLAHI2006-VOWEL-REGISTER-CUES-001"]
+
+    assert "GRUBER_FEIZOLLAHI2006" in sources
+    assert row["source_id"] == "GRUBER_FEIZOLLAHI2006"
+    assert row["claim_id"] in claims
+    assert row["dimension"] == "tone_phonetics"
+    assert "five vowel qualities" in row["environment"]
+    assert "four registers" in row["environment"]
+    assert "Four speakers" in row["reported_realization"]
+    assert "did not differ significantly" in row["reported_realization"]
+    assert "abstract only" in row["source_locator"]
+    assert "dialect/region" in row["profile_scope"]
+    assert row["runtime_status"] == "WITHHELD"
+    assert "Do not derive a register classifier" in row["implementation_consequence"]

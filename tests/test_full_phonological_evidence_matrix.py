@@ -106,7 +106,7 @@ def test_documented_dimension_counts_match_the_machine_readable_matrix():
         "coda × tone": 1,
         "rime × coda": 4,
         "tone": 1,
-        "tone × phonation": 1,
+        "tone × phonation": 2,
         "tone × onset": 1,
         "phonation": 3,
         "prosody": 4,
@@ -138,3 +138,16 @@ def test_documented_dimension_counts_match_the_machine_readable_matrix():
     }
     for dimension, label in labels.items():
         assert f"| {label} | {expected[dimension]} |" in document
+
+
+def test_gruber_2006_register_cue_slice_is_partial_and_not_yangon_gold():
+    matrix = {row["matrix_id"]: row for row in rows(DATA / "full_phonological_evidence_matrix.csv")}
+    row = matrix["TONE-VOWEL-REGISTER-ACOUSTICS-GRUBER2006"]
+    assert row["dimension"] == "tone × phonation"
+    assert row["coverage_status"] == "SOURCE_SCOPED_PARTIAL"
+    assert row["source_ids"] == "GRUBER_FEIZOLLAHI2006"
+    assert "four speakers" in row["profile_scope"]
+    assert "dialect/region not specified" in row["profile_scope"]
+    assert "pitch height and timing" in row["established_finding"]
+    assert "not establish a Yangon profile" in row["unknown_or_not_generalizable"]
+    assert row["runtime_status"] == "WITHHELD"
