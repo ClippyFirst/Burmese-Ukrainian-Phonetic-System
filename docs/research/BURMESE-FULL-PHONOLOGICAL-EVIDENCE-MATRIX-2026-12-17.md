@@ -107,8 +107,8 @@ The Mozilla Data Collective and VOA Myanmar Voices entries remain candidate corp
 ## 7. Engineering and linguistic status
 
 - **DONE_VERIFIED:** consolidate the currently available source claims into a 37-row, 15-dimension machine-readable matrix; source IDs and evidence locators are checked by tests.
-- **PARTIAL:** the empirical phonological system itself. The matrix is complete as an evidence/uncertainty map, not as a complete observed Cartesian grammar.
+- **BLOCKED:** the empirical full phonological cross-product. The matrix is complete as an evidence/uncertainty map, not as a complete observed Cartesian grammar.
 - **WITHHELD:** all new matrix entries at runtime. No IPA, tone classifier, Ukrainian adaptation or generated pronunciation is enabled by this documentation work.
-- **DEFERRED:** independent IPA gold and any further audio-derived cross-product. No user-provided access exists; do not reopen this workstream unless access changes.
+- **DEFERRED:** independent IPA gold. No user-provided access exists; do not reopen this workstream unless access changes.
 
 The matrix complements rather than replaces `medial_evidence_matrix.csv`, `onset_cluster_evidence.csv`, `rime_prosody_evidence.csv`, `phonological_rules.csv`, `phonotactics.csv`, `green-1995-major-rhymes.json` and the source/claim registries. It is a consolidated index across those sources, not a new source of phonetic facts.
