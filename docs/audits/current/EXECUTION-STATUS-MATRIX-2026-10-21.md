@@ -3911,3 +3911,9 @@ The subsequent documentation-only main checkpoint before this closeout was 071a9
 - Rime/prosody ledger is 23 rows. Mooney (2021) is single-speaker Yangon evidence; Ni (2025) is four-speaker Yangon-origin onset-F0 evidence. Both are withheld from runtime.
 - MDC Burmese Speech Collection is request/purchase gated and lacks public speaker count, dialect and phonetic labels; VOA Myanmar Voices contains ASR-derived transcripts without human speaker/dialect labels and has inconsistent shard metadata. Both remain discovery candidates only.
 - No raw audio acquired, no training data vendored, no IPA gold created, no runtime rule promoted. Empirical full cross-product remains PARTIAL/BLOCKED.
+
+## 2026-12-17 — consolidated Burmese evidence branch verification
+
+- Exact head `d1fcf7916e02259f16c13fba9fbda2eb163ac2f8`: 390 Python tests +68 subtests, wheel verification, npm audit 0 vulnerabilities, build, generated-data drift, npm tests and 82 Chromium passed (PR run #50157390874 SUCCESS; push #50157377826 SUCCESS).
+- Optional Google WFST/CRF/Epitran diagnostics #50157390945 SUCCESS: Google 6/6 structural outputs, 0 errors, gold 0, accuracy null; CRF 100 outputs, 84 source-concordant, gold 0, accuracy null, possible training overlap; Epitran raw-output capture passed. Not accuracy evidence.
+- Pages PR build pending; no deploy.
