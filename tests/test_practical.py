@@ -123,4 +123,6 @@ def test_engine_exposes_typed_ipa_segments_and_boundaries_for_target_adapter():
     assert all(segment["evidence"] for segment in candidate["segments"])
     assert candidate["prosody_status"] == "not_established"
     assert "tone" in candidate["unresolved_features"]
+    from burmese_ukrainian.practical import transcribe_ipa_candidate
+    assert transcribe_ipa_candidate(candidate)["text"] == "ка"
 
