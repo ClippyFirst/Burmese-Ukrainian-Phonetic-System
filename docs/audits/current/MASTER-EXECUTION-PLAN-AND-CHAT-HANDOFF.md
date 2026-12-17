@@ -1359,3 +1359,18 @@ Task ledger: engineering/build/deployment = DONE_VERIFIED; repository-owned code
 - BUR-MANUAL-A11Y-001 remains TODO (Issue #173): no human keyboard, screen-reader, zoom/reflow or mobile evidence has been produced. CI is not a substitute.
 - Third-party rights remain PARTIAL/BLOCKED; unknown/conflicting sources stay excluded. Do not describe this source-level reconciliation as legal clearance.
 - Burmese PR #182 was merged after exact-head Tests and Pages build/deploy both succeeded. Merge commit: 86930db20a8a88f5c6d46ec0e9fe851a603e00aa. This does not close the linguistic or manual QA gates.
+
+## 2026-12-17 — Burmese full evidence matrix continuation
+
+- The source-scoped 37-row /15-dimension matrix, 23-row rime/prosody evidence ledger, Mooney (2021) and Ni (2025) bounded evidence notes are consolidated on a branch based directly on current main.
+- Runtime remains unchanged and fail-closed: all research evidence rows are WITHHELD. No IPA, tone/phonation rule, Ukrainian mapping or accuracy score is inferred.
+- MDC and VOA remain corpus candidates only with access, rights, provenance and annotation blockers. Independent adjudicated IPA gold remains 0.
+- Acceptance for scientific completion remains PARTIAL/BLOCKED pending authorized speaker-linked audio and independent token annotation across medial × onset × rime × tone/phonation × prosody.
+
+
+## Epitone source inspection update — 2026-12-17
+
+- **DONE_VERIFIED — public source inspection only:** located [changelinglab/epitone](https://github.com/changelinglab/epitone), inspected main tree commit `5e424898ddebb3f59a666b7edfb593bc1060ecee`, Burmese modules, tests and MIT license. Exact module/test/license blob SHAs and source findings are recorded in `data/burmese/sources.csv`, `data/burmese/source_claims.csv` and the current G2P engine/licensing audit.
+- The Burmese component is a rule-based grapheme heuristic, not a trained model. The Burmese data module cites only Wikipedia; no corpus or scholarly rule-data lineage is disclosed. Tone selection defaults to LOW and uses orthographic/coda heuristics. `BREATHY` is declared but never selected by the current `_determine_phonation()` function. Tests are software sanity checks, not independent pronunciation evaluation.
+- **PARTIAL / BLOCKED for comparator validation:** PyPI sdist/wheel lack provenance attestations; direct sdist download failed, so artifact-to-Git identity is not verified. No package execution, independent gold comparison, profile matching or accuracy score was performed. Do not integrate or count as an independent consensus provider.
+- Repository CI was not rerun by this source-only registry/documentation update. Existing PR #242 exact-head results apply only to the previous head; new exact-head CI is required before merge.
