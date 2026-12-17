@@ -162,3 +162,14 @@ def test_duan2025_eight_tone_analysis_remains_separate_and_mixed_regional():
     assert "694 valid word tokens" in row["profile_scope"]
     assert row["runtime_status"] == "WITHHELD"
     assert "not project consensus" in row["notes"]
+
+
+def test_mdc_burmese_candidate_records_dla_restrictions_without_claiming_access():
+    claims = {row["claim_id"] for row in rows(DATA / "source_claims.csv")}
+    evidence = {row["evidence_id"]: row for row in rows(DATA / "rime_prosody_evidence.csv")}
+    candidate = evidence["MDC-BURMESE-SPEECH-COLLECTION-2026-001"]
+    assert "CLM-MDC-BURMESE-LICENSE-001" in claims
+    assert "MDC DLA-1.0" in candidate["notes"]
+    assert "do not disclose or redistribute licensed data" in candidate["notes"]
+    assert "re-hosting" in candidate["notes"]
+    assert candidate["runtime_status"] == "WITHHELD"
