@@ -25,19 +25,19 @@ The user's available scope excludes new audio access and independent annotators.
 | Onset | 4 | Simple and CG onset classes, segmental register, minor onset restriction |
 | Onset × prosody | 1 | Major-to-minor onset reduction |
 | Medial | 6 | YA/RA/WA/HA, multiple orthographic medials, glide realization |
-| Rime | 2 | Green's 50-rhyme register and source vowel inventory |
+| Rime | 3 | Green's 50-rhyme register, source vowel inventory and orthographic vowel-sign entry |
 | Coda | 3 | /N/, /ʔ/, and orthographic final markers |
 | Coda × tone | 1 | Nasal-rhyme tone restriction |
 | Rime × coda | 4 | Diphthongs, mid vowels, schwa and closed-syllable alternation |
 | Tone | 1 | Traditional four-way analysis |
-| Tone × phonation | 2 | Competing eight-category analysis and creaky/breathy interactions |
+| Tone × phonation | 1 | Duan & Zhu's competing eight-category modal/breathy analysis |
 | Tone × onset | 1 | Ni (2025) onset-conditioned F0 result |
 | Phonation | 3 | Creaky, breathy and voiceless-sonorant spread-glottis evidence |
 | Prosody | 4 | Minor syllable position, isolation/sentence frames, induced creaky tone |
 | Profile | 2 | Standard/southern cue weighting and historical/dialectal medial differences |
 | Full cross-dimension | 1 | Explicitly uncovered lexical cross-product |
 
-Coverage statuses across 37 rows: 14 source-scoped attested, 12 source-scoped partial, 6 profile-limited, 2 orthographic-only, 2 competing analyses, and 1 not covered. These counts describe matrix rows, not the percentage of Burmese phonology known.
+The creaky and breathy evidence rows are counted under `phonation`, not as separate `tone × phonation` interaction rows.\n\nCoverage statuses across 37 rows: 14 source-scoped attested, 12 source-scoped partial, 6 profile-limited, 2 orthographic-only, 2 competing analyses, and 1 not covered. These counts describe matrix rows, not the percentage of Burmese phonology known.
 
 ## 2. Structural and segmental baseline
 
