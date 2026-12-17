@@ -358,3 +358,8 @@ The open-access article (CC BY 4.0) proposes four modal-voiced tones in a modal 
 ### MDC DLA-1.0 access terms — 2026-12-17
 
 The dataset's listed licence identifier is MDC DLA-1.0. The general licence permits sharing derived analyses/outputs only where they do not disclose or redistribute licensed data; it restricts dataset re-hosting/redistribution, substantial derivative datasets, and AI/ML training intended to reproduce the licensed data. The dataset-specific datasheet restrictions must also be reviewed before access. No access request, acceptance, purchase, download or analysis has been performed. Any future use would retain only non-disclosing derived evidence and would not copy source audio/transcripts into the repository. See the [MDC DLA 1.0 terms](https://community.mozilladatacollective.com/mdc-data-licence-agreement-1-0/).
+
+
+### Additional metadata for the access-gated Burmese corpus candidate
+
+The MDC catalogue describes this as 41 hours of read speech from native Burmese speakers (7.21 GB WAV/TSV), with manually verified transcripts and a claimed balance across genders and age groups. It still does not disclose the number of speakers, dialect/region, lexical distribution, phonological segmentation, tone/phonation labels or prosodic-boundary annotation. The candidate therefore remains non-evidence for the full cross-product until licensed access and an annotation audit; no matrix cell is promoted.
