@@ -4287,3 +4287,12 @@ This section supersedes the earlier closeout sentence saying that no runtime cod
 - Current `main` after documentation PR #235: `4f87178d781fe57372a85a361fe5819a80a199ba`; main tests [49904031870 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49904031870) and Pages [49904031810 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49904031810).
 - Evidence PR [#237](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/pull/237), head `671050c5b8df1ced3db19e5e7fe0c9399afa61d7`: tests [49905348078 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49905348078), **372 passed + 68 subtests**; Pages [49905347922 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49905347922); optional Epitran raw-output benchmark [49905347978 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49905347978).
 - Earlier un-reconciled PR #236 was closed as superseded by #237; its branch was preserved. PR #237 is open and mergeable; no merge was performed.
+
+
+## 2026-12-17 — Ni (2025) onset-F0 result extraction from existing evidence
+
+- Added \`docs/research/BURMESE-NI2025-ONSET-F0-RESULTS-2026-12-17.md\` with the exact four pairwise coefficients and p-values already stored in the Ni evidence row: /b–p/ β=2.46 p=.036; /g–k/ β=2.98 p=.011; /s–z/ β=3.84 p=.001; /d–t/ β=1.88 p=.108 (not significant).
+- Preserved source reporting caveats: authors call /b–p/ the largest effect though /s–z/ has the numerically largest β; prose classifier accuracies 61.7% and 47.2% differ from diagonal accuracies calculated from the confusion matrices (~56.8% and ~48.4%).
+- Expanded regression coverage to pin these coefficients and caveats. This is still a four-speaker Yangon-origin /ʔə/+open-/a/ onset experiment, not lexical tone or sandhi evidence.
+- No new data access, runtime rule, IPA gold or Ukrainian mapping. Full Burmese matrix remains PARTIAL.
+- Exact-head hosted verification for this documentation/test continuation is pending.
