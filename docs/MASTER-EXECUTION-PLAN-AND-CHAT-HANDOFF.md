@@ -4366,3 +4366,11 @@ Registered a newly found large Burmese audio candidate from the Hugging Face dat
 - **BLOCKED (empirical full cross-product):** no accessible speaker-linked audio/token dataset or independent annotation is available in the user's current scope. The full speaker × item × onset × medial × rime/coda × tone × phonation × prosody table remains unobserved. No IPA, runtime tone rule or Ukrainian output was inferred.
 - The four-way Green analysis and Duan & Zhu's eight-category proposal remain separate; Ni, Mooney, Repetti-Ludlow and Kurabe & Lee remain profile- and design-limited.
 - PR #239 is open in Draft and stacked on PR #238 (`research/burmese-mooney21-rhyme-prosody-evidence-2026-12-17`); it is not based directly on `main`. Reconcile PR #238 against current `main` before considering the stack for merge. No merge, runtime change, release or deployment was performed.
+
+## Ni (2025) bidirectional onset-F0 evidence — 2026-12-17
+
+- Corrected existing `NI2025` source title to “Bidirectional Consonantal Effects on Vowel F0 Production in Burmese.”
+- Added detailed claim `CLM-NI2025-BIDIRECTIONAL-ONSET-F0-001` and evidence row `NI25-BIDIRECTIONAL-ONSET-F0-001`; full matrix's tone × onset row now has a linked ledger record.
+- Scope: four Yangon-origin Burmese–English bilinguals; minor `/ʔə/` plus open major `/a/`; major H/L tone; four onset pairs; carrier-sentence F0 only. Three pair contrasts significant; /d–t/ not significant.
+- Caveats preserved: paper calls /b–p/ largest although listed β is highest for /s–z/; prose classifier means differ from confusion-matrix diagonal calculations.
+- No lexical tone, sandhi rule, IPA, Ukrainian mapping or runtime behavior inferred. Evidence remains WITHHELD.
