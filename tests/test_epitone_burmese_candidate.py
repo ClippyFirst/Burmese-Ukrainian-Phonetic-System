@@ -24,7 +24,8 @@ def test_epitone_burmese_g2p_is_registered_as_unverified_candidate_only():
     assert "Alpha" in source["scope"]
     assert "four tone categories" in source["scope"]
     assert "medials and phonation" in source["scope"]
-    assert "no PyPI provenance attestation" in source["scope"]
+    assert "provenance attestation" in source["scope"]
+    assert "neither release file" in source["scope"]
     assert "not independent IPA gold" in source["scope"]
 
     assert claim["source_id"] == "EPITONE_BURMESE_G2P_2026"
