@@ -4299,3 +4299,7 @@ The Ni (2025) bidirectional onset-F0 evidence is already represented in parallel
 - Added a linked source claim and schema-validated evidence row for Duan & Zhu (2025): five mixed-regional speakers, 89 words, 694 valid tokens, four traditional categories split into four modal-voiced and four breathy-voiced lower-register categories.
 - This improves tone/phonation evidence coverage but does not fill the full onset/medial/rime/coda/prosody cross-product; no item-level tone assignment or runtime rule is inferred. Four-category and eight-category analyses remain separate.
 - The new Mozilla Data Collective corpus candidate remains access-gated and is not used to fill matrix cells.
+
+
+### 2026-12-17 — MDC DLA-1.0 rights gate
+The Burmese Speech Collection is listed under MDC DLA-1.0. General terms allow distribution of derived analyses/outputs only if they do not disclose or redistribute licensed data; they restrict re-hosting, substantial derivative datasets and AI/ML training designed to reproduce the licensed data. Dataset-specific restrictions still require review. No access request, acceptance or purchase was made. If acquired later, store only non-disclosing derived evidence; do not mirror raw audio/transcripts or the dataset.
