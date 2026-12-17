@@ -3597,5 +3597,5 @@ New source VOA_MYANMAR_VOICES_2026 registered from its Hugging Face card: approx
 
 | Task ID | Status | Evidence / completion | Remaining acceptance |
 |---|---|---|---|
-| BURMESE-GREEN1995-50-RHYME-DISTRIBUTION-001 | DONE_VERIFIED | 50 source rows counted; per-rime, tone, coda and shape distributions independently recomputed; regression tests pass in PR #238 exact-head hosted run 50051256744 | Does not supply lexical items, onset/medial combinations, multi-speaker acoustics or prosody |
+| BURMESE-GREEN1995-50-RHYME-DISTRIBUTION-001 | DONE_VERIFIED | 50 source rows counted; per-rime, tone, coda and shape distributions independently recomputed; regression tests pass in PR #238 exact evidence/test HEAD `76354be921874420d5fd2ad91814cbe55b2fe9d5` hosted run 50052126922 | Does not supply lexical items, onset/medial combinations, multi-speaker acoustics or prosody |
 | BURMESE-FULL-MEDIAL-ONSET-RIME-TONE-PROSODY-001 | PARTIAL | Green 50-rhyme table plus separate Ni, Mooney, Repetti-Ludlow and Duan & Zhu evidence slices | Matched lexical/token coverage across onset × medial × rime/coda × tone/phonation × prosody; source/profile metadata and held-out negative cases |
