@@ -111,3 +111,16 @@ def test_unregistered_myanmar_grapheme_remains_visible_as_unknown():
     assert result["provisional_ukrainian"] == "???"
     assert result["fallback_status"] == "UNKNOWN"
     assert result["fallback_trace"][0]["source"] == "ꩠ"
+
+
+def test_engine_exposes_typed_ipa_segments_and_boundaries_for_target_adapter():
+    result = RuleBasedBurmeseEngine().analyze("ကာ")
+    candidate = result["ipa_candidate"]
+    assert candidate["raw"] == "ka"
+    assert candidate["notation"] == "IPA"
+    assert candidate["syllable_boundaries"] == [0, 2]
+    assert [segment["ipa"] for segment in candidate["segments"]] == ["k", "a"]
+    assert all(segment["evidence"] for segment in candidate["segments"])
+    assert candidate["prosody_status"] == "not_established"
+    assert "tone" in candidate["unresolved_features"]
+
