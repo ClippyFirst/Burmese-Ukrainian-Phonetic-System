@@ -3570,3 +3570,6 @@ Added `MED-REPETTI2023-HA-SONORANTS-001` to the existing evidence matrix. The Ph
 ## Cross-PR evidence reconciliation — Ni (2025) — 2026-12-17
 
 The Ni (2025) bidirectional onset-F0 evidence is already represented in parallel open PR #237: source NI2025, claim CLM-NI2025-BIDIRECTIONAL-ONSET-F0-001, evidence row NI25-BIDIRECTIONAL-ONSET-F0-001 and its regression coverage. PR #238 deliberately does not duplicate those files or claims; its scope remains Mooney & Repetti-Ludlow (2021) Yangon rhyme/prosody evidence. PR #237 remains open and unmerged; preserve it for review rather than porting the same evidence into this branch.
+
+
+| BURMESE-MDC-CORPUS-001 | BLOCKED | Mozilla Data Collective lists WAV/TSV, speaker_id, verified transcripts and demographic/topic metadata, but no public sample size, dialect composition or phonetic labels; access is request-gated or paid under MDC DLA-1.0. No files acquired. | Authorized access and rights review; verify regional variety and speaker/item distribution; annotate token-level onset, medial, rime, tone/phonation and prosodic context before adding any matrix coverage. |
