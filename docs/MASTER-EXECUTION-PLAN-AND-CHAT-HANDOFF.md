@@ -4303,3 +4303,7 @@ The Ni (2025) bidirectional onset-F0 evidence is already represented in parallel
 
 ### 2026-12-17 — MDC DLA-1.0 rights gate
 The Burmese Speech Collection is listed under MDC DLA-1.0. General terms allow distribution of derived analyses/outputs only if they do not disclose or redistribute licensed data; they restrict re-hosting, substantial derivative datasets and AI/ML training designed to reproduce the licensed data. Dataset-specific restrictions still require review. No access request, acceptance or purchase was made. If acquired later, store only non-disclosing derived evidence; do not mirror raw audio/transcripts or the dataset.
+
+
+### 2026-12-17 — Burmese corpus scale verified from catalogue
+The MDC candidate is described as 41 hours of native Burmese read speech (7.21 GB WAV/TSV) with manually verified transcripts and gender/age balance. Speaker count, dialect/region, lexical distribution and phonological/prosodic labels remain unspecified. This improves the acquisition lead but does not fill any matrix cells. Access remains request/purchase gated under MDC DLA-1.0; no purchase or data download was made.
