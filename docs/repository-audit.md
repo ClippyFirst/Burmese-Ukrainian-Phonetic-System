@@ -1,3 +1,7 @@
+## 2026-12-17 — Burmese verifier attribution hardening
+
+The generic second-pass adapter now requires explicit `verifier_id` and strict Burmese language matching. No Burmese model was relabelled. Tests #50125248649 passed on `f6f903da7af9164de983195d2c2ee2c7156e13e1` (382 Python tests +68 subtests; 82 browser tests). The actual MekongPhon model remains BLOCKED by missing independently licensed, Burmese-specific model evidence.
+
 ## 2026-12-17 — MekongPhon Cross-Check gate
 
 Added a language-locked, primary-first cross-check wrapper and regression tests on `feat/mekongphon-crosscheck-confidence-gate-2026-12-17`. The actual Burmese MekongPhon provider is BLOCKED: no Burmese-specific checkpoint is present; the Khmer model is rejected. Existing diagnostic engines remain separate. Exact-head tests #50100143159 and Pages build/deploy #50100143151 passed on `256dd93951defeefdc471cfe0475c4c82212dd7b`.
