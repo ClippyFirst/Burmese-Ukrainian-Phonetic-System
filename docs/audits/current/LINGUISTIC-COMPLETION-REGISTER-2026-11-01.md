@@ -3565,3 +3565,8 @@ Added `MED-REPETTI2023-HA-SONORANTS-001` to the existing evidence matrix. The Ph
 - **DONE_VERIFIED (bounded evidence registration):** exact PR head `93e366057473412f2730a3aa5a225bf31aba4993` passed hosted tests [49920673415 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49920673415): 372 Python tests + 68 subtests, 67 Node tests, build and generated-data drift checks, and 82 Chromium browser tests. Exact-head Pages workflow [49920673223 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49920673223); PR-event deployment was not performed. The linguistic matrix itself remains PARTIAL.
 - **WITHHELD:** no formant-derived vowel value, lexical IPA, Ukrainian mapping, runtime tone rule or complete four-way/eight-category reconciliation is derived. One speaker, missing complete word list/token counts, no raw audio and no complete coda × tone × context cross-tabulation remain limitations.
 - **Overall Burmese matrix:** PARTIAL/TODO; full medial × onset × rime × tone/phonation × prosody cross-product remains unfilled. The four-category and eight-category analyses remain separate.
+
+
+## Cross-PR evidence reconciliation — Ni (2025) — 2026-12-17
+
+The Ni (2025) bidirectional onset-F0 evidence is already represented in parallel open PR #237: source NI2025, claim CLM-NI2025-BIDIRECTIONAL-ONSET-F0-001, evidence row NI25-BIDIRECTIONAL-ONSET-F0-001 and its regression coverage. PR #238 deliberately does not duplicate those files or claims; its scope remains Mooney & Repetti-Ludlow (2021) Yangon rhyme/prosody evidence. PR #237 remains open and unmerged; preserve it for review rather than porting the same evidence into this branch.

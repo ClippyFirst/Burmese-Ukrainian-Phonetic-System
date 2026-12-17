@@ -4282,3 +4282,8 @@ This section supersedes the earlier closeout sentence saying that no runtime cod
 - **Boundary:** single speaker, partial stimulus coverage and no complete coda × tone × phrase-context cross-tabulation. Evidence remains WITHHELD for runtime; no IPA, Ukrainian output, full four-tone model or eight-category mapping is inferred.
 - **Verification:** PR [#238](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/pull/238), exact head `93e366057473412f2730a3aa5a225bf31aba4993`, hosted tests [49920673415 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49920673415): 372 Python tests + 68 subtests, 67 Node tests, build/generated-data checks and 82 Chromium browser tests. Exact-head Pages workflow [49920673223 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49920673223); this pull_request event verified the Pages build workflow but did not deploy the site. PR remains open in Draft; no merge performed.
 - Burmese full medial × onset × rime × tone/phonation × prosody remains PARTIAL/TODO. Four traditional categories and the eight-category proposal remain separate.
+
+
+## Cross-PR evidence reconciliation — Ni (2025) — 2026-12-17
+
+The Ni (2025) bidirectional onset-F0 evidence is already represented in parallel open PR #237: source NI2025, claim CLM-NI2025-BIDIRECTIONAL-ONSET-F0-001, evidence row NI25-BIDIRECTIONAL-ONSET-F0-001 and its regression coverage. PR #238 deliberately does not duplicate those files or claims; its scope remains Mooney & Repetti-Ludlow (2021) Yangon rhyme/prosody evidence. PR #237 remains open and unmerged; preserve it for review rather than porting the same evidence into this branch.
