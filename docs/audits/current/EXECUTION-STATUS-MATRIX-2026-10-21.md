@@ -3957,3 +3957,19 @@ No PRs are open. No release tag or release was created. Public beta engineering 
 - **Human accessibility remains TODO:** issue #173 remains open. Automated assertions do not constitute human screen-reader, physical mobile, full contrast sampling, or 200/400% zoom review. No WCAG conformance claim.
 - **Linguistic research remains PARTIAL/DEFERRED/BLOCKED as registered:** Burmese evidence matrix 37 × 15, all rows WITHHELD; adjudicated IPA gold 0; accuracy NOT_ASSESSED. Issue #85 remains open; expert gold pilot deferred for public beta, required before expert-validated claims. No inference or synthetic labels added.
 - **Readiness:** public beta engineering/deployment gates are DONE_VERIFIED on exact current main. Not linguistically release-ready or accuracy-validated.
+
+
+## 2026-12-18 — Burmese evidence registry extension and exact-main verification
+
+| Workstream | Status | Evidence / acceptance |
+|---|---|---|
+| Gruber & Feizollahi (2006) bounded acoustic source registration | DONE_VERIFIED | PR #243 merged as c76d10c995c8df412ce9ee05ac5d24a1346daa4c; source/claim/rime evidence and regression tests added. Abstract-only; no runtime promotion. |
+| Burmese evidence registry totals | DONE_VERIFIED (inventory only) | 112 unique sources / 242 unique claims; 38 × 15 matrix; 24 rime/prosody records; duplicate IDs = 0; all matrix and rime/prosody runtime statuses WITHHELD. |
+| Exact-main engineering tests | DONE_VERIFIED | [50178324215](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50178324215) SUCCESS: 412 Python + 68 subtests, wheel, npm audit 0 vulnerabilities, build/generated-data/npm checks and 82 Chromium tests. |
+| Exact-main Pages deployment | DONE_VERIFIED | [50178324268](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50178324268) SUCCESS, including pinned WFST/Thrax parity and deployed-site/runtime-assets smoke. |
+| Independent IPA gold / accuracy | DEFERRED / BLOCKED | Gold=0; accuracy NOT_ASSESSED; issue #85. |
+| Manual accessibility | TODO / HUMAN | Issue #173; automated CI does not replace human screen-reader, keyboard, zoom/reflow, contrast and physical-mobile review. |
+| Empirical Burmese cross-product | PARTIAL / EVIDENCE-LIMITED | New source does not identify dialect or lexical/coda/medial contexts; all runtime rows remain WITHHELD. |
+| Separate Burmese MekongPhon checkpoint and external data rights | BLOCKED | Requires cleared licensed corpus, reproducible training/provenance and independent profile-matched held-out IPA evaluation. |
+
+No open PRs remain after #243 merged. No GitHub Release/tag was published. Engineering beta deployment is verified; the repository is not linguistically release-ready and makes no WCAG-conformance or pronunciation-accuracy claim.

@@ -75,3 +75,12 @@ No GitHub Release or release tag was created. This remains a public research bet
 ## Exact-main public beta deployment verification — 2026-12-18
 
 Current main commit `c9657886bc0921747d55815915f8d1695b0ccc06` has both exact-head workflows complete SUCCESS: Tests [50174476234](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50174476234) (410 Python + 68 subtests, 82 Chromium, wheel verification, generated-data freshness, npm audit 0 vulnerabilities) and Pages [50174476128](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50174476128) (pinned Google WFST/OpenFst, IPA symbol-table/browser parity, Thrax parity, build, browser suite, Pages deploy and deployed-site smoke). The beta engineering/deployment gate is DONE_VERIFIED on this exact commit. Issue #173 manual accessibility remains TODO; no WCAG conformance claim. Issue #85 expert IPA gold remains DEFERRED for beta; gold=0, accuracy=NOT_ASSESSED. No formal GitHub Release/tag was published.
+
+
+## Exact-main beta and evidence-registry closeout — 2026-12-18
+
+Current main `c76d10c995c8df412ce9ee05ac5d24a1346daa4c` has exact-head Tests [50178324215](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50178324215) SUCCESS (412 Python + 68 subtests, wheel verification, npm audit 0 vulnerabilities, generated-data freshness, npm tests, 82 Chromium tests) and Pages/deployment [50178324268](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50178324268) SUCCESS, including pinned Google WFST/OpenFst, IPA/browser parity, Thrax parity, Pages deployment and deployed-site/runtime smoke. Optional diagnostics [50178324297](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50178324297) also SUCCESS.
+
+The evidence registry now contains 112 unique sources / 242 unique claims, a 38 × 15 matrix and 24 rime/prosody records. Gruber & Feizollahi (2006) adds an abstract-only, source-scoped partial five-vowel × four-register cue study. It does not identify dialect or lexical/coda/medial items and does not create runtime rules or IPA gold. All matrix and rime/prosody runtime statuses remain WITHHELD.
+
+Public-beta engineering/deployment is DONE_VERIFIED. Manual accessibility issue #173 remains TODO/HUMAN; expert IPA gold issue #85 remains DEFERRED for beta (gold=0, accuracy NOT_ASSESSED). No WCAG or linguistic-accuracy claim; no formal GitHub Release/tag.

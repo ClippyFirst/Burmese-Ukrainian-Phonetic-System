@@ -86,3 +86,10 @@ The engineering beta is verified. The repository is not linguistically release-r
 ## Exact-main release-gate verification — 2026-12-18
 
 Current main `c9657886bc0921747d55815915f8d1695b0ccc06`: Tests [50174476234](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50174476234) SUCCESS (410 Python + 68 subtests, 82 Chromium, wheel verification, generated-data freshness, npm audit 0 vulnerabilities); Pages/deploy [50174476128](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50174476128) SUCCESS, including deployed-site/runtime smoke. Public beta engineering is verified. Linguistic accuracy remains unassessed (gold=0); manual accessibility remains human TODO; no WCAG claim. No GitHub Release or tag was created.
+
+
+## Exact-main release-gate verification — 2026-12-18
+
+Current main `c76d10c995c8df412ce9ee05ac5d24a1346daa4c`: Tests [50178324215](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50178324215) SUCCESS (412 Python + 68 subtests, wheel verification, npm audit 0 vulnerabilities, generated-data freshness, npm tests, 82 Chromium); Pages/deployment [50178324268](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50178324268) SUCCESS, including pinned Google WFST/OpenFst, IPA/browser parity, Thrax parity, deployed-site/runtime smoke. Optional diagnostics [50178324297](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50178324297) SUCCESS.
+
+The source registry now has 112 unique sources / 242 unique claims; the Burmese matrix is 38 × 15 and the rime/prosody ledger has 24 rows. Gruber & Feizollahi (2006) is registered as abstract-only source-scoped partial evidence; all research rows remain WITHHELD and no runtime IPA or tone rule was added. Gold=0; accuracy NOT_ASSESSED. Manual accessibility remains TODO/HUMAN; expert gold remains DEFERRED for beta. Public beta engineering is verified, but this is not a linguistically release-ready system and no WCAG claim is made. No GitHub Release or tag was created.

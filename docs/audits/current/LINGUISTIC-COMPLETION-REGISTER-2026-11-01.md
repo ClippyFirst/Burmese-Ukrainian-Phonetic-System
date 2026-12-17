@@ -3722,3 +3722,15 @@ Reviewed [`kyaw-yethu/burmese-G2P`](https://github.com/kyaw-yethu/burmese-G2P). 
 - **Human accessibility remains TODO:** issue #173 remains open. Automated assertions do not constitute human screen-reader, physical mobile, full contrast sampling, or 200/400% zoom review. No WCAG conformance claim.
 - **Linguistic research remains PARTIAL/DEFERRED/BLOCKED as registered:** Burmese evidence matrix 37 × 15, all rows WITHHELD; adjudicated IPA gold 0; accuracy NOT_ASSESSED. Issue #85 remains open; expert gold pilot deferred for public beta, required before expert-validated claims. No inference or synthetic labels added.
 - **Readiness:** public beta engineering/deployment gates are DONE_VERIFIED on exact current main. Not linguistically release-ready or accuracy-validated.
+
+
+## 2026-12-18 — Gruber & Feizollahi (2006) bounded acoustic evidence
+
+| ID | Status | Evidence | Acceptance boundary |
+|---|---|---|---|
+| BURMESE-GRUBER-FEIZOLLAHI2006-ACOUSTICS-001 | DONE_VERIFIED (bounded source registration) | Source/claim IDs GRUBER_FEIZOLLAHI2006 and CLM-GRUBER-FEIZOLLAHI2006-REGISTER-CUES-001; four speakers, 20 words (five vowel qualities × four source-described registers), five repetitions; F0 and H1-H2 cue measurements reported in the conference abstract. | Abstract only; dialect, lexical items, coda/medial environments and token-level data unavailable. Evidence is SOURCE_SCOPED_PARTIAL; no runtime rule, lexical IPA, Yangon profile or classifier. |
+
+- Registry totals after merge: **112 unique sources / 242 unique claims**; **38 × 15** source-linked matrix; **24** rime/prosody records; duplicate IDs = 0.
+- All 38 matrix rows and all 24 rime/prosody rows remain WITHHELD at runtime. The matrix row adds a narrow cue-design observation, not empirical completion of the Cartesian phonology.
+- Exact-main tests [50178324215](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50178324215), Pages/deployment [50178324268](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50178324268), and optional diagnostics [50178324297](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50178324297) all SUCCESS on `c76d10c995c8df412ce9ee05ac5d24a1346daa4c`.
+- Gold remains 0; accuracy NOT_ASSESSED. Issue #85 remains DEFERRED for beta; issue #173 remains TODO/HUMAN. Full empirical cross-product, licensed model training and independent profile-matched validation remain outstanding.
