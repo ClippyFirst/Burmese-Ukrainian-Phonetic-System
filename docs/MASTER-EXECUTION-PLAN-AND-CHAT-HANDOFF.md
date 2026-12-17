@@ -4336,3 +4336,13 @@ Registered a newly found large Burmese audio candidate from the Hugging Face dat
 - Optional workflow 50041955793: SUCCESS — raw Epitran output, CRF baseline and pinned Google Thrax/OpenFst build/raw output all succeeded. Google FST structural invariants passed; six probes produced six outputs with zero runtime errors. Independent gold count is 0 and accuracy is null: this is a runtime smoke test, not an accuracy result.
 - Pages workflow 50041955004: build SUCCESS; deployment SKIPPED because this is a pull request. No publication or main-branch change.
 - Source CSV validated as 108 data rows with seven columns and all rows parse correctly. Added source records: MDC Burmese Speech Collection detail and VOA Myanmar Voices candidate. Burmese full phonological cross-product remains PARTIAL; no gold IPA or acoustic labels inferred.
+
+
+## 2026-12-17 — Use of existing Burmese evidence only (no new corpus access)
+
+- Added \`docs/research/BURMESE-AVAILABLE-EVIDENCE-QUANTITATIVE-SNAPSHOT-2026-12-17.md\`, extracting the row distribution already present in Green (1995)'s 50-rhyme register.
+- Verified counts: 14 low, 14 high, 14 creaky, 8 checked; 21 open, 21 nasal /N/, 8 glottal /ʔ/; 21 CV, 13 CVC, 16 CVVC. Rime-group rows: /i,u,a,ei,au,ou/ seven each; /ɛ,ai/ four each. /ɛN/ remains a source-described accidental gap.
+- Added \`tests/test_green1995_coverage_summary.py\` to pin these counts and the distinction between a source-level rhyme table and a lexical/onset/medial/prosody cross-product.
+- Existing Mooney (2021), Ni (2025), Repetti-Ludlow (2023) and Duan & Zhu (2025) evidence is reconciled as complementary but non-commensurate slices. No new source or dataset was accessed.
+- The full medial × onset × rime/coda × tone/phonation × prosody matrix remains PARTIAL; no runtime IPA, tone rule or Ukrainian mapping was added.
+- Exact-head CI on the current evidence/test commit: hosted tests, Python, Node, production build and built-browser checks SUCCESS; optional Google WFST diagnostic still running when this note was written. See PR #238 run 50051256744.
