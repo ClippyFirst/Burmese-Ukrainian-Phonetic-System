@@ -197,7 +197,7 @@ def test_gruber_feizollahi_2006_vowel_register_acoustics_remains_abstract_scoped
     assert row["claim_id"] in claims
     assert row["dimension"] == "tone_phonetics"
     assert "five vowel qualities" in row["environment"]
-    assert "four registers" in row["environment"]
+    assert "source-described registers" in row["environment"]
     assert "Four speakers" in row["reported_realization"]
     assert "did not differ significantly" in row["reported_realization"]
     assert "abstract only" in row["source_locator"]
