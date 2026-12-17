@@ -90,3 +90,51 @@ def test_segmental_registry_counts_match_the_consolidated_matrix():
     assert "29 onset correspondences" in matrix["SEGMENTAL-ONSET-REGISTER"]["established_finding"]
     assert len(vowels) == 12
     assert "12 vowel-related entries" in matrix["SEGMENTAL-VOWEL-REGISTER"]["established_finding"]
+
+def test_documented_dimension_counts_match_the_machine_readable_matrix():
+    from collections import Counter
+
+    matrix = rows(DATA / "full_phonological_evidence_matrix.csv")
+    counts = Counter(row["dimension"] for row in matrix)
+    expected = {
+        "syllable_structure": 2,
+        "onset": 4,
+        "onset × prosody": 1,
+        "medial": 6,
+        "rime": 3,
+        "coda": 3,
+        "coda × tone": 1,
+        "rime × coda": 4,
+        "tone": 1,
+        "tone × phonation": 1,
+        "tone × onset": 1,
+        "phonation": 3,
+        "prosody": 4,
+        "profile": 2,
+        "cross_dimension": 1,
+    }
+    assert counts == expected
+
+    document = (
+        ROOT / "docs" / "research" /
+        "BURMESE-FULL-PHONOLOGICAL-EVIDENCE-MATRIX-2026-12-17.md"
+    ).read_text(encoding="utf-8")
+    labels = {
+        "syllable_structure": "Syllable structure",
+        "onset": "Onset",
+        "onset × prosody": "Onset × prosody",
+        "medial": "Medial",
+        "rime": "Rime",
+        "coda": "Coda",
+        "coda × tone": "Coda × tone",
+        "rime × coda": "Rime × coda",
+        "tone": "Tone",
+        "tone × phonation": "Tone × phonation",
+        "tone × onset": "Tone × onset",
+        "phonation": "Phonation",
+        "prosody": "Prosody",
+        "profile": "Profile",
+        "cross_dimension": "Full cross-dimension",
+    }
+    for dimension, label in labels.items():
+        assert f"| {label} | {expected[dimension]} |" in document
