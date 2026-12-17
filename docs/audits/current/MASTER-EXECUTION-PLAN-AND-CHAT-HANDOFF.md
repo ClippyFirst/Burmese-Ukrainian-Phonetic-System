@@ -1366,3 +1366,11 @@ Task ledger: engineering/build/deployment = DONE_VERIFIED; repository-owned code
 - Runtime remains unchanged and fail-closed: all research evidence rows are WITHHELD. No IPA, tone/phonation rule, Ukrainian mapping or accuracy score is inferred.
 - MDC and VOA remain corpus candidates only with access, rights, provenance and annotation blockers. Independent adjudicated IPA gold remains 0.
 - Acceptance for scientific completion remains PARTIAL/BLOCKED pending authorized speaker-linked audio and independent token annotation across medial × onset × rime × tone/phonation × prosody.
+
+
+## Epitone source inspection update — 2026-12-17
+
+- **DONE_VERIFIED — public source inspection only:** located [changelinglab/epitone](https://github.com/changelinglab/epitone), inspected main tree commit `5e424898ddebb3f59a666b7edfb593bc1060ecee`, Burmese modules, tests and MIT license. Exact module/test/license blob SHAs and source findings are recorded in `data/burmese/sources.csv`, `data/burmese/source_claims.csv` and the current G2P engine/licensing audit.
+- The Burmese component is a rule-based grapheme heuristic, not a trained model. The Burmese data module cites only Wikipedia; no corpus or scholarly rule-data lineage is disclosed. Tone selection defaults to LOW and uses orthographic/coda heuristics. `BREATHY` is declared but never selected by the current `_determine_phonation()` function. Tests are software sanity checks, not independent pronunciation evaluation.
+- **PARTIAL / BLOCKED for comparator validation:** PyPI sdist/wheel lack provenance attestations; direct sdist download failed, so artifact-to-Git identity is not verified. No package execution, independent gold comparison, profile matching or accuracy score was performed. Do not integrate or count as an independent consensus provider.
+- Repository CI was not rerun by this source-only registry/documentation update. Existing PR #242 exact-head results apply only to the previous head; new exact-head CI is required before merge.
