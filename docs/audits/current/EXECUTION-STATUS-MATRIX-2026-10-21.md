@@ -3928,3 +3928,20 @@ The subsequent documentation-only main checkpoint before this closeout was 071a9
 - `PARTIAL`: Cross-Check is a callable programmatic API, not a separately trained Burmese model and not integrated into the default CLI/browser path.
 - `BLOCKED`: independent IPA gold remains 0; SIGMORPHON approval, G2P2 provenance/rights, separate MekongPhon training and profile-matched evaluation remain open.
 - `PARTIAL`: Epitone source inspected, but exact release/source identity, rule lineage and accuracy are not verified; do not integrate or count as an independent vote.
+
+
+## Latest execution status — 2026-12-18
+
+| Workstream | Status | Evidence / acceptance |
+|---|---|---|
+| Burmese evidence-matrix consolidation | DONE_VERIFIED | PR #241 merged as c7ac705d2db2ad01db0d51e41a2cd07b512351f2; PR #242 research paths preserved; 111 sources / 241 claims; matrix 37 × 15, all WITHHELD; 23 rime/prosody records. |
+| Exact-main engineering CI | DONE_VERIFIED | Tests [50170646291](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50170646291) SUCCESS on 40f8a75ec2fb4e400f3946d94701c4ca0b42d719: 410 Python + 68 subtests, 82 Chromium, wheel/IPA registry, npm audit 0 vulnerabilities, build, generated-data and npm checks. |
+| Public Pages deployment | DONE_VERIFIED | [50170646234](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50170646234) SUCCESS; deployed-site/runtime-asset smoke passed. |
+| Cross-Check | PARTIAL | Callable confidence-gated API; no separate Burmese MekongPhon trained checkpoint; not default CLI/browser integration. |
+| Medial/numeric feature branch reconciliation | DONE_VERIFIED (mainline presence) | CLDR numeric Python/browser implementation and provisional YA/RA, HA and WA medial candidates are present on main. Divergent old branches preserved; no blind merge. |
+| Manual accessibility | TODO / HUMAN | Issue #173; human keyboard, AT, zoom/reflow, contrast and mobile evidence required. |
+| Expert IPA gold pilot | DEFERRED for beta / TODO for expert-validated claims | Issue #85; owner deferred specialist pilot for beta. Gold=0; accuracy NOT_ASSESSED. |
+| External data/model rights | BLOCKED | SIGMORPHON organizer approval; G2P2 artifact/data lineage; licensed training corpus and separate checkpoint unresolved. |
+| Epitone comparator | PARTIAL | Public source inspected; PyPI artifact identity, rule lineage and independent evaluation unverified; not integrated. |
+
+No PRs are open. No release tag or release was created. Public beta engineering deployment is verified; linguistic accuracy and WCAG conformance are not claimed.

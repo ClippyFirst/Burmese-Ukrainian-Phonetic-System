@@ -94,3 +94,12 @@ The current search identified `g2p2 0.3.0` and its SEA model group as a possible
 ## Main merge and verification — 2026-12-17
 
 The combined Burmese evidence matrix and confidence-gated cross-check are merged in `c7ac705d2db2ad01db0d51e41a2cd07b512351f2`. PR #242 is closed as superseded by PR #241; its research changes are preserved in main. The consolidated evidence matrix remains documentation-only, with 37/37 rows `WITHHELD`; no pronunciation rules were inferred from withheld cells. Main tests passed (410 Python + 68 subtests, 82 Chromium, npm audit 0 vulnerabilities). The PR Pages build on the identical tree also passed. Main-push Pages deployment was still running at the time of this note. The Cross-Check API remains optional and is not a trained model or CLI/browser default. Independent IPA gold remains 0; Burmese phonetic accuracy is not established.
+
+
+## Current mainline closeout — 2026-12-18
+
+Main 40f8a75ec2fb4e400f3946d94701c4ca0b42d719 supersedes earlier status text in this file that describes PR #241 as open or the Pages deployment as pending. PR #241 was merged as c7ac705d2db2ad01db0d51e41a2cd07b512351f2; PR #242 was closed as superseded after its research files were ported. There are no open PRs.
+
+Exact-main tests [50170646291](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50170646291) and Pages deployment [50170646234](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50170646234) both completed SUCCESS. Pages build and deploy succeeded, including the deployed-site/runtime-assets smoke test.
+
+The Cross-Check remains a programmatic confidence-gated API, not a trained Burmese MekongPhon checkpoint or default CLI/browser service. Numeric spellout and provisional medial analyses already exist on main. The evidence matrix remains 37 × 15 with every row WITHHELD; no phonological rules are inferred from those withheld cells. Independent adjudicated IPA gold=0; accuracy NOT_ASSESSED. Issue #85 is deferred for the public-beta milestone pending specialist recruitment, rights and blind adjudication. Issue #173 still requires manual accessibility evidence. No WCAG conformance claim is made.

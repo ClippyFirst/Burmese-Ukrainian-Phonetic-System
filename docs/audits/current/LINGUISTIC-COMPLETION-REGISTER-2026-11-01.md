@@ -3697,3 +3697,16 @@ Reviewed [`kyaw-yethu/burmese-G2P`](https://github.com/kyaw-yethu/burmese-G2P). 
 | Burmese MekongPhon trained checkpoint | TODO / BLOCKED | No separately trained, provenance-cleared checkpoint exists. Acceptance: authorized corpus, reproducible training recipe, model/data license, and independent held-out IPA evaluation. |
 | Epitone comparator | PARTIAL | Public code inspected; PyPI artifact/source identity, rule lineage and independent accuracy remain unverified. Not integrated or counted as an independent vote. |
 | Full empirical phonological cross-product | TODO / EVIDENCE-LIMITED | Current 37 × 15 inventory documents source coverage and withheld cells; complete medial × onset × rime × tone/phonation × prosody evidence is not established. |
+
+
+## Current acceptance status — 2026-12-18
+
+- **DONE_VERIFIED:** public-beta engineering checks on main 40f8a75ec2fb4e400f3946d94701c4ca0b42d719; exact-main Tests [50170646291](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50170646291) passed (410 Python + 68 subtests, 82 Chromium, wheel/IPA registry verification, build, generated-data freshness, npm tests, npm audit 0 vulnerabilities).
+- **DONE_VERIFIED:** Pages deployment [50170646234](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50170646234), including deployed-site/runtime-asset smoke test.
+- **PARTIAL:** source-scoped phonological evidence inventory 37 × 15; all rows WITHHELD. Provisional segmental candidate logic does not establish tone, phonation, coda, dialect or complete pronunciation.
+- **PARTIAL:** Cross-Check API exists but is not a separately trained Burmese MekongPhon model and is not integrated into default CLI/browser execution.
+- **TODO / HUMAN:** issue #173 manual accessibility review. Acceptance requires recorded human keyboard, screen-reader, 200/400% zoom/reflow, contrast, touch-target and mobile checks on both service and methodology pages. Automated tests do not close it.
+- **DEFERRED for public beta / TODO before expert-validated production claims:** issue #85 expert IPA gold pilot. Owner decision explicitly deferred expert recruitment/adjudication for beta. Independent adjudicated gold remains 0; accuracy remains NOT_ASSESSED.
+- **BLOCKED:** SIGMORPHON 2022 external-data approval; G2P2 per-language artifact lineage and data rights; separate Burmese MekongPhon checkpoint with licensed training corpus; independent profile-matched held-out evaluation.
+- **PARTIAL:** Epitone 0.1.0 public source inspected; no artifact-to-source identity, reliable rule/data lineage or independent accuracy evidence. Not integrated or counted as an independent vote.
+- **No open PRs.** Historical divergent branches were inspected and preserved. Current main already contains the numeric-spellout and provisional medial code from older feature branches; no duplicate port is required.

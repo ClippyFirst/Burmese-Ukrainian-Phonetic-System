@@ -1379,3 +1379,12 @@ Task ledger: engineering/build/deployment = DONE_VERIFIED; repository-owned code
 ## Consolidated PR #241 merge closeout — 2026-12-17
 
 Main now contains squash merge `c7ac705d2db2ad01db0d51e41a2cd07b512351f2` from PR #241. PR #242 was closed as superseded after all 20 of its changed paths were ported; its branch remains preserved. Source and claim registries contain 111 and 241 unique records; the 37 × 15 evidence matrix remains entirely `WITHHELD`, with 23 rime/prosody records. Exact-tree CI passed (410 Python + 68 subtests, 82 Chromium, npm audit 0 vulnerabilities, build and generated-data checks). The PR Pages build passed on the identical Git tree; the main-push Pages deployment was still running at handoff time. Optional Google/CRF/Epitran outputs are diagnostic only and provide no accuracy score because independent IPA gold remains 0. See the root master handoff and G2P audit for detailed hashes and remaining blockers.
+
+
+## Final deployment and PR-state reconciliation — 2026-12-18
+
+Main is 40f8a75ec2fb4e400f3946d94701c4ca0b42d719. Exact-main tests [50170646291](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50170646291) and Pages deployment [50170646234](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50170646234) are both SUCCESS; Pages build, deploy and deployed-site/runtime-assets smoke all passed. No PRs are open. Earlier statements in this file that PR #241 remains open or Pages deployment is pending are historical and superseded: PR #241 merged as c7ac705d2db2ad01db0d51e41a2cd07b512351f2; PR #242 closed as superseded after its changes were ported.
+
+Branch comparison against current main found no missing numeric-spellout or medial implementation requiring a port: the current source tree already contains the CLDR numeric adapter and the source-traceable provisional YA/RA, HA and WA medial candidate paths. Divergent historical branches were preserved and not merged blindly.
+
+Human acceptance remains outstanding: issue #173 manual accessibility review; issue #85 independent expert IPA pilot (explicitly deferred for the public-beta milestone). Gold=0; accuracy NOT_ASSESSED. Do not claim WCAG conformance or linguistic accuracy.
