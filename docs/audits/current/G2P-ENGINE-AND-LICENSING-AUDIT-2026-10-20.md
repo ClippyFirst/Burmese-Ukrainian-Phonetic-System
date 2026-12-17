@@ -250,3 +250,11 @@ Current source registry after the SIGMORPHON candidate registration: **107 sourc
 - The Burmese consensus provider is a programmatic orchestration API, not a trained Burmese model. It has no default provider configuration, CLI wiring or browser integration; no live multi-provider consensus output has yet been recorded.
 - SIGMORPHON 2022 Burmese target data remains BLOCKED for training pending organizer approval. It is Wiktionary/WikiPron-derived, not independent adjudicated IPA gold; no rows or model weights were copied.
 - Existing myG2P CRF remains source-related to the myG2P dictionary (CC BY-NC-SA 4.0); do not treat its agreement as an independent lexical source.
+
+## 2026-12-17 — Latest exact-head Burmese hybrid and comparator verification (supersedes earlier pending checkpoints)
+
+- PR #241 latest head `59280b0b42a5d63322741050664f0aa4bc9f2ce4`; exact-head required CI [#50139075667 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50139075667): 388 Python +68 subtests; wheel verification; npm audit 0 vulnerabilities; npm build; generated-data drift; npm tests; 82 Chromium tests.
+- Optional comparator workflow [#50139075429 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50139075429): Epitran 1.35.3 raw-output only (report SHA-256 `adba251050b5075e0c5ad97552dc7431affe5adb5d73cf23ed8f51c88609bb68`); Google Thrax/OpenFst pinned source `a90601024f07ab7e96c911243324e0adeb16da96`, 6/6 structural-only outputs, 0 runtime errors (report SHA-256 `c2d63e112b6f26bb0d75053c944cb4d2f12e2be012792141911690131defccaa`); myG2P-derived CRF 100/100 outputs, 84 source-concordant, gold=0, accuracy=null, possible training overlap.
+- Epitran and Google FST produce no exact normalized-string agreement on the six structural-only probes. This is not accuracy evidence. No real-provider consensus run or independent gold evaluation has been performed.
+- Pages build succeeded; PR deploy job skipped; no production deployment.
+- SIGMORPHON 2022 Burmese training data remains BLOCKED pending organizer approval. No dataset copied, no model trained. Burmese adjudicated IPA gold=0; accuracy NOT_ASSESSED.
