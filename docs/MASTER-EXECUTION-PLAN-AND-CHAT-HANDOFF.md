@@ -4345,4 +4345,13 @@ Registered a newly found large Burmese audio candidate from the Hugging Face dat
 - Added \`tests/test_green1995_coverage_summary.py\` to pin these counts and the distinction between a source-level rhyme table and a lexical/onset/medial/prosody cross-product.
 - Existing Mooney (2021), Ni (2025), Repetti-Ludlow (2023) and Duan & Zhu (2025) evidence is reconciled as complementary but non-commensurate slices. No new source or dataset was accessed.
 - The full medial × onset × rime/coda × tone/phonation × prosody matrix remains PARTIAL; no runtime IPA, tone rule or Ukrainian mapping was added.
-- Exact-head CI on the current evidence/test commit: hosted tests, Python, Node, production build and built-browser checks SUCCESS; optional Google WFST diagnostic still running when this note was written. See PR #238 run 50051256744.
+- Exact-head CI on the current evidence/test commit: hosted tests, Python, Node, production build and built-browser checks SUCCESS; optional Google WFST diagnostic later completed successfully (run 50052127066). Exact evidence/test HEAD is `76354be921874420d5fd2ad91814cbe55b2fe9d5`; the hosted tests workflow 50052126922 completed successfully, including Python, Node, production build, generated-data drift and built-site Chromium checks.
+
+
+### Final optional diagnostic closeout — PR #238 (2026-12-17)
+
+- Exact evidence/test HEAD: \`76354be921874420d5fd2ad91814cbe55b2fe9d5\`.
+- Core hosted test workflow [50052126922](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50052126922): SUCCESS.
+- Optional raw-output diagnostics [50052127066](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50052127066): Google Burmese Thrax/OpenFst build, symbol-table invariants and structural-only raw-output smoke SUCCESS; CRF raw-output and comparator raw-output jobs SUCCESS.
+- These diagnostics are not a pronunciation-accuracy benchmark: independent gold remains absent/zero and no accuracy claim is made.
+- Pages workflow is a PR build/check only; no production deployment or release was performed.
