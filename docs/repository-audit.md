@@ -1,6 +1,6 @@
 ## 2026-12-17 — MekongPhon Cross-Check gate
 
-Added a language-locked, primary-first cross-check wrapper and regression tests on `feat/mekongphon-crosscheck-confidence-gate-2026-12-17`. The actual Burmese MekongPhon provider is BLOCKED: no Burmese-specific checkpoint is present; the Khmer model is rejected. Existing diagnostic engines remain separate. Exact-head CI is pending.
+Added a language-locked, primary-first cross-check wrapper and regression tests on `feat/mekongphon-crosscheck-confidence-gate-2026-12-17`. The actual Burmese MekongPhon provider is BLOCKED: no Burmese-specific checkpoint is present; the Khmer model is rejected. Existing diagnostic engines remain separate. Exact-head tests #50100143159 and Pages build/deploy #50100143151 passed on `256dd93951defeefdc471cfe0475c4c82212dd7b`.
 
 # Repository reconstruction and audit — 2026-10-05
 
