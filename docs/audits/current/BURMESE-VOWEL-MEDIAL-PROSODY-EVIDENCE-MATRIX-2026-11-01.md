@@ -400,3 +400,12 @@ This closes the bounded documentation/evidence-map task, not the empirical phono
 - All consolidated rows retain `runtime_status=WITHHELD`; no new IPA, tone rule, phonological runtime behavior or Ukrainian mapping is introduced.
 
 The 4-way Green analysis and 8-category Duan & Zhu proposal remain separate. The matrix records evidence coverage and uncertainty; it must not be interpreted as 100% empirical coverage.
+
+## Ni (2025) bidirectional consonant-induced F0 evidence — 2026-12-17
+
+Ni's “Bidirectional Consonantal Effects on Vowel F0 Production in Burmese” is linked as source `NI2025`, claim `CLM-NI2025-BIDIRECTIONAL-ONSET-F0-001` and evidence row `NI25-BIDIRECTIONAL-ONSET-F0-001`.
+
+- Four native Burmese–English bilinguals originally from Yangon; remote Zoom; unstressed toneless minor `/ʔə/` followed by stressed open major `/a/`; major tone H/L; four onset pairs; one carrier sentence; F0 only.
+- The following voiceless onset is associated with higher F0 and the voiced onset with lower F0, anticipatorily in the late minor and as carry-over in the early major. Significant: /b–p/ β=2.46 p=.036, /g–k/ β=2.98 p=.011, /s–z/ β=3.84 p=.001. /d–t/ β=1.88 p=.108 is not significant.
+- Reporting caveats: prose calls /b–p/ largest although listed β is numerically largest for /s–z/; prose classifier means (61.7%, 47.2%) do not match confusion-matrix diagonal calculations (~56.8%, ~48.4%).
+- This is bounded phonetic F0 perturbation, not lexical tone, sandhi or general surface IPA. Runtime remains WITHHELD.
