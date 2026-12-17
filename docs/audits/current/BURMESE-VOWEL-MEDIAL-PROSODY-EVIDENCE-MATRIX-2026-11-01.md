@@ -340,3 +340,19 @@ Ni, “Bidirectional Consonantal Effects on Vowel F0 Production in Burmese,” *
 - **Interpretation boundary:** this is phonetic consonant-induced F0 conditioning in a small, tightly controlled environment. It is not a new lexical tone, phonological sandhi rule, general Yangon Standard contour, or surface IPA target. No coda, other major vowels, medial combinations, Creaky/Checked tone, compound or spontaneous-speech condition was tested. Evidence remains `WITHHELD` for runtime.
 
 The result adds one narrow, source-scoped consonant × F0 × syllable-position observation. It does not complete the medial × onset × rime × tone/phonation/prosody matrix, and it does not adjudicate the four-category versus eight-category tone analyses.
+
+
+## 2026-12-17 — Ni (2025) exact onset-F0 results
+
+The existing evidence row records four pairwise comparisons:
+
+| Onset pair | β | p | Interpretation |
+|---|---:|---:|---|
+| /b–p/ | 2.46 | .036 | significant |
+| /g–k/ | 2.98 | .011 | significant |
+| /s–z/ | 3.84 | .001 | significant |
+| /d–t/ | 1.88 | .108 | same direction, not significant |
+
+The experiment used four Yangon-origin bilingual speakers, a toneless minor /ʔə/ plus open major /a/, High/Low major tone, and four onset pairs. The result is anticipatory in the late minor and carry-over in the early major syllable. It does not establish lexical tone, sandhi, coda effects or a general pronunciation rule.
+
+Reporting caveats remain explicit: prose calls /b–p/ the largest effect though /s–z/ has the largest listed β; reported classifier accuracies differ from values calculated from displayed confusion matrices. See \`docs/research/BURMESE-NI2025-ONSET-F0-RESULTS-2026-12-17.md\`.
