@@ -4308,3 +4308,12 @@ This section supersedes the earlier closeout sentence saying that no runtime cod
 ### External Burmese G2P candidate review (2026-12-17)
 
 Reviewed [`kyaw-yethu/burmese-G2P`](https://github.com/kyaw-yethu/burmese-G2P). Its `ver2` CRF model emits IPA, but the repository declares **CC BY-NC-SA 4.0** and explicitly states that the model is trained on `myg2p.ver2.0.txt`; the upstream [`ye-kyaw-thu/myG2P`](https://github.com/ye-kyaw-thu/myG2P) dictionary has the same non-commercial/share-alike license and is the underlying pronunciation resource. This is therefore not an independent lexical evidence source, and redistribution/integration into this repository is not approved by the current evidence/license gate. Do not vendor its checkpoint or code. Keep the Burmese second-engine model BLOCKED pending a separately licensed Burmese model or permission plus independent profile-matched evaluation. Source evidence: project README and upstream myG2P license/README (reviewed 2026-12-17).
+
+## 2026-12-17 — Burmese MekongPhon hybrid and G2P candidate continuation
+
+- Branch: `feat/mekongphon-crosscheck-confidence-gate-2026-12-17`, PR #241. The second-pass API is language-locked and confidence-gated.
+- `make_consensus_backend` now provides a provisional candidate only when at least two distinct configured provider families agree on exact NFC-normalized IPA. myG2P dictionary and CRF aliases count as one family. Disagreement/tie/insufficient evidence returns `UNRESOLVED` with candidates and provenance. The primary engine's IPA and Ukrainian output are never overwritten.
+- This is a Burmese hybrid diagnostic orchestrator, not a separately trained Burmese checkpoint; providers must be configured by the caller. No default model, CLI integration, independent gold or accuracy claim exists.
+- Registered SIGMORPHON 2022 Burmese data at immutable commit `eb5c6f4772950cf8adf9e803910ea01d9f97dd3f`: 800 train / 100 dev / 100 test-input rows; 841 Shan transfer rows; 0 split overlap. CC BY-SA 3.0; WikiPron/Wiktionary-derived roughly-phonemic IPA; organizer approval required before external-data use. No data copied and no model trained.
+- Official shared-task baseline: Burmese high-data WER 29.00; mixed/low baseline did not train. Not a project benchmark.
+- Acceptance: organizer approval; then a separately licensed/pinned model build, dev-only diagnostics and independent profile-matched adjudication. Gold remains 0; accuracy NOT_ASSESSED.

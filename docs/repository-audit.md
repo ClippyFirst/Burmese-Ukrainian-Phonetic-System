@@ -263,3 +263,10 @@ PR #144 merged as `690266b72979df2758e89992e635b2e39ad95196`. Source registry no
 - Integrated bounded evidence: Green (1995) 50 ordered major-syllable rhymes; Repetti-Ludlow (2023) four medial-HA target forms and narrow nine-speaker production environment; Duan & Zhu (2025) source-scope correction. Sentence-level phonation evidence remains source-scoped and is not generalized to every lexeme or prosodic position.
 - `BUR-MEDIAL-PROSODY-001`: PARTIAL — full medial × onset × rime × tone/phonation/prosody cross-product and connected-speech implementation remain incomplete. `BUR-TONE-ANALYSIS-001`: PARTIAL / unresolved — preserve Green's four-category tradition and Duan & Zhu's eight yin/yang proposal as separate analyses. 
 - Remaining acceptance: licensed lexical onset/rime crosswalks; coda and positional conditioning; multi-speaker and token-level tone/phonation evidence; connected-speech prosody; negative/held-out tests; qualified adjudication. No project IPA/Ukrainian values are inferred for unsupported cells. No open PRs were present before this documentation continuation.
+
+## 2026-12-17 — Burmese MekongPhon hybrid consensus and G2P data candidate
+
+- Engineering prototype: a language-locked primary-first verifier can call `make_consensus_backend`. It returns a provisional IPA candidate only after exact normalized agreement from at least two distinct provider families; same-source aliases are collapsed; unresolved cases retain candidates and abstain. No canonical promotion.
+- No Burmese-specific trained MekongPhon checkpoint exists. The hybrid is a caller-configured diagnostic API, not an end-user CLI/default runtime path.
+- SIGMORPHON 2022 Burmese data candidate registered with immutable source commit, exact split counts and CC BY-SA 3.0 terms. It is Wiktionary/WikiPron-derived, not independent IPA gold. External data use requires organizer discussion/approval; no model training or data redistribution occurred.
+- Independent adjudicated Burmese IPA gold remains 0; phonological cross-product remains PARTIAL; accuracy is NOT_ASSESSED.

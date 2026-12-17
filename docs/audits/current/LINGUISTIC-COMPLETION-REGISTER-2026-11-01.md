@@ -3587,3 +3587,11 @@ Added `MED-REPETTI2023-HA-SONORANTS-001` to the existing evidence matrix. The Ph
 ### External Burmese G2P candidate review (2026-12-17)
 
 Reviewed [`kyaw-yethu/burmese-G2P`](https://github.com/kyaw-yethu/burmese-G2P). Its `ver2` CRF model emits IPA, but the repository declares **CC BY-NC-SA 4.0** and explicitly states that the model is trained on `myg2p.ver2.0.txt`; the upstream [`ye-kyaw-thu/myG2P`](https://github.com/ye-kyaw-thu/myG2P) dictionary has the same non-commercial/share-alike license and is the underlying pronunciation resource. This is therefore not an independent lexical evidence source, and redistribution/integration into this repository is not approved by the current evidence/license gate. Do not vendor its checkpoint or code. Keep the Burmese second-engine model BLOCKED pending a separately licensed Burmese model or permission plus independent profile-matched evaluation. Source evidence: project README and upstream myG2P license/README (reviewed 2026-12-17).
+
+## 2026-12-17 — Burmese MekongPhon hybrid and training-data candidate
+
+| ID | Status | Evidence | Acceptance boundary |
+|---|---|---|---|
+| MEKONGPHON-CROSSCHECK-MY-HYBRID-001 | DONE_VERIFIED (engineering API) | PR #241; `make_consensus_backend`, `CrossCheckEngine`, test file `tests/test_mekongphon_burmese_hybrid.py`. | Exact normalized IPA consensus from at least two distinct provider families; same-source myG2P aliases count once; disagreement/tie/insufficient evidence abstains as UNRESOLVED; primary canonical fields unchanged. No pronunciation accuracy claim. |
+| SIGMORPHON2022-BURMESE-G2P-001 | BLOCKED (training/use approval) | Pinned SIGMORPHON 2022 G2PST commit `eb5c6f4772950cf8adf9e803910ea01d9f97dd3f`; source/claim registry entries. | 800 train, 100 dev, 100 test inputs without reference IPA, 841 Shan transfer rows, 0 split overlap; CC BY-SA 3.0; organizer approval required before use. No data copied or model trained. |
+| MEKONGPHON-BURMESE-CHECKPOINT-001 | BLOCKED | No separately trained Burmese-specific checkpoint available in the repository. | Requires organizer-approved source use, immutable model artifact/revision, license and provenance review, profile-scoped typed IPA output, dev evaluation and independent adjudicated gold. |
