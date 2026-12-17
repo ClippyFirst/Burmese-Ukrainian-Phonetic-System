@@ -4355,3 +4355,14 @@ Registered a newly found large Burmese audio candidate from the Hugging Face dat
 - Optional raw-output diagnostics [50052127066](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50052127066): Google Burmese Thrax/OpenFst build, symbol-table invariants and structural-only raw-output smoke SUCCESS; CRF raw-output and comparator raw-output jobs SUCCESS.
 - These diagnostics are not a pronunciation-accuracy benchmark: independent gold remains absent/zero and no accuracy claim is made.
 - Pages workflow is a PR build/check only; no production deployment or release was performed.
+
+
+## 2026-12-17 — Full Burmese phonological evidence matrix consolidation
+
+- Added [the full source-scoped evidence matrix](research/BURMESE-FULL-PHONOLOGICAL-EVIDENCE-MATRIX-2026-12-17.md) and machine-readable companion `data/burmese/full_phonological_evidence_matrix.csv` (37 rows across 15 dimensions).
+- The matrix consolidates the existing onset/medial, rime/coda, tone, phonation, prosody and profile evidence. Every row links to registered source IDs and a source locator; all rows remain `runtime_status=WITHHELD`.
+- Added regression tests in `tests/test_full_phonological_evidence_matrix.py`. Test-first RED was observed on initial test-only commit `54e5aec3f8b8f2f942428245c0271152149139d8`: four expected FileNotFoundError failures because the matrix file did not yet exist; existing suite remained 381 passed + 68 subtests.
+- **DONE_VERIFIED (bounded deliverable):** complete consolidation of currently available source evidence and explicit unknowns. This is an evidence map, not an empirical completion of every cell in the Cartesian grammar.
+- **BLOCKED (empirical full cross-product):** no accessible speaker-linked audio/token dataset or independent annotation is available in the user's current scope. The full speaker × item × onset × medial × rime/coda × tone × phonation × prosody table remains unobserved. No IPA, runtime tone rule or Ukrainian output was inferred.
+- The four-way Green analysis and Duan & Zhu's eight-category proposal remain separate; Ni, Mooney, Repetti-Ludlow and Kurabe & Lee remain profile- and design-limited.
+- PR #239 is open in Draft, based on current main; no merge, runtime change, release or deployment was performed.
