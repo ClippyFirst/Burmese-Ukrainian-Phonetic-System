@@ -67,15 +67,48 @@ function phonologyLayerStatus(records) {
   if (statuses.some(status => ["PARTIAL", "SEGMENTAL_ONLY"].includes(status))) return "PARTIAL";
   return "NOT_ESTABLISHED";
 }
-function typedCandidate(provider, ipa, status, provenance = {}, profile = "UNSPECIFIED") {
+function typedCandidate(provider, ipa, status, provenance = {}, profile = "UNSPECIFIED", metadata = {}) {
+  const segments = Array.isArray(metadata.segments)
+    ? metadata.segments.map(segment => ({ ...segment })) : [];
+  const unresolvedFeatures = Array.isArray(metadata.unresolvedFeatures)
+    ? [...new Set(metadata.unresolvedFeatures)] : [];
   return {
     kind: "IPA_CANDIDATE", notation: "IPA", provider, raw: ipa,
     normalized: normalizedIpa(ipa), status, profile, provenance,
+    segments,
+    syllable_boundaries: segments.length ? [0, segments.length] : [0],
+    unresolved_features: unresolvedFeatures,
   };
 }
 function adaptationFor(ipa) {
   if (!ipa) return { text: "", status: "NOT_ESTABLISHED", parts: [], prosody: [] };
   return renderUkrainian(ipa);
+}
+function adaptationForCandidate(candidate) {
+  if (!candidate || candidate.kind !== "IPA_CANDIDATE" || candidate.notation !== "IPA"
+      || typeof candidate.raw !== "string" || !candidate.raw.trim()) {
+    return { text: null, status: "NOT_ESTABLISHED", parts: [], prosody: [] };
+  }
+  const segments = candidate.segments || [];
+  const boundaries = candidate.syllable_boundaries || [0];
+  if (!Array.isArray(segments) || !Array.isArray(boundaries)
+      || (segments.length && (boundaries[0] !== 0 || boundaries.at(-1) !== segments.length))) {
+    return { text: null, status: "NOT_ESTABLISHED", parts: [], prosody: [] };
+  }
+  return adaptationFor(candidate.raw);
+}
+function projectCandidateMetadata(segment) {
+  const phonology = segment.phonology || {};
+  const unresolvedFeatures = [...(phonology.unresolved_features || [])];
+  if (!["ESTABLISHED", "WELL_SUPPORTED"].includes(segment.prosodyStatus || segment.toneStatus || "")) {
+    for (const feature of ["tone", "phonation", "quantity", "profile_adjudication"]) {
+      if (!unresolvedFeatures.includes(feature)) unresolvedFeatures.push(feature);
+    }
+  }
+  return {
+    segments: Array.isArray(phonology.segments) ? phonology.segments : [],
+    unresolvedFeatures,
+  };
 }
 
 export function analyzeHybrid(segments, googleModel = null) {
@@ -99,6 +132,7 @@ export function analyzeHybrid(segments, googleModel = null) {
       deterministicEstablished ? segment.status : "PARTIAL",
       { engine: "project deterministic browser rules", prosody_status: prosodyStatus },
       profileId || "UNSPECIFIED",
+      projectCandidateMetadata(segment),
     ) : null;
     const epitran = epitranMya(segment.raw, { tones: true });
     const epitranCandidate = epitran.complete && epitran.ipa ? epitran.ipa : null;
@@ -110,7 +144,7 @@ export function analyzeHybrid(segments, googleModel = null) {
     const candidateAdaptations = [];
     if (projectCandidate && !deterministicEstablished) candidateAdaptations.push({
       provider: "PROJECT_RULES_SEGMENTAL", ipa: deterministicIpa,
-      ukrainian: adaptationFor(deterministicIpa), status: "PROVISIONAL",
+      ukrainian: adaptationForCandidate(projectCandidate), status: "PROVISIONAL",
       completeness: "SEGMENTAL_ONLY", reason: "TONE_OR_PROFILE_NOT_ESTABLISHED",
     });
     if (epitranCandidate) candidateAdaptations.push({
@@ -118,9 +152,15 @@ export function analyzeHybrid(segments, googleModel = null) {
       ukrainian: adaptationFor(epitranCandidate), status: "PROVISIONAL",
     });
     const selectedIpa = deterministicEstablished ? deterministicIpa : null;
-    const selectedAdaptation = selectedIpa ? adaptationFor(selectedIpa) : null;
-    const provisionalAdaptation = !selectedIpa && deterministicIpa
-      ? adaptationFor(deterministicIpa) : null;
+    const selectedPhoneticResult = selectedIpa
+      ? typedCandidate("PROJECT_RULES", selectedIpa, segment.status,
+        { engine: "project deterministic browser rules", source_status: segment.status },
+        profileId || "UNSPECIFIED", projectCandidateMetadata(segment))
+      : null;
+    const selectedAdaptation = selectedPhoneticResult
+      ? adaptationForCandidate(selectedPhoneticResult) : null;
+    const provisionalAdaptation = !selectedIpa && projectCandidate
+      ? adaptationForCandidate(projectCandidate) : null;
     return {
       segment, passthrough: false, deterministicIpa, deterministicStatus: segment.status,
       deterministicEstablished, prosodyStatus, profileId, projectCandidate,
@@ -129,10 +169,7 @@ export function analyzeHybrid(segments, googleModel = null) {
       epitran, epitranCandidate, google: { status: "NOT_RUN", ipa: null },
       googleCandidate: null, externalCandidates, candidateAdaptations,
       selectedIpa,
-      selectedPhoneticResult: selectedIpa
-        ? typedCandidate("PROJECT_RULES", selectedIpa, segment.status,
-          { engine: "project deterministic browser rules", source_status: segment.status }, profileId || "UNSPECIFIED")
-        : null,
+      selectedPhoneticResult,
       selectedAdaptation, provisionalAdaptation,
       provisionalPhoneticResult: !selectedIpa ? projectCandidate : null,
       selectedSource: deterministicEstablished ? "PROJECT_RULES"
