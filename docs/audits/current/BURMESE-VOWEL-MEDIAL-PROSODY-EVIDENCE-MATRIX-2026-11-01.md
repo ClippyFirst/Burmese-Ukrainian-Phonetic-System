@@ -388,3 +388,15 @@ The 50 source rows distribute as follows:
 The table is a source-level four-way major-syllable analysis, not a lexical corpus or a measured speaker sample. It contains no onset or medial cross-product and no tone-by-prosodic-position measurements. Green explicitly treats /ɛN/ as an accidental gap, not a categorical ban. All source rows retain null project IPA. Regression coverage is in \`tests/test_green1995_coverage_summary.py\`; full interpretation and cross-study coverage are in \`docs/research/BURMESE-AVAILABLE-EVIDENCE-QUANTITATIVE-SNAPSHOT-2026-12-17.md\`.
 
 No full Burmese matrix cell is promoted from these counts.
+
+
+## Full evidence-matrix consolidation — 2026-12-17
+
+The current registered evidence is now consolidated in [BURMESE-FULL-PHONOLOGICAL-EVIDENCE-MATRIX-2026-12-17.md](../../research/BURMESE-FULL-PHONOLOGICAL-EVIDENCE-MATRIX-2026-12-17.md) and `data/burmese/full_phonological_evidence_matrix.csv` (37 rows, 15 dimensions).
+
+This closes the bounded documentation/evidence-map task, not the empirical phonological cross-product:
+- `DONE_VERIFIED`: all currently registered evidence dimensions and source-located constraints have a consolidated, machine-readable status, including explicit orthographic-only, competing, profile-limited and uncovered cells.
+- `BLOCKED`: matched lexical/token coverage across onset × medial × rime/coda × tone × phonation × prosody. The user's current scope has no audio access or independent annotators; no source in the existing registry supplies the complete joint table.
+- All consolidated rows retain `runtime_status=WITHHELD`; no new IPA, tone rule, phonological runtime behavior or Ukrainian mapping is introduced.
+
+The 4-way Green analysis and 8-category Duan & Zhu proposal remain separate. The matrix records evidence coverage and uncertainty; it must not be interpreted as 100% empirical coverage.
