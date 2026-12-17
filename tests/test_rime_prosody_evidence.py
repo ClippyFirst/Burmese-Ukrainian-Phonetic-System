@@ -124,5 +124,12 @@ def test_ni2025_bidirectional_onset_f0_is_profile_scoped_and_withheld():
     assert "following voiceless onset is associated with higher F0" in ni["reported_realization"]
     assert "/d–t/" in ni["reported_realization"] and "not significant" in ni["reported_realization"]
     assert "four onset pairs" in ni["environment"]
+    assert "β=2.46 p=.036" in ni["reported_realization"]
+    assert "β=2.98 p=.011" in ni["reported_realization"]
+    assert "β=3.84 p=.001" in ni["reported_realization"]
+    assert "β=1.88 p=.108" in ni["reported_realization"]
+    assert "61.7%" in ni["reported_realization"] and "47.2%" in ni["reported_realization"]
+    assert "confusion matrices" in ni["notes"]
+    assert "authors describe /b–p/ as largest" in ni["notes"]
     assert ni["runtime_status"] == "WITHHELD"
     assert "Do not infer lexical tone" in ni["implementation_consequence"]
