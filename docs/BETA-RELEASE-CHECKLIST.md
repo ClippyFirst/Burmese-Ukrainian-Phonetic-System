@@ -57,3 +57,16 @@ The previously running Pages build/deploy [44908043967](https://github.com/Clipp
 Latest main SHA: `9bdb0dd942e9186f85a60cf52a258d95026da0f0`. PR #191 merged the methodology-page beta disclosure and direct links to the beta checklist/policy. Exact post-merge Tests [44909742163](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System-/actions/runs/44909742163) SUCCESS (325 Python tests + 68 subtests; 75 production Chromium tests); Pages build/deploy [44909742287](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System-/actions/runs/44909742287) SUCCESS, including pinned Google WFST/OpenFst build, production browser smoke and deployed asset smoke.
 
 The public landing and methodology pages now identify the service as a public research beta with the 21 November status snapshot. The README links the beta policy and operational checklist. Engineering beta gate DONE_VERIFIED. Independent expert IPA gold remains 0 and accuracy null (DEFERRED for beta); phonological coverage remains PARTIAL for tone/register/phonation, medials/conjuncts/kinzi, codas/vowel combinations and full Python/browser parity; manual accessibility QA remains TODO; unresolved third-party rights remain excluded where required. No IPA labels, gold rows, unsupported runtime rules or GitHub Release were added.
+
+
+## Final mainline beta verification — 2026-12-18
+
+The earlier checklist snapshots above are historical. The current mainline engineering beta gate is verified on commit `0bc46ffb62e8abe0238f4019190e73481f5c7322`:
+
+- **DONE_VERIFIED — exact-main tests:** [50173240168](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50173240168) SUCCESS: 410 Python tests + 68 subtests; wheel/IPA registry verification; npm audit 0 vulnerabilities; build and generated-data freshness; npm tests; 82 Chromium tests.
+- **DONE_VERIFIED — exact-main Pages deployment:** [50173240316](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50173240316) SUCCESS, including pinned Google Burmese WFST/OpenFst build, browser parity, Pages deploy and deployed-site/runtime-asset smoke test.
+- **DONE_VERIFIED — disclosure and fail-closed beta contract:** README and both public pages disclose beta/NOT_VALIDATED status; regression tests preserve provisional and withheld output. This is not an accuracy claim.
+- **TODO / HUMAN — manual accessibility:** issue #173 remains open. Keyboard/screen-reader and responsive checks exist in Playwright, but human assistive-technology, zoom/reflow, physical mobile and manual contrast verification have not been performed. The policy permits public beta with this limitation disclosed; do not claim WCAG conformance.
+- **DEFERRED for beta — expert IPA gold:** issue #85 remains open by explicit owner decision. Gold=0 and accuracy=NOT_ASSESSED; not a beta blocker.
+
+No GitHub Release or release tag was created. This remains a public research beta, not an expert-validated linguistic release.

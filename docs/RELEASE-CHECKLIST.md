@@ -68,3 +68,16 @@ PR #185 merged as `4ab231eeedfb5ad00b72aebd7418d143ffb10242`. It changes the Pag
 BURMESE-BETA-ENGINEERING-001 — DONE_VERIFIED. Engineering beta gates (tests, wheel contents, generated-data freshness, npm build/tests, production Chromium and Pages deployment) are green on exact main `4ab231eeedfb5ad00b72aebd7418d143ffb10242`. This does not establish full Burmese pronunciation coverage, expert validation or measured accuracy.
 
 BURMESE-GOLD-PILOT-001 — DEFERRED for beta / BLOCKED for expert-validated claims; gold=0, accuracy=null. BURMESE-MANUAL-A11Y-001 — TODO; no human WCAG review. Phonological coverage remains PARTIAL for medials, conjuncts, kinzi, codas, vowel combinations, tone/register/phonation, profile adjudication and full Python/browser parser parity. Third-party rights remain source-specific; myG2P and unclear data are not bundled. No IPA labels, lexical corpus rows or accuracy metrics were added. No GitHub Release was published.
+
+
+## Current exact-main engineering closeout — 2026-12-18
+
+- Current main at this checkpoint: `0bc46ffb62e8abe0238f4019190e73481f5c7322`.
+- Canonical data validation, deterministic generated data, Python/Node tests, wheel registry verification, npm build, Chromium browser suite and dependency audit: **DONE_VERIFIED**, exact-main run [50173240168](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50173240168) SUCCESS (410 Python + 68 subtests; 82 Chromium; npm audit 0 vulnerabilities).
+- Pages build/deploy and deployed HTML/JS/CSS/model smoke: **DONE_VERIFIED**, exact-main run [50173240316](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50173240316) SUCCESS.
+- Runtime network boundary, CSP, no analytics/telemetry and beta disclosures remain as documented and covered by repository policy/tests.
+- **PARTIAL:** full parser/phonology coverage and independent profile-matched IPA evidence remain incomplete. Gold=0; accuracy NOT_ASSESSED. The 37 × 15 Burmese matrix remains all WITHHELD.
+- **TODO / HUMAN:** manual accessibility issue #173; automated keyboard, landmark/name, responsive reflow and placeholder-contrast checks do not replace human screen-reader, zoom, physical mobile and full color-pair verification. No WCAG conformance claim.
+- **DEFERRED for beta:** expert IPA gold pilot issue #85. It is required before expert-validated linguistic claims, not for the explicitly scoped public beta.
+
+The engineering beta is verified. The repository is not linguistically release-ready. No GitHub Release/tag was published; owner authorization remains required for any formal release publication.
