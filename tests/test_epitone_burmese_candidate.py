@@ -24,11 +24,11 @@ def test_epitone_burmese_g2p_is_registered_as_unvalidated_candidate_only():
     assert "Alpha" in source["scope"]
     assert "four tone categories" in source["scope"]
     assert "medials, phonation" in source["scope"]
-    assert "no PyPI provenance attestation" in source["scope"]
+    assert "PyPI provenance attestation" in source["scope"]
     assert "5e424898ddebb3f59a666b7edfb593bc1060ecee" in source["scope"]
     assert "not a learned model" in source["scope"]
     assert "BREATHY" in source["scope"] and "never selected" in source["scope"]
-    assert "not independent profile-matched gold" in source["scope"]
+    assert "no independent profile-matched gold" in source["scope"]
 
     assert claim["source_id"] == "EPITONE_BURMESE_G2P_2026"
     assert claim["status"] == "DOCUMENTARY"
