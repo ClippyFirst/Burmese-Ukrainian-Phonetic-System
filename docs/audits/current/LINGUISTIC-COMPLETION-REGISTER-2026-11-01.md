@@ -3578,4 +3578,12 @@ Added `MED-REPETTI2023-HA-SONORANTS-001` to the existing evidence matrix. The Ph
 
 | Task ID | Status | Evidence / completion | Remaining acceptance |
 |---|---|---|---|
-| BURMESE-NI2025-ONSET-F0-NUMERIC-DETAIL-001 | PARTIAL | Exact four β/p pairs, sample scope and source reporting caveats documented; regression assertions added | Exact-head hosted CI confirmation; no general tone/sandhi rule or lexical IPA is supported |
+| BURMESE-NI2025-ONSET-F0-NUMERIC-DETAIL-001 | DONE_VERIFIED | Exact four β/p pairs, sample scope and source reporting caveats documented; regression assertions added | Exact-head hosted CI confirmation; no general tone/sandhi rule or lexical IPA is supported |
+
+
+### Verification closeout — Ni (2025) numeric evidence (2026-12-17)
+
+- Evidence/test HEAD: \`79417c59696515e13250d22cacbee6a18b3af76b\`.
+- Hosted workflow [50052273751](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50052273751) completed successfully: wheel verification, Python tests, Node tests, production build, generated-data check and built-site Chromium tests.
+- An earlier test attempt [50051797131](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50051797131) failed one newly added assertion because the expected phrase did not match the source note's capitalization/wording. The workflow log identified the exact mismatch; the assertion was corrected and the final evidence/test HEAD passed.
+- This DONE_VERIFIED status applies only to the bounded numeric extraction and regression assertions. The full Burmese phonological cross-product remains PARTIAL.
