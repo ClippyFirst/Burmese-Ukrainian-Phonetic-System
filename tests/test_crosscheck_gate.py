@@ -87,3 +87,20 @@ def test_explicit_uncertainty_markers_trigger_crosscheck():
     assert needs_crosscheck({"ipa": "mjəmà", "confidence_tier": "C"})
     assert needs_crosscheck({"ipa": "mjəmà", "profile_status": "PROFILE_SCOPED_NOT_INDEPENDENTLY_ADJUDICATED"})
     assert not needs_crosscheck({"ipa": "mjəmà", "ipa_status": "ESTABLISHED"})
+
+
+def test_evidence_tier_b_proposed_result_does_not_trigger_redundant_verifier():
+    assert not needs_crosscheck({
+        "ipa": "mjəmà", "status": "PROPOSED", "confidence_tier": "B"
+    })
+
+
+def test_evidence_tier_b_proposed_result_is_string_comparable():
+    primary = Engine({
+        "ipa": "mjəmà", "status": "PROPOSED", "confidence_tier": "B"
+    })
+    result = CrossCheckEngine(
+        primary, lambda text: {"ipa": "mjəmà", "provenance": {"revision": "pinned-test"}},
+        language="my", verifier_language="my",
+    ).analyze("test")
+    assert result["crosscheck"]["comparison"]["relation"] == "EXACT_AGREEMENT"
