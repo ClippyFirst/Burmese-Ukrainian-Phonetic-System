@@ -1,3 +1,9 @@
+## MEKONGPHON-CROSSCHECK-MY-001 — PARTIAL
+
+- Added the confidence-gated primary-first verifier contract and regression tests.
+- No Burmese MekongPhon model is available or validated. The Khmer checkpoint is explicitly incompatible and rejected by language matching.
+- Remains PARTIAL/BLOCKED for the actual second engine until a Burmese-specific immutable checkpoint, license/provenance review, profile match and independent evaluation are available.
+
 ## Burmese Wiktionary IPA source review — 2026-11-04
 
 | ID | Status | Evidence | Acceptance boundary |
