@@ -220,3 +220,10 @@ Latest code/test commit for this batch: 707481df47f8f734afed8e5e4a8ac1d17e334fdd
 - Current PR #147 code/test head: 7ca075345cc34067e89e7c3e28da8a331576f37b; branch comparison at this checkpoint: **928 ahead / 0 behind** main. PR #147 remains OPEN / DRAFT / mergeable, 61 changed files, no submitted reviews or review threads. PR #129 remains OPEN / DRAFT, 53 ahead / 17 behind, left untouched. Main unchanged; no merge or release.
 - The Rickaym/Burmese-Dictionary lead remains metadata-only: only the first 2,000/19,258 rows were retrieved; the full suffix scan was not completed after connected-service credits were exhausted. No rows or pronunciation data were imported. This does not affect the full myG2P scan, which was retrieved independently through GitHub's blob endpoint.
 - No primary MLC adjudication, independent expert IPA gold, runtime phonological rule, or Ukrainian mapping was promoted. Readiness remains **PARTIAL PROTOTYPE**, not linguistically release-ready.
+
+## Epitone 0.1.0 — Burmese G2P candidate (2026-12-17)
+
+- PyPI advertises `BurmeseG2P` with four tone categories, medials, phonation, Chao tone marks and NFD output. Package metadata identifies MIT license, Alpha status and release date 2026-11-25.
+- Both the 55.3 kB source distribution and 50.7 kB wheel are listed without PyPI provenance attestation. Their published SHA-256 values are recorded in `data/burmese/sources.csv`.
+- The public package description does not document the Burmese rule/data lineage, dialect profile, held-out evaluation set or accuracy. Source download was unavailable in this environment; no package execution or output comparison was performed.
+- **Decision: BLOCKED as a usable comparator pending source review and reproducible test.** Keep it as an unverified candidate lead, not independent evidence, IPA gold, or a canonical runtime source.

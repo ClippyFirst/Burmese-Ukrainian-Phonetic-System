@@ -75,3 +75,7 @@ These are complementary but non-commensurate evidence slices. They cannot be mul
 7. Do not use candidate corpora, raw G2P outputs or model benchmark scores as phonetic gold.
 
 **Result:** the existing materials now yield a complete descriptive count of Green's published 50-rhyme table and a clearer cross-study coverage ledger. The Burmese phonological system remains PARTIAL; no unsupported IPA, tone rule, medial mapping or Ukrainian adaptation is enabled.
+
+## 5. Newly identified Burmese G2P software candidate: Epitone 0.1.0
+
+PyPI advertises `BurmeseG2P` with four tones, medials, phonation, Chao tone marks and NFD output; package metadata says MIT, Alpha and 2026-11-25 release. Both wheel and source distribution lack PyPI provenance attestations. The public description does not disclose Burmese rule/data lineage, dialect profile, held-out set or accuracy. Source download was unavailable and no execution was performed. Registered as a candidate only; integration is BLOCKED pending source review and reproducible profile-scoped comparison. It is not independent IPA gold.

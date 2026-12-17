@@ -4291,3 +4291,9 @@ This section supersedes the earlier closeout sentence saying that no runtime cod
 - Registered MDC Burmese Speech Collection and VOA Myanmar Voices as corpus candidates only. MDC is access/price gated under MDC DLA-1.0 and lacks public speaker-count/dialect/phonological labels. VOA data is ASR-derived, lacks human speaker-linked phonological annotation, and has internally inconsistent shard-count metadata. Neither candidate fills a matrix cell.
 - No new audio, gold IPA, lexical mappings, runtime phonology or generated pronunciation data added. Full medial × onset × rime × tone/phonation × prosody cross-product and independent adjudicated IPA gold remain PARTIAL/BLOCKED.
 - Reconciled on current main base `634b475dd5882904077148e5c029313820a6b2bd`; dedicated continuation branch `research/reconciled-burmese-evidence-main-2026-12-17`. Exact-head tests pending for this consolidated branch; source branch PR #239's prior checks are historical evidence only.
+
+## 2026-12-17 — Epitone Burmese G2P candidate triage
+
+- Registered PyPI `epitone==0.1.0` as `EPITONE_BURMESE_G2P_2026`. The package advertises BurmeseG2P with four tone categories, medials, phonation, Chao tone marks and NFD output; PyPI declares MIT and Alpha.
+- Release files have no PyPI provenance attestation. Public package metadata does not document rule/data lineage, dialect profile, held-out test corpus or accuracy. Source download was unavailable here; package was not executed.
+- Status: candidate only / BLOCKED for integration pending source-code/license review, immutable artifact inspection and profile-scoped held-out comparison. Do not count as independent IPA gold or promote its outputs.
