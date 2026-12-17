@@ -89,3 +89,17 @@ def test_crosscheck_engine_surfaces_hybrid_abstention_without_erasing_primary():
     assert result["crosscheck"]["canonical_unchanged"] is True
     assert result["ipa"] is None
     assert result["ukrainian"] == "???"
+
+def test_conflicting_aliases_within_one_family_cannot_create_consensus():
+    verify = hybrid.make_consensus_backend({
+        "myg2p": provider("kʰa", "myG2P dictionary"),
+        "crf": provider("kʰɑ", "myG2P CRF"),
+        "google-wfst": provider("kʰa", "google-wfst"),
+    })
+    result = verify("ခ")
+
+    assert result["status"] == "UNRESOLVED"
+    assert result["reason"] == "NO_UNIQUE_EXACT_ENGINE_CONSENSUS"
+    assert result["provenance"]["conflicted_provider_families"] == {
+        "myg2p": ["kʰa", "kʰɑ"]
+    }
