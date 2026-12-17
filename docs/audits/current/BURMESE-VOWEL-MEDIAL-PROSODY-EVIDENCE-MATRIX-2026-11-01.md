@@ -363,3 +363,11 @@ The dataset's listed licence identifier is MDC DLA-1.0. The general licence perm
 ### Additional metadata for the access-gated Burmese corpus candidate
 
 The MDC catalogue describes this as 41 hours of read speech from native Burmese speakers (7.21 GB WAV/TSV), with manually verified transcripts and a claimed balance across genders and age groups. It still does not disclose the number of speakers, dialect/region, lexical distribution, phonological segmentation, tone/phonation labels or prosodic-boundary annotation. The candidate therefore remains non-evidence for the full cross-product until licensed access and an annotation audit; no matrix cell is promoted.
+
+
+### Exact-head verification — 2026-12-17
+
+- Evidence/test head: `d08b6ff56dff9063fef55c671bef503cf0cb97c4` (49 commits ahead of main, 0 behind at verification).
+- Python [50013928609 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50013928609): 376 tests + 68 subtests passed. Node: 67 passed; Chromium: 82 passed.
+- The companion push run [50013928585 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50013928585) completed raw-output and CRF-baseline checks and the optional Google-FST raw-output benchmark successfully. Production build succeeded; deployment was skipped for this PR.
+- A CSV quoting issue in the first MDC rights-note attempt caused one schema failure; the row was re-serialized with correct quoting and the exact-head test run passed. No runtime pronunciation code or generated data changed.
