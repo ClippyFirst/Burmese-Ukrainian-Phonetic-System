@@ -20,7 +20,7 @@ def test_rime_prosody_evidence_is_schema_shaped_linked_and_withheld():
     evidence = rows(DATA / "rime_prosody_evidence.csv")
     schema = json.loads((ROOT / "schemas" / "rime_prosody_evidence.schema.json").read_text(encoding="utf-8"))
 
-    assert len(evidence) == 20
+    assert len(evidence) == 21
     assert len({row["evidence_id"] for row in evidence}) == len(evidence)
     for row in evidence:
         jsonschema.validate(row, schema)
@@ -128,3 +128,20 @@ def test_mooney2021_yangon_rhyme_tone_and_phrase_context_is_source_scoped():
     assert "Pitch was significant in all three sentential contexts" in mooney["reported_realization"]
     assert mooney["runtime_status"] == "WITHHELD"
     assert "do not infer" in mooney["implementation_consequence"].lower()
+
+
+def test_mdc_burmese_corpus_is_a_blocked_candidate_not_phonological_coverage():
+    sources = {row["source_id"] for row in rows(DATA / "sources.csv")}
+    claims = {row["claim_id"] for row in rows(DATA / "source_claims.csv")}
+    evidence = {row["evidence_id"]: row for row in rows(DATA / "rime_prosody_evidence.csv")}
+    candidate = evidence["MDC-BURMESE-SPEECH-COLLECTION-2026-001"]
+
+    assert "MDC_BURMESE_2026" in sources
+    assert candidate["source_id"] == "MDC_BURMESE_2026"
+    assert candidate["claim_id"] in claims
+    assert candidate["dimension"] == "dataset_candidate"
+    assert candidate["evidence_status"] == "dataset_metadata"
+    assert candidate["runtime_status"] == "WITHHELD"
+    assert "not annotated" in candidate["vowel_class"]
+    assert "not annotated" in candidate["coda_class"]
+    assert "Do not populate" in candidate["implementation_consequence"]
