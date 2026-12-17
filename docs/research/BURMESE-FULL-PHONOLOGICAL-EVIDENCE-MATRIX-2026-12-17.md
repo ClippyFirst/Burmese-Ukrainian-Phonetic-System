@@ -112,3 +112,11 @@ The Mozilla Data Collective and VOA Myanmar Voices entries remain candidate corp
 - **DEFERRED:** independent IPA gold. No user-provided access exists; do not reopen this workstream unless access changes.
 
 The matrix complements rather than replaces `medial_evidence_matrix.csv`, `onset_cluster_evidence.csv`, `rime_prosody_evidence.csv`, `phonological_rules.csv`, `phonotactics.csv`, `green-1995-major-rhymes.json` and the source/claim registries. It is a consolidated index across those sources, not a new source of phonetic facts.
+
+## Ni (2025) onset-conditioned F0 evidence
+
+The single **tone × onset** row is now linked to detailed evidence row `NI25-BIDIRECTIONAL-ONSET-F0-001` and claim `CLM-NI2025-BIDIRECTIONAL-ONSET-F0-001`.
+
+Ni reports anticipatory and carry-over F0 perturbation in a restricted disyllabic `/ʔə/ + /a/` carrier-sentence task with four Yangon-origin Burmese–English bilinguals and four onset-voicing pairs. Three pair contrasts are significant; `/d–t/` is not. This is a bounded phonetic F0 observation, not a new lexical tone, general sandhi rule, isolated IPA value or Ukrainian mapping. Runtime remains `WITHHELD`.
+
+The paper calls `/b–p/` the largest effect although the listed coefficient is numerically largest for `/s–z/`; prose classifier accuracies also differ from diagonal accuracies calculated from the displayed confusion matrices. Both reporting caveats remain explicit in the source-linked record.
