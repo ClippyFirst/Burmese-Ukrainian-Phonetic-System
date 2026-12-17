@@ -138,8 +138,21 @@ def make_consensus_backend(
                 "provenance": provenance,
             })
 
-        groups: dict[str, dict[str, dict[str, Any]]] = {}
+        family_ipa_values: dict[str, set[str]] = {}
         for item in candidates:
+            family_ipa_values.setdefault(item["family"], set()).add(item["ipa_normalized"])
+        conflicted_families = {
+            family: sorted(values)
+            for family, values in family_ipa_values.items()
+            if len(values) > 1
+        }
+        eligible_candidates = [
+            item for item in candidates
+            if item["family"] not in conflicted_families
+        ]
+
+        groups: dict[str, dict[str, dict[str, Any]]] = {}
+        for item in eligible_candidates:
             groups.setdefault(item["ipa_normalized"], {}).setdefault(item["family"], item)
 
         summaries = [
@@ -165,6 +178,10 @@ def make_consensus_backend(
             "provider_provenance": {
                 item["provider"]: item["provenance"] for item in candidates
             },
+            "conflicted_provider_families": conflicted_families,
+            "excluded_conflicted_candidates": [
+                item for item in candidates if item["family"] in conflicted_families
+            ],
             "ignored_candidates": ignored,
             "backend_failures": report["backend_failures"],
             "independent_gold_count": 0,
@@ -182,7 +199,8 @@ def make_consensus_backend(
         winner = winners[0]
         dissent = [
             item for item in candidates
-            if item["ipa_normalized"] != winner["ipa"]
+            if item["family"] in conflicted_families
+            or item["ipa_normalized"] != winner["ipa"]
         ]
         provenance["dissenting_candidates"] = dissent
         return {
