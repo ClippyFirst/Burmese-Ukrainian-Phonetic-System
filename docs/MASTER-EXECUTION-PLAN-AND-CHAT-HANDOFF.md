@@ -4390,3 +4390,35 @@ Reviewed [`kyaw-yethu/burmese-G2P`](https://github.com/kyaw-yethu/burmese-G2P). 
 - Registered `G2P2_MY_2026` as a research lead: `g2p2 0.3.0` advertises a `my` extra and says model blobs are built from WikiPron/Epitran/LLM data; related SEA model package has no PyPI provenance attestation. Package license claims do not establish the underlying per-language model-data licenses.
 - **BLOCKED:** no exact Myanmar artifact, source-data lineage, profile, underlying data licenses or immutable model revision has been verified. Do not count it as independent from Epitran or use it as a consensus vote. No download, execution, vendoring or training.
 - Source registry now contains **108 sources / 235 claims**; counts exclude headers and are not a measure of evidence quality.
+
+## 2026-12-17 — Burmese source-scoped phonological matrix reconciliation
+
+- Added canonical synthesis `docs/research/BURMESE-FULL-PHONOLOGICAL-EVIDENCE-MATRIX-2026-12-17.md` and machine-readable `data/burmese/full_phonological_evidence_matrix.csv`: 37 unique source-linked rows across 15 dimensions. Every row remains `runtime_status=WITHHELD`; this maps registered evidence and unknowns, not an empirically complete Cartesian lexicon.
+- Rime/prosody evidence ledger now has 23 schema-validated rows. Ni (2025) adds a bounded onset-conditioned F0 observation from four Yangon-origin bilingual speakers using /ʔə/ + /a/ carrier sentences and four onset pairs; no coda, lexical tone or surface IPA is inferred.
+- Mooney & Repetti-Ludlow (2021) adds single-speaker Yangon evidence for open CV, nasalized CVN and killed CVʔ syllables, traditional four tone labels, and phrase-medial declarative/focus/question contexts. No complete coda × tone × prosody table, raw audio, full lexical list or formant dataset is available.
+- Duan & Zhu (2025) remains a separate competing eight-category analysis; reported five mixed-regional speakers, 89 words and 694 valid tokens are not converted into Yangon lexical rules or a token crosswalk.
+- Registered MDC Burmese Speech Collection and VOA Myanmar Voices as corpus candidates only. MDC is access/price gated under MDC DLA-1.0 and lacks public speaker-count/dialect/phonological labels. VOA data is ASR-derived, lacks human speaker-linked phonological annotation, and has internally inconsistent shard-count metadata. Neither candidate fills a matrix cell.
+- No new audio, gold IPA, lexical mappings, runtime phonology or generated pronunciation data added. Full medial × onset × rime × tone/phonation × prosody cross-product and independent adjudicated IPA gold remain PARTIAL/BLOCKED.
+- Reconciled on current main base `634b475dd5882904077148e5c029313820a6b2bd`; dedicated continuation branch `research/reconciled-burmese-evidence-main-2026-12-17`. Exact-head engineering checks on head `d1fcf7916e02259f16c13fba9fbda2eb163ac2f8`: PR Tests [50157390874 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50157390874), 390 Python tests +68 subtests, wheel verification, npm audit 0 vulnerabilities, build, generated-data drift, npm tests and 82 Chromium tests. Push tests [50157377826 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50157377826). Optional diagnostics [50157390945 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50157390945): Google WFST 6/6 structural probes /0 runtime errors /gold 0 /accuracy null; CRF 100 outputs /84 source-concordant /gold 0 /accuracy null /possible training overlap; Epitran raw output captured. Pages PR build is still running; no deployment.
+
+## 2026-12-17 — Epitone Burmese G2P candidate triage
+
+- Registered PyPI `epitone==0.1.0` as `EPITONE_BURMESE_G2P_2026`. The package advertises BurmeseG2P with four tone categories, medials, phonation, Chao tone marks and NFD output; PyPI declares MIT and Alpha.
+- Release files have no PyPI provenance attestation. Public package metadata does not document rule/data lineage, dialect profile, held-out test corpus or accuracy. Source download was unavailable here; package was not executed.
+- Status: candidate only / BLOCKED for integration pending source-code/license review, immutable artifact inspection and profile-scoped held-out comparison. Do not count as independent IPA gold or promote its outputs.
+
+## Exact consolidated-head engineering closeout — 2026-12-17
+
+- Head `d1fcf7916e02259f16c13fba9fbda2eb163ac2f8`, base `634b475dd5882904077148e5c029313820a6b2bd`.
+- Tests: PR run [50157390874 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50157390874), push run [50157377826 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50157377826): 390 Python +68 subtests, wheel verification, npm audit 0 vulnerabilities, build, generated-data freshness, npm tests, 82 Chromium tests.
+- Optional diagnostics [50157390945 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50157390945): Google Burmese WFST 6/6 structural probes /0 runtime errors /independent gold 0 /accuracy null; CRF 100 predictions /84 source-concordant /gold 0 /accuracy null /not scored due possible training overlap; Epitran raw output capture passed. These are not pronunciation accuracy scores.
+- The Epitone 0.1.0 package candidate is documented but BLOCKED pending source inspection, provenance and reproducible evaluation; it is not wired into the hybrid.
+- Pages workflow is a PR build only and remains pending at this handoff. No production deployment, merge or release.
+
+
+## Epitone source inspection update — 2026-12-17
+
+- **DONE_VERIFIED — public source inspection only:** located [changelinglab/epitone](https://github.com/changelinglab/epitone), inspected main tree commit `5e424898ddebb3f59a666b7edfb593bc1060ecee`, Burmese modules, tests and MIT license. Exact module/test/license blob SHAs and source findings are recorded in `data/burmese/sources.csv`, `data/burmese/source_claims.csv` and the current G2P engine/licensing audit.
+- The Burmese component is a rule-based grapheme heuristic, not a trained model. The Burmese data module cites only Wikipedia; no corpus or scholarly rule-data lineage is disclosed. Tone selection defaults to LOW and uses orthographic/coda heuristics. `BREATHY` is declared but never selected by the current `_determine_phonation()` function. Tests are software sanity checks, not independent pronunciation evaluation.
+- **PARTIAL / BLOCKED for comparator validation:** PyPI sdist/wheel lack provenance attestations; direct sdist download failed, so artifact-to-Git identity is not verified. No package execution, independent gold comparison, profile matching or accuracy score was performed. Do not integrate or count as an independent consensus provider.
+- Repository CI was not rerun by this source-only registry/documentation update. Existing PR #242 exact-head results apply only to the previous head; new exact-head CI is required before merge.
