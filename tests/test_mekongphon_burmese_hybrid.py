@@ -73,6 +73,9 @@ def test_crosscheck_engine_surfaces_hybrid_abstention_without_erasing_primary():
         "reason": "NO_UNIQUE_EXACT_ENGINE_CONSENSUS",
         "candidates": [{
             "provider": "google-wfst",
+            "notation": "IPA",
+            "kind": "PHONETIC_BROAD",
+            "status": "PARTIAL",
             "ipa_raw": "kʰa",
             "provenance": {"revision": "pinned-test"},
         }],

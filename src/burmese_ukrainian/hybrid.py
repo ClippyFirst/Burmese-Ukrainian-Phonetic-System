@@ -133,6 +133,9 @@ def make_consensus_backend(
             candidates.append({
                 "provider": item["provider"],
                 "family": family,
+                "notation": "IPA",
+                "kind": "PHONETIC_BROAD",
+                "status": "PARTIAL",
                 "ipa_raw": item["ipa_raw"],
                 "ipa_normalized": normalized,
                 "provenance": provenance,

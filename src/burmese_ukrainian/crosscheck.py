@@ -85,6 +85,9 @@ class CrossCheckEngine:
                         or not item["provider"].strip()
                         or not isinstance(item.get("ipa_raw"), str)
                         or not item["ipa_raw"].strip()
+                        or item.get("notation") != "IPA"
+                        or item.get("kind") not in {"PHONEMIC", "PHONETIC_BROAD", "PHONETIC_NARROW"}
+                        or item.get("status") not in {"COMPLETE", "PARTIAL"}
                         or not isinstance(item.get("provenance"), dict)
                         or not item["provenance"]
                     ):
