@@ -277,3 +277,23 @@ PR #144 merged as `690266b72979df2758e89992e635b2e39ad95196`. Source registry no
 - The browser runtime and default CLI are unchanged; no default providers are configured. This is not a trained Burmese model or validated pronunciation system.
 - SIGMORPHON 2022 data candidate registered with pinned commit and exact split audit. License CC BY-SA 3.0; data is Wiktionary/WikiPron-derived; organizer approval is required before use. No training/data redistribution performed.
 - Exact-head CI [50137950352 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50137950352): 388 Python +68 subtests, 0 high-severity npm vulnerabilities, wheel/build/generated-data/Node/browser checks passed; Chromium 82 passed. No IPA accuracy score; independent gold 0.
+
+### Optional Burmese comparator diagnostics — 2026-12-17
+
+- Workflow [50137963942 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50137963942), run against code head `eb6ebcf0b04457f5db9fc06c801e9ed5a041bf87`:
+  - Pinned Google Burmese Thrax/OpenFst build and symbol checks passed; 6/6 structural-only probes produced outputs, 0 runtime errors, independent gold 0, accuracy null. Report SHA-256: `2a09bb178b397a673ddb05215dfc15e70c1f195bea2c53a7794b58a949d0e556`.
+  - myG2P CRF raw diagnostic returned 100/100 predictions; 84/100 source-concordant; gold 0; accuracy null; status `NOT_SCORED_POSSIBLE_TRAINING_OVERLAP`.
+  - Epitran raw-output capture job passed; report SHA-256: `6fc774312b5bd28ae2bd5393d76e271ab045e4941e4e82e53d93e3454079e165`; no gold/accuracy score.
+- These are per-engine execution diagnostics, not a real-provider consensus run and not a pronunciation benchmark. The consensus tests use controlled provider fixtures; no default provider configuration or CLI path is enabled.
+
+### Final required CI — documentation-sync parent head
+
+- Required workflow [50138620075 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50138620075) on parent head `ab1d0bd0638f033a33038a620bbb95f4e502b962`: 388 Python tests +68 subtests; wheel registry verification; npm audit 0 vulnerabilities; npm build; generated-data drift check; npm tests; 82 built Chromium tests.
+- This is engineering verification only. Independent adjudicated Burmese IPA gold remains 0; accuracy NOT_ASSESSED.
+
+
+### Remaining status
+
+- Burmese hybrid API: DONE_VERIFIED as an engineering contract only; live real-provider consensus/default CLI wiring remains PARTIAL.
+- SIGMORPHON data use/training: BLOCKED pending organizer approval; no data copied and no model trained.
+- Independent Burmese IPA gold: 0; no accuracy claim; full phonological cross-product remains PARTIAL.

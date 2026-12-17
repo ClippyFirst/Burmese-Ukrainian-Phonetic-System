@@ -3603,3 +3603,24 @@ Reviewed [`kyaw-yethu/burmese-G2P`](https://github.com/kyaw-yethu/burmese-G2P). 
 | MEKONGPHON-CROSSCHECK-MY-HYBRID-001 | DONE_VERIFIED (engineering API) | PR #241, exact-head CI [50137950352 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50137950352); 388 Python +68 subtests; 82 Chromium. | Distinct-family exact IPA consensus only; same-source aliases count once; internally conflicting provider families are excluded; ties/disagreement/insufficient evidence return UNRESOLVED with provenance. Primary canonical fields unchanged. No accuracy claim. |
 | SIGMORPHON2022-BURMESE-G2P-001 | BLOCKED (organizer approval) | Pinned SIGMORPHON 2022 commit and registered source/claims. | 800 train, 100 dev, 100 test inputs without reference IPA, 841 Shan transfer, 0 split overlap; CC BY-SA 3.0; external-data use requires organizer discussion/approval. No data copied/training performed. |
 | MEKONGPHON-BURMESE-CHECKPOINT-001 | BLOCKED | No separately trained Burmese-specific checkpoint in the repository. | Requires approved source use, pinned model artifact/license/provenance, language/profile scope, typed IPA output, dev evaluation and independent adjudicated gold. |
+
+### Optional Burmese comparator diagnostics — 2026-12-17
+
+- Workflow [50137963942 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50137963942), run against code head `eb6ebcf0b04457f5db9fc06c801e9ed5a041bf87`:
+  - Pinned Google Burmese Thrax/OpenFst build and symbol checks passed; 6/6 structural-only probes produced outputs, 0 runtime errors, independent gold 0, accuracy null. Report SHA-256: `2a09bb178b397a673ddb05215dfc15e70c1f195bea2c53a7794b58a949d0e556`.
+  - myG2P CRF raw diagnostic returned 100/100 predictions; 84/100 source-concordant; gold 0; accuracy null; status `NOT_SCORED_POSSIBLE_TRAINING_OVERLAP`.
+  - Epitran raw-output capture job passed; report SHA-256: `6fc774312b5bd28ae2bd5393d76e271ab045e4941e4e82e53d93e3454079e165`; no gold/accuracy score.
+- These are per-engine execution diagnostics, not a real-provider consensus run and not a pronunciation benchmark. The consensus tests use controlled provider fixtures; no default provider configuration or CLI path is enabled.
+
+### Final required CI — documentation-sync parent head
+
+- Required workflow [50138620075 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50138620075) on parent head `ab1d0bd0638f033a33038a620bbb95f4e502b962`: 388 Python tests +68 subtests; wheel registry verification; npm audit 0 vulnerabilities; npm build; generated-data drift check; npm tests; 82 built Chromium tests.
+- This is engineering verification only. Independent adjudicated Burmese IPA gold remains 0; accuracy NOT_ASSESSED.
+
+
+| ID | Status | Evidence | Acceptance boundary |
+|---|---|---|---|
+| MEKONGPHON-CROSSCHECK-MY-HYBRID-001 | DONE_VERIFIED (engineering API) | Required CI #50138620075 SUCCESS; optional comparator workflow #50137963942 SUCCESS. | 388 Python +68 subtests; 82 Chromium; 0 npm vulnerabilities; exact normalized IPA consensus from at least two distinct provider families; same-source aliases count once; conflicting aliases within a family excluded; unresolved cases preserve candidates and abstain. No accuracy claim. |
+| MEKONGPHON-BURMESE-LIVE-CONSENSUS-001 | PARTIAL | Provider factory is programmatic; optional per-engine diagnostics pass, but no real-provider consensus run/default CLI configuration is recorded. | Configure actual provider paths and run an end-to-end uncertain-primary case; verify candidate provenance, exact agreement/dissent and canonical non-overwrite. |
+| SIGMORPHON2022-BURMESE-G2P-001 | BLOCKED | Pinned SIGMORPHON source; 800/100/100 split, 841 Shan transfer; CC BY-SA 3.0; organizer-approval condition. | Obtain organizer approval before training/use; then pin artifact and license. Dataset is not independent IPA gold. |
+| MEKONGPHON-BURMESE-CHECKPOINT-001 | BLOCKED | No separately trained Burmese-specific checkpoint in repository. | Requires approved source use, immutable model artifact/license/provenance, profile-scoped typed IPA, dev evaluation and independent adjudicated gold. |

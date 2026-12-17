@@ -230,3 +230,23 @@ Latest code/test commit for this batch: 707481df47f8f734afed8e5e4a8ac1d17e334fdd
 - Exact-head CI: [50137950352 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50137950352): 388 Python +68 subtests, wheel, npm audit (0 vulnerabilities), build, generated-data freshness, npm tests and 82 Chromium tests. No accuracy score is claimed; independent adjudicated IPA gold remains 0.
 
 Current source registry after the SIGMORPHON candidate registration: **107 sources / 233 claims** (CSV rows excluding headers, 2026-12-17). This is a registry-size check, not a measure of phonological coverage or gold data.
+
+### Optional Burmese comparator diagnostics — 2026-12-17
+
+- Workflow [50137963942 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50137963942), run against code head `eb6ebcf0b04457f5db9fc06c801e9ed5a041bf87`:
+  - Pinned Google Burmese Thrax/OpenFst build and symbol checks passed; 6/6 structural-only probes produced outputs, 0 runtime errors, independent gold 0, accuracy null. Report SHA-256: `2a09bb178b397a673ddb05215dfc15e70c1f195bea2c53a7794b58a949d0e556`.
+  - myG2P CRF raw diagnostic returned 100/100 predictions; 84/100 source-concordant; gold 0; accuracy null; status `NOT_SCORED_POSSIBLE_TRAINING_OVERLAP`.
+  - Epitran raw-output capture job passed; report SHA-256: `6fc774312b5bd28ae2bd5393d76e271ab045e4941e4e82e53d93e3454079e165`; no gold/accuracy score.
+- These are per-engine execution diagnostics, not a real-provider consensus run and not a pronunciation benchmark. The consensus tests use controlled provider fixtures; no default provider configuration or CLI path is enabled.
+
+### Final required CI — documentation-sync parent head
+
+- Required workflow [50138620075 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50138620075) on parent head `ab1d0bd0638f033a33038a620bbb95f4e502b962`: 388 Python tests +68 subtests; wheel registry verification; npm audit 0 vulnerabilities; npm build; generated-data drift check; npm tests; 82 built Chromium tests.
+- This is engineering verification only. Independent adjudicated Burmese IPA gold remains 0; accuracy NOT_ASSESSED.
+
+
+### Current scope and remaining blockers
+
+- The Burmese consensus provider is a programmatic orchestration API, not a trained Burmese model. It has no default provider configuration, CLI wiring or browser integration; no live multi-provider consensus output has yet been recorded.
+- SIGMORPHON 2022 Burmese target data remains BLOCKED for training pending organizer approval. It is Wiktionary/WikiPron-derived, not independent adjudicated IPA gold; no rows or model weights were copied.
+- Existing myG2P CRF remains source-related to the myG2P dictionary (CC BY-NC-SA 4.0); do not treat its agreement as an independent lexical source.

@@ -4326,3 +4326,26 @@ Reviewed [`kyaw-yethu/burmese-G2P`](https://github.com/kyaw-yethu/burmese-G2P). 
 - SIGMORPHON 2022 Burmese target data is registered at pinned commit `eb5c6f4772950cf8adf9e803910ea01d9f97dd3f`: 800 train, 100 dev, 100 test inputs without IPA labels, 841 Shan transfer rows, zero split overlap; CC BY-SA 3.0; Wiktionary/WikiPron-derived; organizer approval required before external-data use. No data copied or model trained.
 - Exact-head CI [50137950352 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50137950352): 388 Python tests +68 subtests; wheel verification; npm audit found 0 vulnerabilities; npm build, generated-data check, npm tests and 82 Chromium tests passed. This proves engineering behavior only. Independent IPA gold = 0; accuracy NOT_ASSESSED.
 - Remaining blockers: organizer approval for SIGMORPHON data use; trained model with immutable revision/license/provenance; default/CLI wiring if desired; independent profile-matched adjudicated IPA gold. No merge, production deployment or release performed.
+
+### Optional Burmese comparator diagnostics — 2026-12-17
+
+- Workflow [50137963942 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50137963942), run against code head `eb6ebcf0b04457f5db9fc06c801e9ed5a041bf87`:
+  - Pinned Google Burmese Thrax/OpenFst build and symbol checks passed; 6/6 structural-only probes produced outputs, 0 runtime errors, independent gold 0, accuracy null. Report SHA-256: `2a09bb178b397a673ddb05215dfc15e70c1f195bea2c53a7794b58a949d0e556`.
+  - myG2P CRF raw diagnostic returned 100/100 predictions; 84/100 source-concordant; gold 0; accuracy null; status `NOT_SCORED_POSSIBLE_TRAINING_OVERLAP`.
+  - Epitran raw-output capture job passed; report SHA-256: `6fc774312b5bd28ae2bd5393d76e271ab045e4941e4e82e53d93e3454079e165`; no gold/accuracy score.
+- These are per-engine execution diagnostics, not a real-provider consensus run and not a pronunciation benchmark. The consensus tests use controlled provider fixtures; no default provider configuration or CLI path is enabled.
+
+### Final required CI — documentation-sync parent head
+
+- Required workflow [50138620075 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50138620075) on parent head `ab1d0bd0638f033a33038a620bbb95f4e502b962`: 388 Python tests +68 subtests; wheel registry verification; npm audit 0 vulnerabilities; npm build; generated-data drift check; npm tests; 82 built Chromium tests.
+- This is engineering verification only. Independent adjudicated Burmese IPA gold remains 0; accuracy NOT_ASSESSED.
+
+
+## Final handoff — 2026-12-17
+
+- Current continuation branch: `feat/mekongphon-crosscheck-confidence-gate-2026-12-17`, PR #241, based on `main`; latest implementation/docs parent head before this final handoff sync: `ab1d0bd0638f033a33038a620bbb95f4e502b962`.
+- Required CI on that parent head: run #50138620075 SUCCESS — 388 Python +68 subtests, wheel verification, npm audit 0 vulnerabilities, npm build, generated-data drift, npm tests, 82 Chromium.
+- Optional engine diagnostics: run #50137963942 SUCCESS — Google WFST 6/6 structural-only outputs / 0 errors / gold 0 / accuracy null; CRF 100 predictions /84 source-concordant / gold 0 / accuracy null / possible training overlap; Epitran raw-output capture passed with report hash recorded in `docs/MEKONGPHON-CROSS-CHECK.md`.
+- Implemented: Burmese exact-IPA consensus orchestration across distinct provider families; within-family conflicts exclude the whole family; no unique consensus abstains; CrossCheckEngine retains unresolved candidates; canonical IPA/Ukrainian fields remain unchanged. SIGMORPHON 2022 source, split audit, license and official baseline registered.
+- Remaining: organizer approval before SIGMORPHON data training/use; no trained Burmese-specific checkpoint; no live real-provider consensus test/default configuration/CLI; independent adjudicated IPA gold = 0; Burmese medial × onset × rime × tone/phonation × prosody matrix remains PARTIAL.
+- No merge, production deployment, release or model redistribution performed. PR #241 remains open for review.
