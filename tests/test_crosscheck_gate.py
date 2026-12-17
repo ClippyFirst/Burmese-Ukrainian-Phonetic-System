@@ -104,3 +104,23 @@ def test_evidence_tier_b_proposed_result_is_string_comparable():
         language="my", verifier_language="my", verifier_id="test-provider",
     ).analyze("test")
     assert result["crosscheck"]["comparison"]["relation"] == "EXACT_AGREEMENT"
+
+def test_unresolved_verifier_rejects_non_ipa_candidate_metadata():
+    primary = Engine({"ipa": None, "ipa_status": "NOT_ESTABLISHED"})
+    raw = {
+        "status": "UNRESOLVED",
+        "reason": "NO_UNIQUE_EXACT_ENGINE_CONSENSUS",
+        "candidates": [{
+            "provider": "romanizer",
+            "ipa_raw": "kha",
+            "notation": "MLCTS",
+            "kind": "PHONETIC_BROAD",
+            "provenance": {"revision": "pinned-test"},
+        }],
+        "provenance": {"engine": "test-consensus"},
+    }
+    result = CrossCheckEngine(
+        primary, lambda _text: raw,
+        language="my", verifier_language="my", verifier_id="test-consensus",
+    ).analyze("test")
+    assert result["crosscheck"]["status"] == "VERIFIER_FAILED"

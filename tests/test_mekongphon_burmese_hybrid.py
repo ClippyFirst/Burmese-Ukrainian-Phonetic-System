@@ -103,3 +103,15 @@ def test_conflicting_aliases_within_one_family_cannot_create_consensus():
     assert result["provenance"]["conflicted_provider_families"] == {
         "myg2p": ["kʰa", "kʰɑ"]
     }
+
+def test_unresolved_candidates_retain_typed_ipa_metadata():
+    verify = hybrid.make_consensus_backend({
+        "google-wfst": provider("kʰa", "google-wfst"),
+        "epitran": provider("kʰɑ", "epitran"),
+    })
+    result = verify("ခ")
+
+    assert result["status"] == "UNRESOLVED"
+    assert all(item["notation"] == "IPA" for item in result["candidates"])
+    assert all(item["kind"] == "PHONETIC_BROAD" for item in result["candidates"])
+    assert all(item["status"] == "PARTIAL" for item in result["candidates"])
