@@ -3635,3 +3635,9 @@ Reviewed [`kyaw-yethu/burmese-G2P`](https://github.com/kyaw-yethu/burmese-G2P). 
 | MEKONGPHON-BURMESE-LIVE-CONSENSUS-001 | PARTIAL | Provider factory is programmatic; optional per-engine diagnostics pass, but no real-provider consensus run/default CLI configuration is recorded. | Configure actual provider paths and run an end-to-end uncertain-primary case; verify candidate provenance, exact agreement/dissent and canonical non-overwrite. |
 | SIGMORPHON2022-BURMESE-G2P-001 | BLOCKED | Pinned SIGMORPHON source; 800/100/100 split, 841 Shan transfer; CC BY-SA 3.0; organizer-approval condition. | Obtain organizer approval before training/use; then pin artifact and license. Dataset is not independent IPA gold. |
 | MEKONGPHON-BURMESE-CHECKPOINT-001 | BLOCKED | No separately trained Burmese-specific checkpoint in repository. | Requires approved source use, immutable model artifact/license/provenance, profile-scoped typed IPA, dev evaluation and independent adjudicated gold. |
+
+### G2P2 Myanmar candidate — 2026-12-17
+
+| ID | Status | Evidence | Acceptance boundary |
+|---|---|---|---|
+| G2P2-MY-CANDIDATE-001 | BLOCKED | PyPI `g2p2 0.3.0` advertises `my` extra; related SEA model-group wheel lacks PyPI provenance; package description lists WikiPron/Epitran/LLM source families. | Exact Myanmar model artifact, per-language lineage, source data licenses, immutable revision and profile must be established. Do not count as independent from Epitran; no use/download/redistribution until cleared. |

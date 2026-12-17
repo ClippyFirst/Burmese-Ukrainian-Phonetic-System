@@ -258,3 +258,11 @@ Current source registry after the SIGMORPHON candidate registration: **107 sourc
 - Epitran and Google FST produce no exact normalized-string agreement on the six structural-only probes. This is not accuracy evidence. No real-provider consensus run or independent gold evaluation has been performed.
 - Pages build succeeded; PR deploy job skipped; no production deployment.
 - SIGMORPHON 2022 Burmese training data remains BLOCKED pending organizer approval. No dataset copied, no model trained. Burmese adjudicated IPA gold=0; accuracy NOT_ASSESSED.
+
+## 2026-12-17 — g2p2 Myanmar candidate lead (BLOCKED; not integrated)
+
+- PyPI `g2p2 0.3.0` advertises a `my` optional extra and says model blobs are built from WikiPron/Epitran/LLM data. The package claims MIT OR Apache-2.0 and its PyPI publish attestation points to GitHub source commit `8482e8535e2ae2cf3f6f93fa010a8917bca78cc6`.
+- The related `g2p2-group-sea 0.3.0` wheel (SHA-256 `c557aa620f97b527b0b3693956940ee5dedd28f4d5c908bb1008df827f679d7b`) and `g2p2-models 0.3.0` wheel (SHA-256 `198ffc680d0757f8e43338ed36d25e5a8cc119aaa5b53dad5051cf14611ec958`) claim MIT OR Apache-2.0, but PyPI reports no provenance for the SEA model-group wheel.
+- The reviewed package metadata does not establish the exact Myanmar model asset, per-language training lineage, underlying dataset licenses, model revision or pronunciation profile. Because the package names Epitran among its source families, independence from the existing Epitran comparator is also not established.
+- **BLOCKED:** do not count it as an independent vote or integrate it until the exact `my` asset, source lineage, data licenses and immutable artifact revision are verified. It was not downloaded, executed, redistributed or vendored. This is a research lead, not an evaluated model.
+- Sources: https://pypi.org/project/g2p2/0.3.0/ ; https://pypi.org/project/g2p2-group-sea/0.3.0/ ; https://pypi.org/project/g2p2-models/0.3.0/ .

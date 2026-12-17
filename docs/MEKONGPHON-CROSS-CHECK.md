@@ -54,3 +54,7 @@ Reviewed [`kyaw-yethu/burmese-G2P`](https://github.com/kyaw-yethu/burmese-G2P). 
 
 - Required workflow [50138620075 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50138620075) on parent head `ab1d0bd0638f033a33038a620bbb95f4e502b962`: 388 Python tests +68 subtests; wheel registry verification; npm audit 0 vulnerabilities; npm build; generated-data drift check; npm tests; 82 built Chromium tests.
 - This is engineering verification only. Independent adjudicated Burmese IPA gold remains 0; accuracy NOT_ASSESSED.
+
+## Additional Burmese candidate lead: g2p2 (not cleared for use)
+
+The current search identified `g2p2 0.3.0` and its SEA model group as a possible Myanmar comparator: the package advertises a `my` extra, says model blobs are built from WikiPron/Epitran/LLM data, and claims MIT OR Apache-2.0. The related SEA model-group wheel has no PyPI provenance attestation; per-language model asset, source lineage, underlying dataset licenses and profile are not established. Independence from Epitran is therefore unknown. It is registered as a BLOCKED research lead only; it has not been downloaded, executed, integrated or counted as an independent vote.

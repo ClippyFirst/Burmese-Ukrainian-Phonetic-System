@@ -4360,3 +4360,9 @@ Reviewed [`kyaw-yethu/burmese-G2P`](https://github.com/kyaw-yethu/burmese-G2P). 
 - Implemented: Burmese exact-IPA consensus orchestration across distinct provider families; within-family conflicts exclude the whole family; no unique consensus abstains; CrossCheckEngine retains unresolved candidates; canonical IPA/Ukrainian fields remain unchanged. SIGMORPHON 2022 source, split audit, license and official baseline registered.
 - Remaining: organizer approval before SIGMORPHON data training/use; no trained Burmese-specific checkpoint; no live real-provider consensus test/default configuration/CLI; independent adjudicated IPA gold = 0; Burmese medial × onset × rime × tone/phonation × prosody matrix remains PARTIAL.
 - No merge, production deployment, release or model redistribution performed. PR #241 remains open for review.
+
+## 2026-12-17 — Additional Burmese model candidate discovered
+
+- Registered `G2P2_MY_2026` as a research lead: `g2p2 0.3.0` advertises a `my` extra and says model blobs are built from WikiPron/Epitran/LLM data; related SEA model package has no PyPI provenance attestation. Package license claims do not establish the underlying per-language model-data licenses.
+- **BLOCKED:** no exact Myanmar artifact, source-data lineage, profile, underlying data licenses or immutable model revision has been verified. Do not count it as independent from Epitran or use it as a consensus vote. No download, execution, vendoring or training.
+- Source registry now contains **108 sources / 235 claims**; counts exclude headers and are not a measure of evidence quality.
