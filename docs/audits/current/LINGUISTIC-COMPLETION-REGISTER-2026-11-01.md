@@ -3611,3 +3611,10 @@ New source VOA_MYANMAR_VOICES_2026 registered from its Hugging Face card: approx
 | BURMESE-INDEPENDENT-IPA-GOLD-001 | DEFERRED / OUT OF CURRENT SCOPE | User has no access to audio or independent annotators; repository gold remains empty and accuracy is unmeasured. | Reopen only when source-rights-cleared audio, two independent qualified annotators and an adjudicator are available. |
 
 All 37 matrix rows are `runtime_status=WITHHELD`. Engineering tests verify registry integrity only; they do not establish phonetic accuracy or justify runtime IPA/Ukrainian output.
+
+## 2026-12-17 — Ni (2025) onset-conditioned F0 evidence
+
+| Task ID | Status | Evidence / completion | Remaining acceptance |
+|---|---|---|---|
+| BURMESE-NI2025-ONSET-F0-001 | DONE_VERIFIED (bounded evidence registration) | Source `NI2025`, claim `CLM-NI2025-BIDIRECTIONAL-ONSET-F0-001`, evidence row `NI25-BIDIRECTIONAL-ONSET-F0-001`; regression test `tests/test_ni2025_evidence.py`. | Preserve four-speaker Yangon-origin /ʔə/+ /a/ carrier-sentence scope, F0-only measurements, pair-specific significance and reporting caveats. |
+| BURMESE-NI2025-RUNTIME-001 | WITHHELD | The observation is not a lexical tone or general sandhi rule. | Do not promote to IPA, Ukrainian output or runtime rule without broader controlled evidence and adjudication. |
