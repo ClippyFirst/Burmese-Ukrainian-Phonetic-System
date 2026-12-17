@@ -20,7 +20,7 @@ def test_rime_prosody_evidence_is_schema_shaped_linked_and_withheld():
     evidence = rows(DATA / "rime_prosody_evidence.csv")
     schema = json.loads((ROOT / "schemas" / "rime_prosody_evidence.schema.json").read_text(encoding="utf-8"))
 
-    assert len(evidence) == 19
+    assert len(evidence) == 23
     assert len({row["evidence_id"] for row in evidence}) == len(evidence)
     for row in evidence:
         jsonschema.validate(row, schema)
@@ -106,3 +106,81 @@ def test_tone_cue_and_contextual_tone_evidence_stays_profile_scoped():
     assert "southern Burmese" in dellwo["reported_realization"]
     assert "10 standard and 10 southern" in dellwo["profile_scope"]
     assert all(row["runtime_status"] == "WITHHELD" for row in (gruber, tian, dellwo))
+
+
+
+def test_mooney2021_yangon_rhyme_tone_and_phrase_context_is_source_scoped():
+    sources = {row["source_id"] for row in rows(DATA / "sources.csv")}
+    claims = {row["claim_id"] for row in rows(DATA / "source_claims.csv")}
+    evidence = {row["evidence_id"]: row for row in rows(DATA / "rime_prosody_evidence.csv")}
+    mooney = evidence["MOONEY21-YANGON-RHYME-PROSODY-001"]
+
+    assert "MOONEY2021" in sources
+    assert mooney["source_id"] == "MOONEY2021"
+    assert mooney["claim_id"] in claims
+    assert mooney["dimension"] == "tone_phonetics"
+    assert "one female native speaker" in mooney["profile_scope"].lower()
+    assert "Yangon" in mooney["profile_scope"]
+    assert "CV" in mooney["environment"] and "CVN" in mooney["environment"] and "CVʔ" in mooney["environment"]
+    assert all(term in mooney["environment"].replace("-", " ") for term in ("declarative", "contrastive focus", "polar question"))
+    assert "around 102.3 ms" in mooney["reported_realization"]
+    assert "F0 was not significant" in mooney["reported_realization"]
+    assert "Pitch was significant in all three sentential contexts" in mooney["reported_realization"]
+    assert mooney["runtime_status"] == "WITHHELD"
+    assert "do not infer" in mooney["implementation_consequence"].lower()
+
+
+def test_mdc_burmese_corpus_is_a_blocked_candidate_not_phonological_coverage():
+    sources = {row["source_id"] for row in rows(DATA / "sources.csv")}
+    claims = {row["claim_id"] for row in rows(DATA / "source_claims.csv")}
+    evidence = {row["evidence_id"]: row for row in rows(DATA / "rime_prosody_evidence.csv")}
+    candidate = evidence["MDC-BURMESE-SPEECH-COLLECTION-2026-001"]
+
+    assert "MDC_BURMESE_2026" in sources
+    assert candidate["source_id"] == "MDC_BURMESE_2026"
+    assert candidate["claim_id"] in claims
+    assert candidate["dimension"] == "dataset_candidate"
+    assert candidate["evidence_status"] == "dataset_metadata"
+    assert candidate["runtime_status"] == "WITHHELD"
+    assert "not annotated" in candidate["vowel_class"]
+    assert "not annotated" in candidate["coda_class"]
+    assert "Do not populate" in candidate["implementation_consequence"]
+
+
+def test_duan2025_eight_tone_analysis_remains_separate_and_mixed_regional():
+    sources = {row["source_id"] for row in rows(DATA / "sources.csv")}
+    claims = {row["claim_id"] for row in rows(DATA / "source_claims.csv")}
+    evidence = {row["evidence_id"]: row for row in rows(DATA / "rime_prosody_evidence.csv")}
+    row = evidence["DUAN2025-DOUBLE-REGISTER-001"]
+
+    assert "DUAN2025" in sources
+    assert row["source_id"] == "DUAN2025"
+    assert row["claim_id"] in claims
+    assert "four modal-voiced" in row["reported_realization"]
+    assert "four breathy-voiced" in row["reported_realization"]
+    assert "two Yangon, two Taunggyi, one Mandalay" in row["profile_scope"]
+    assert "694 valid word tokens" in row["profile_scope"]
+    assert row["runtime_status"] == "WITHHELD"
+    assert "not project consensus" in row["notes"]
+
+
+def test_mdc_burmese_candidate_records_dla_restrictions_without_claiming_access():
+    claims = {row["claim_id"] for row in rows(DATA / "source_claims.csv")}
+    evidence = {row["evidence_id"]: row for row in rows(DATA / "rime_prosody_evidence.csv")}
+    candidate = evidence["MDC-BURMESE-SPEECH-COLLECTION-2026-001"]
+    assert "CLM-MDC-BURMESE-LICENSE-001" in claims
+    assert "MDC DLA-1.0" in candidate["notes"]
+    assert "do not disclose or redistribute licensed data" in candidate["notes"]
+    assert "re-hosting" in candidate["notes"]
+    assert candidate["runtime_status"] == "WITHHELD"
+
+
+def test_mdc_burmese_candidate_has_corpus_scale_but_no_phonetic_factor_labels():
+    evidence = {row["evidence_id"]: row for row in rows(DATA / "rime_prosody_evidence.csv")}
+    candidate = evidence["MDC-BURMESE-SPEECH-COLLECTION-2026-001"]
+    assert "41 hours" in candidate["reported_realization"]
+    assert "7.21 GB" in candidate["reported_realization"]
+    assert "manually verified transcripts" in candidate["reported_realization"]
+    assert "speaker count" in candidate["profile_scope"]
+    assert candidate["tone_class"] == "not annotated"
+    assert candidate["runtime_status"] == "WITHHELD"

@@ -1,3 +1,54 @@
+## Current Burmese cross-check verification — 2026-12-17
+
+- PR #241 branch `feat/mekongphon-crosscheck-confidence-gate-2026-12-17`; latest PR head `5efd4a5ca0ac3cbbbd0372846253f1a8fa2a5a6e` (documentation-only sync after code head `359cc2f1ea296d677e6b9609093d38dc0adbfa93`). PR remains open and mergeable; no reviews. No merge or production deployment.
+- Burmese `CrossCheckEngine` accepts only `language="my"` and `verifier_language="my"`; it rejects `km/km`. The separate Khmer package accepts only `km/km`. Unresolved verifier candidates must carry typed IPA metadata (`notation=IPA`, supported IPA kind, COMPLETE/PARTIAL status); non-IPA metadata is rejected.
+- Exact-head required CI [#50148870616 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50148870616): **392 Python tests +68 subtests**, wheel verification, npm audit (0 vulnerabilities), npm build, generated-data drift, npm tests and **82 Chromium tests**.
+- Exact-head optional comparator workflow [#50148870594 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50148870594): Epitran raw-output SHA-256 `75a2a05457f17d800126373dc3e12913a6fb6381a17de10754f264e891bae612`; Google Thrax/OpenFst 6/6 structural-only outputs, 0 runtime errors, gold=0, accuracy=null, SHA-256 `d687d7a46a724406a51af4dda207cda163f6e496147356519e89485c74a7b688`; myG2P-derived CRF 100/100 outputs, 84/100 source-concordant, gold=0, accuracy=null, `NOT_SCORED_POSSIBLE_TRAINING_OVERLAP`.
+- These are raw-output diagnostics, not accuracy results or a real-provider consensus run. Epitran and Google do not exactly agree on the six structural-only probes; this does not adjudicate which output is correct.
+- Pages build [#50148870764 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50148870764); PR deploy job skipped. No production deployment.
+- Python-only `make_consensus_backend` remains caller-configured and diagnostic: exact NFC-normalized IPA consensus from at least two distinct provider families, same-source aliases collapsed, internally conflicting families excluded, unresolved cases abstain with typed candidates/provenance. No default CLI/browser provider configuration and no separately trained Burmese checkpoint.
+- SIGMORPHON 2022 training data remains BLOCKED pending organizer approval. The g2p2 0.3.0 `my` extra is a BLOCKED lead because the exact Myanmar artifact, per-language lineage and underlying data licenses are not verified; it is not counted as independent from Epitran.
+- Source registry: **108 sources / 235 claims** (rows excluding headers). Independent adjudicated Burmese IPA gold remains 0; accuracy NOT_ASSESSED. This is engineering verification, not pronunciation validation or release readiness.
+
+# Current Burmese cross-check verification — 2026-12-17
+
+- PR #241 branch `feat/mekongphon-crosscheck-confidence-gate-2026-12-17`; latest tested PR head `f694c1622eb2e24d45a90f3bbe48b5bdabac0de5` (test-only commit after code head `359cc2f1ea296d677e6b9609093d38dc0adbfa93`). PR remains open and mergeable; no reviews. No merge or production deployment.
+- Burmese `CrossCheckEngine` is now locked to `language="my"` and `verifier_language="my"`; it rejects `km/km` even when both codes match. The Khmer repository's adapter is separately locked to `km/km`. Unresolved verifier candidates must carry typed IPA metadata (`notation=IPA`, a supported IPA kind and COMPLETE/PARTIAL candidate status); non-IPA candidate metadata is rejected rather than passed through as IPA.
+- Exact-head required CI [#50147572123 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50147572123): **392 Python tests +68 subtests**, wheel verification, npm audit (0 vulnerabilities), npm build, generated-data drift, npm tests and **82 Chromium tests**.
+- Optional comparator workflow [#50147572200 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50147572200): Epitran raw-output report SHA-256 `1e94af67f098cf9cce482b8010dc43a3a7313f8524a7e6f2e153a12ce3a60fba`; Google Thrax/OpenFst 6/6 structural-only outputs, 0 runtime errors, gold=0, accuracy=null, report SHA-256 `a9c8c9d6ef61febb85b4495696db2216a8184ce303e54a22fc9dbb622ca8c6eb`; myG2P-derived CRF 100/100 outputs, 84/100 source-concordant, gold=0, accuracy=null, `NOT_SCORED_POSSIBLE_TRAINING_OVERLAP`.
+- These are raw-output diagnostics, not accuracy results or a real-provider consensus run. Epitran and Google do not exactly agree on the six structural-only probes; this does not adjudicate which output is correct.
+- Pages build [#50147572080 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50147572080); PR deploy job skipped. No production deployment.
+- Python-only `make_consensus_backend` remains caller-configured and diagnostic: exact NFC-normalized IPA consensus from at least two distinct provider families, same-source aliases collapsed, internally conflicting families excluded, and unresolved cases abstain with typed candidates/provenance. No default CLI/browser provider configuration and no separately trained Burmese checkpoint.
+- SIGMORPHON 2022 training data remains BLOCKED pending organizer approval. The g2p2 0.3.0 `my` extra is registered as a BLOCKED lead because the exact Myanmar artifact, per-language lineage and underlying data licenses are not verified; it is not counted as independent from Epitran.
+- Source registry: **108 sources / 235 claims** (rows excluding headers). Independent adjudicated Burmese IPA gold remains 0; accuracy NOT_ASSESSED. This is engineering verification, not pronunciation validation or release readiness.
+
+## Final Burmese cross-check verification — 2026-12-17 (supersedes earlier checkpoints)
+
+- Branch: `feat/mekongphon-crosscheck-confidence-gate-2026-12-17`; PR [#241](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/pull/241), open and mergeable; latest PR head `08aa5759b955126a997d71615a1a5a8bcc945a7a` (documentation-only sync after code head `59280b0b42a5d63322741050664f0aa4bc9f2ce4`). No review comments or approvals. No merge or production deployment.
+- Required CI on code head `59280b0b42a5d63322741050664f0aa4bc9f2ce4`: [workflow #50139075667 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50139075667): 388 Python tests +68 subtests; wheel verification; npm audit found 0 vulnerabilities; npm build; generated-data drift check; npm tests; 82 Chromium tests.
+- Optional comparator workflow on code head `59280b0b42a5d63322741050664f0aa4bc9f2ce4`: [#50139075429 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50139075429). Epitran 1.35.3 raw-output report SHA-256 `adba251050b5075e0c5ad97552dc7431affe5adb5d73cf23ed8f51c88609bb68`; Google Thrax/OpenFst built from pinned source revision `a90601024f07ab7e96c911243324e0adeb16da96`, 6/6 structural-only outputs, 0 runtime errors, report SHA-256 `c2d63e112b6f26bb0d75053c944cb4d2f12e2be012792141911690131defccaa`; myG2P-derived CRF returned 100/100 outputs, 84/100 source-concordant strings, but gold=0, accuracy=null, `NOT_SCORED_POSSIBLE_TRAINING_OVERLAP`.
+- Epitran and Google outputs do not exactly agree on any of the six structural probes after transport normalization. This is a diagnostic observation only; those probes are not lexical pronunciation gold and do not establish which engine is correct. No real-provider multi-engine consensus run has been scored.
+- Pages build workflow on code head `59280b0b42a5d63322741050664f0aa4bc9f2ce4` [#50139075524 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50139075524) completed the build successfully; the deploy job was **skipped** because this is a pull request. Production deployment was not performed.
+- The Python-only `make_consensus_backend` requires exact NFC-normalized IPA agreement from at least two distinct configured provider families. Same-source aliases count once; internally conflicting families are excluded; ties, disagreement or insufficient providers return `UNRESOLVED` with provenance. It is not a trained Burmese checkpoint, has no default provider configuration/CLI/browser wiring, and never overwrites canonical IPA or Ukrainian output.
+- SIGMORPHON 2022 Burmese data remains registered as a candidate only: 800 train / 100 dev / 100 test inputs without reference IPA; 841 Shan transfer rows; 0 train/dev/test orthography overlap in inspected splits; CC BY-SA 3.0; Wiktionary/WikiPron-derived. Organizer approval is required before external-data use; no rows were copied and no model was trained.
+- Independent adjudicated Burmese IPA gold remains 0. Accuracy is NOT_ASSESSED. This is engineering/API verification, not pronunciation validation or release readiness.
+
+### Historical checkpoint — superseded by the exact-head verification above
+
+- Final code SHA before this documentation-only update: 56e2aaa3ba2fbb7f0d371190a909be3318dab0ad.
+- Exact-head tests workflow #50125653491 SUCCESS: 382 Python tests +68 subtests; wheel registry verification, npm build, generated-data drift, npm tests and Chromium browser tests (82) passed.
+- Pages build/deploy workflow #50125653517 was still building the pinned Google Burmese WFST at checkpoint; this is a production build verification, not a MekongPhon model test.
+- Burmese CrossCheckEngine is language-locked and confidence-gated. The Python-only `make_consensus_backend` returns a provisional IPA candidate only when at least two distinct configured provider families agree on exact NFC-normalized IPA; same-source aliases count once, internally conflicting families are excluded, and no unique consensus yields `UNRESOLVED` with provenance. This is not a trained Burmese checkpoint, has no default/CLI/browser wiring, and never overwrites canonical IPA/Ukrainian output.
+- Independent adjudicated Burmese IPA gold remains 0. No pronunciation accuracy claim is made.
+
+## 2026-12-17 — Burmese verifier attribution hardening
+
+The generic second-pass adapter now requires explicit `verifier_id` and strict Burmese language matching. No Burmese model was relabelled. Tests #50125248649 passed on `f6f903da7af9164de983195d2c2ee2c7156e13e1` (382 Python tests +68 subtests; 82 browser tests). The actual MekongPhon model remains BLOCKED by missing independently licensed, Burmese-specific model evidence.
+
+## 2026-12-17 — MekongPhon Cross-Check gate
+
+Added a language-locked, primary-first cross-check wrapper and regression tests on `feat/mekongphon-crosscheck-confidence-gate-2026-12-17`. The actual Burmese MekongPhon provider is BLOCKED: no Burmese-specific checkpoint is present; the Khmer model is rejected. Existing diagnostic engines remain separate. Exact-head tests #50100143159 and Pages build/deploy #50100143151 passed on `256dd93951defeefdc471cfe0475c4c82212dd7b`.
+
 # Repository reconstruction and audit — 2026-10-05
 
 ## Scope
@@ -247,3 +298,45 @@ PR #144 merged as `690266b72979df2758e89992e635b2e39ad95196`. Source registry no
 - Integrated bounded evidence: Green (1995) 50 ordered major-syllable rhymes; Repetti-Ludlow (2023) four medial-HA target forms and narrow nine-speaker production environment; Duan & Zhu (2025) source-scope correction. Sentence-level phonation evidence remains source-scoped and is not generalized to every lexeme or prosodic position.
 - `BUR-MEDIAL-PROSODY-001`: PARTIAL — full medial × onset × rime × tone/phonation/prosody cross-product and connected-speech implementation remain incomplete. `BUR-TONE-ANALYSIS-001`: PARTIAL / unresolved — preserve Green's four-category tradition and Duan & Zhu's eight yin/yang proposal as separate analyses. 
 - Remaining acceptance: licensed lexical onset/rime crosswalks; coda and positional conditioning; multi-speaker and token-level tone/phonation evidence; connected-speech prosody; negative/held-out tests; qualified adjudication. No project IPA/Ukrainian values are inferred for unsupported cells. No open PRs were present before this documentation continuation.
+
+## 2026-12-17 — Burmese MekongPhon hybrid consensus and G2P data candidate
+
+- Engineering prototype: a language-locked primary-first verifier can call `make_consensus_backend`. It returns a provisional IPA candidate only after exact normalized agreement from at least two distinct provider families; same-source aliases are collapsed; unresolved cases retain candidates and abstain. No canonical promotion.
+- No Burmese-specific trained MekongPhon checkpoint exists. The hybrid is a caller-configured diagnostic API, not an end-user CLI/default runtime path.
+- SIGMORPHON 2022 Burmese data candidate registered with immutable source commit, exact split counts and CC BY-SA 3.0 terms. It is Wiktionary/WikiPron-derived, not independent IPA gold. External data use requires organizer discussion/approval; no model training or data redistribution occurred.
+- Independent adjudicated Burmese IPA gold remains 0; phonological cross-product remains PARTIAL; accuracy is NOT_ASSESSED.
+
+## 2026-12-17 — Burmese hybrid consensus implementation and SIGMORPHON candidate
+
+- Python-only consensus API is implemented and tested: distinct provider-family exact IPA consensus, aliases collapsed, conflicting aliases within one family excluded, and UNRESOLVED abstention with provenance. Canonical primary IPA/Ukrainian outputs remain unchanged.
+- The browser runtime and default CLI are unchanged; no default providers are configured. This is not a trained Burmese model or validated pronunciation system.
+- SIGMORPHON 2022 data candidate registered with pinned commit and exact split audit. License CC BY-SA 3.0; data is Wiktionary/WikiPron-derived; organizer approval is required before use. No training/data redistribution performed.
+- Exact-head CI [50137950352 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50137950352): 388 Python +68 subtests, 0 high-severity npm vulnerabilities, wheel/build/generated-data/Node/browser checks passed; Chromium 82 passed. No IPA accuracy score; independent gold 0.
+
+### Optional Burmese comparator diagnostics — 2026-12-17
+
+- Workflow [50137963942 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50137963942), run against code head `eb6ebcf0b04457f5db9fc06c801e9ed5a041bf87`:
+  - Pinned Google Burmese Thrax/OpenFst build and symbol checks passed; 6/6 structural-only probes produced outputs, 0 runtime errors, independent gold 0, accuracy null. Report SHA-256: `2a09bb178b397a673ddb05215dfc15e70c1f195bea2c53a7794b58a949d0e556`.
+  - myG2P CRF raw diagnostic returned 100/100 predictions; 84/100 source-concordant; gold 0; accuracy null; status `NOT_SCORED_POSSIBLE_TRAINING_OVERLAP`.
+  - Epitran raw-output capture job passed; report SHA-256: `6fc774312b5bd28ae2bd5393d76e271ab045e4941e4e82e53d93e3454079e165`; no gold/accuracy score.
+- These are per-engine execution diagnostics, not a real-provider consensus run and not a pronunciation benchmark. The consensus tests use controlled provider fixtures; no default provider configuration or CLI path is enabled.
+
+### Final required CI — documentation-sync parent head
+
+- Required workflow [50138620075 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50138620075) on parent head `ab1d0bd0638f033a33038a620bbb95f4e502b962`: 388 Python tests +68 subtests; wheel registry verification; npm audit 0 vulnerabilities; npm build; generated-data drift check; npm tests; 82 built Chromium tests.
+- This is engineering verification only. Independent adjudicated Burmese IPA gold remains 0; accuracy NOT_ASSESSED.
+
+
+### Remaining status
+
+- Burmese hybrid API: DONE_VERIFIED as an engineering contract only; live real-provider consensus/default CLI wiring remains PARTIAL.
+- SIGMORPHON data use/training: BLOCKED pending organizer approval; no data copied and no model trained.
+- Independent Burmese IPA gold: 0; no accuracy claim; full phonological cross-product remains PARTIAL.
+
+## 2026-12-17 — g2p2 Myanmar candidate lead (BLOCKED; not integrated)
+
+- PyPI `g2p2 0.3.0` advertises a `my` optional extra and says model blobs are built from WikiPron/Epitran/LLM data. The package claims MIT OR Apache-2.0 and its PyPI publish attestation points to GitHub source commit `8482e8535e2ae2cf3f6f93fa010a8917bca78cc6`.
+- The related `g2p2-group-sea 0.3.0` wheel (SHA-256 `c557aa620f97b527b0b3693956940ee5dedd28f4d5c908bb1008df827f679d7b`) and `g2p2-models 0.3.0` wheel (SHA-256 `198ffc680d0757f8e43338ed36d25e5a8cc119aaa5b53dad5051cf14611ec958`) claim MIT OR Apache-2.0, but PyPI reports no provenance for the SEA model-group wheel.
+- The reviewed package metadata does not establish the exact Myanmar model asset, per-language training lineage, underlying dataset licenses, model revision or pronunciation profile. Because the package names Epitran among its source families, independence from the existing Epitran comparator is also not established.
+- **BLOCKED:** do not count it as an independent vote or integrate it until the exact `my` asset, source lineage, data licenses and immutable artifact revision are verified. It was not downloaded, executed, redistributed or vendored. This is a research lead, not an evaluated model.
+- Sources: https://pypi.org/project/g2p2/0.3.0/ ; https://pypi.org/project/g2p2-group-sea/0.3.0/ ; https://pypi.org/project/g2p2-models/0.3.0/ .

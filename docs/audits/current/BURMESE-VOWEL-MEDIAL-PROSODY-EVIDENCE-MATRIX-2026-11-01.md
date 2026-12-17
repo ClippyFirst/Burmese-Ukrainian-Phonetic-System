@@ -1,3 +1,7 @@
+## Cross-engine verification note — 2026-12-17
+
+The new confidence-gated verifier contract does not add Burmese phonological evidence. No Khmer model output may be imported as Burmese evidence. Burmese vowel, medial, coda, tone, phonation and prosody cells retain their existing source-scoped statuses; exact-head wrapper CI passed (#50100143159; SHA `256dd93951defeefdc471cfe0475c4c82212dd7b`); independent adjudicated IPA gold remains 0.
+
 # Burmese vowel × medial × checked-syllable × prosody evidence matrix — 2026-11-01
 
 **Profile:** Modern Standard Burmese is the initial target, but historical analyses, dialects and competing phonological conventions remain separate. This matrix records published analyses; it is not an adjudicated lexical corpus.
@@ -328,3 +332,17 @@ The four-way Green/Watkins tradition and Duan & Zhu's eight-category double-regi
 - Exact-head tests [49834726310 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49834726310) and Pages deployment [49834726051 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49834726051). Post-merge main tests [49835700836 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49835700836) and Pages [49835700772 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49835700772).
 - The stale abstract-only statement is corrected. Four-way traditional analysis remains well_supported within its source tradition; Duan & Zhu's eight yin/yang categories remain analysis_dependent. No audio was accessed and no runtime tone model, IPA or Ukrainian mapping was promoted.
 - Full medial × onset × rime × tone/phonation/prosody coverage remains PARTIAL/TODO; four-tone vs eight-category adjudication remains unresolved.
+
+**Cross-check candidate exclusion (2026-12-17):** `kyaw-yethu/burmese-G2P` ver2 emits IPA but is licensed CC BY-NC-SA 4.0 and trained from `myg2p.ver2.0.txt`; upstream `ye-kyaw-thu/myG2P` also declares CC BY-NC-SA 4.0. This is neither an independent lexical source nor cleared for redistribution here. No checkpoint/code imported; Burmese second engine remains BLOCKED pending a compatible license/permission and independent profile-matched evaluation. See the cross-check handoff for the source review.
+
+## 2026-12-17 — Cross-check language boundary and candidate status
+
+The Burmese CrossCheckEngine now accepts only `my/my`; the Khmer repository's adapter accepts only `km/km`. This prevents a matching but wrong language pair from crossing repository boundaries. Unresolved candidates are required to retain typed IPA metadata. These are engineering guards only and add no phonological evidence. Burmese independent adjudicated IPA gold remains 0; the full vowel × medial × coda × tone/phonation × prosody matrix remains PARTIAL.
+
+## 2026-12-17 — Full source-linked Burmese matrix update
+
+- Machine-readable matrix: 37 unique rows / 15 dimensions, linked to registered sources; all records remain `WITHHELD`.
+- Rime/prosody ledger: 23 rows including Mooney (2021) single-speaker Yangon phrase-context evidence and Ni (2025) four-speaker Yangon-origin onset-F0 evidence.
+- Keep Green's four-way account and Duan & Zhu's eight-category proposal separate. Ni's onset-F0 effects are not lexical tone or sandhi; Mooney's data do not provide a complete coda × tone × prosody cross-tab.
+- MDC and VOA are candidate corpus metadata only. Neither provides a presently authorized, speaker-linked, phonologically annotated gold set in the repository.
+- Runtime IPA and Ukrainian mappings remain unchanged. Full cross-product remains PARTIAL; independent adjudicated IPA gold remains 0.
