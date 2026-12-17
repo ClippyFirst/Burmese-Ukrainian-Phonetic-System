@@ -3599,3 +3599,15 @@ New source VOA_MYANMAR_VOICES_2026 registered from its Hugging Face card: approx
 |---|---|---|---|
 | BURMESE-GREEN1995-50-RHYME-DISTRIBUTION-001 | DONE_VERIFIED | 50 source rows counted; per-rime, tone, coda and shape distributions independently recomputed; regression tests pass in PR #238 exact evidence/test HEAD `76354be921874420d5fd2ad91814cbe55b2fe9d5` hosted run 50052126922 | Does not supply lexical items, onset/medial combinations, multi-speaker acoustics or prosody |
 | BURMESE-FULL-MEDIAL-ONSET-RIME-TONE-PROSODY-001 | PARTIAL | Green 50-rhyme table plus separate Ni, Mooney, Repetti-Ludlow and Duan & Zhu evidence slices | Matched lexical/token coverage across onset × medial × rime/coda × tone/phonation × prosody; source/profile metadata and held-out negative cases |
+
+
+## 2026-12-17 — Burmese full phonological matrix completion reconciliation
+
+| Task ID | Status | Evidence / completion | Remaining acceptance |
+|---|---|---|---|
+| BURMESE-FULL-EVIDENCE-MAP-20261217 | DONE_VERIFIED | Added `data/burmese/full_phonological_evidence_matrix.csv` (37 source-linked rows, 15 dimensions), explanatory synthesis `docs/research/BURMESE-FULL-PHONOLOGICAL-EVIDENCE-MATRIX-2026-12-17.md`, and four regression tests. The matrix covers segmental inventories, syllable structure, onsets, medials, rimes, codas, tone, phonation, prosody and profile differences. | No further acceptance for the evidence-map deliverable; preserve source scopes and runtime withholding. |
+| BURMESE-FULL-LEXICAL-CROSS-PRODUCT-001 | BLOCKED | The consolidated map identifies the missing joint cell: speaker × lexical item × onset × medial × rime/coda × tone × phonation × prosody. Available papers provide separate, non-commensurate samples; no accessible speaker-linked audio/token-level data or independent annotators are available in the user's scope. | Reopen only if lawful speaker-linked recordings or token-level source tables and qualified independent annotation become available; require item IDs, dialect/profile metadata, positive and negative examples, adjudicated IPA and held-out coverage. |
+| BURMESE-TONE-FOUR-VS-EIGHT-001 | PARTIAL / unresolved | Green's traditional four-way analysis and Duan & Zhu's eight yin/yang register proposal are both registered, but represent distinct source analyses and samples. | Comparable profile-controlled lexical and acoustic evidence plus specialist adjudication; do not average or silently select one. |
+| BURMESE-INDEPENDENT-IPA-GOLD-001 | DEFERRED / OUT OF CURRENT SCOPE | User has no access to audio or independent annotators; repository gold remains empty and accuracy is unmeasured. | Reopen only when source-rights-cleared audio, two independent qualified annotators and an adjudicator are available. |
+
+All 37 matrix rows are `runtime_status=WITHHELD`. Engineering tests verify registry integrity only; they do not establish phonetic accuracy or justify runtime IPA/Ukrainian output.
