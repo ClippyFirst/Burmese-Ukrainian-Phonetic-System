@@ -4293,3 +4293,9 @@ The Ni (2025) bidirectional onset-F0 evidence is already represented in parallel
 - Registered Mozilla Data Collective's Burmese Speech Collection as `MDC_BURMESE_2026` / `CLM-MDC-BURMESE-001`; the catalog reports WAV/TSV and speaker-linked transcript metadata, but no phonetic labels or dialect-balanced sample details.
 - Access is gated (request/purchase) under catalog identifier `MDC DLA-1.0`; no files acquired, no purchase or access request made, and no license permissions beyond the catalog metadata assumed.
 - Status: **BLOCKED candidate** for full cross-product work. It does not populate any medial/onset/rime/tone/phonation/prosody cell. Acceptance: authorized acquisition + rights review + verified dialect/speaker/task metadata + token-level annotation.
+
+
+### 2026-12-17 — Burmese four-tone/eight-tone evidence reconciliation
+- Added a linked source claim and schema-validated evidence row for Duan & Zhu (2025): five mixed-regional speakers, 89 words, 694 valid tokens, four traditional categories split into four modal-voiced and four breathy-voiced lower-register categories.
+- This improves tone/phonation evidence coverage but does not fill the full onset/medial/rime/coda/prosody cross-product; no item-level tone assignment or runtime rule is inferred. Four-category and eight-category analyses remain separate.
+- The new Mozilla Data Collective corpus candidate remains access-gated and is not used to fill matrix cells.
