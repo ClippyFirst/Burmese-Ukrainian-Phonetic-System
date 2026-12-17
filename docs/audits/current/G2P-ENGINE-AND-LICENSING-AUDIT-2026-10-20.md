@@ -273,3 +273,10 @@ Current source registry after the SIGMORPHON candidate registration: **107 sourc
 - Burmese cross-check wrapper now accepts only `my/my`; Khmer wrapper accepts only `km/km`. Typed unresolved candidates require IPA notation, supported kind and status. These are engineering boundaries, not new phonological evidence.
 - Optional raw-output diagnostics [50147572200 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50147572200): Epitran report `1e94af67f098cf9cce482b8010dc43a3a7313f8524a7e6f2e153a12ce3a60fba`; Google WFST 6/6 structural-only outputs, 0 runtime errors, gold=0, accuracy=null; CRF 100 outputs, 84 source-concordant, gold=0, accuracy=null, possible training overlap.
 - SIGMORPHON use still blocked pending organizer approval. g2p2 0.3.0 remains a blocked lead due missing per-language asset/source-data lineage. Burmese independent IPA gold=0; accuracy NOT_ASSESSED.
+
+## 2026-12-17 — Final documentation-sync verification
+
+- Latest PR head `5efd4a5ca0ac3cbbbd0372846253f1a8fa2a5a6e`; required CI [#50148870616 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50148870616): 392 Python +68 subtests, wheel, npm audit 0 vulnerabilities, npm build, generated-data drift, npm tests and 82 Chromium.
+- Optional comparator [#50148870594 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50148870594): Epitran raw output; Google WFST 6/6 structural-only outputs, 0 runtime errors, no gold; CRF 100 predictions, 84 source-concordant, gold=0, accuracy=null, possible training overlap.
+- Pages build [#50148870764 SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50148870764); deploy skipped for PR. No merge or production deployment.
+- Burmese cross-check adapter is locked to `my/my`; Khmer adapter is locked to `km/km`. Independent adjudicated Burmese IPA gold remains 0; accuracy NOT_ASSESSED.
