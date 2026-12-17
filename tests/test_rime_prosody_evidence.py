@@ -20,7 +20,7 @@ def test_rime_prosody_evidence_is_schema_shaped_linked_and_withheld():
     evidence = rows(DATA / "rime_prosody_evidence.csv")
     schema = json.loads((ROOT / "schemas" / "rime_prosody_evidence.schema.json").read_text(encoding="utf-8"))
 
-    assert len(evidence) == 20
+    assert len(evidence) == 21
     assert len({row["evidence_id"] for row in evidence}) == len(evidence)
     for row in evidence:
         jsonschema.validate(row, schema)
@@ -139,7 +139,7 @@ def test_ni2025_yangon_onset_f0_is_a_bounded_carrier_sentence_slice():
     assert "NI2025" in sources
     assert ni["claim_id"] in claims
     assert ni["dimension"] == "onset_f0_perturbation"
-    assert "/ʔə/" in ni["environment"] and "open /a/" in ni["environment"]
+    assert "/ʔə/" in ni["environment"] and "open major /a/" in ni["environment"]
     assert "four onset-voicing pairs" in ni["environment"]
     assert "β=2.46" in ni["reported_realization"]
     assert "p=.108 (not significant)" in ni["reported_realization"]
