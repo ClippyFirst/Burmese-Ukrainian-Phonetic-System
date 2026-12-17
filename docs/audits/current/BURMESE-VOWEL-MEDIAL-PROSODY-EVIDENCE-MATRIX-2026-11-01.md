@@ -338,3 +338,11 @@ The four-way Green/Watkins tradition and Duan & Zhu's eight-category double-regi
 ## 2026-12-17 — Cross-check language boundary and candidate status
 
 The Burmese CrossCheckEngine now accepts only `my/my`; the Khmer repository's adapter accepts only `km/km`. This prevents a matching but wrong language pair from crossing repository boundaries. Unresolved candidates are required to retain typed IPA metadata. These are engineering guards only and add no phonological evidence. Burmese independent adjudicated IPA gold remains 0; the full vowel × medial × coda × tone/phonation × prosody matrix remains PARTIAL.
+
+## 2026-12-17 — Full source-linked Burmese matrix update
+
+- Machine-readable matrix: 37 unique rows / 15 dimensions, linked to registered sources; all records remain `WITHHELD`.
+- Rime/prosody ledger: 23 rows including Mooney (2021) single-speaker Yangon phrase-context evidence and Ni (2025) four-speaker Yangon-origin onset-F0 evidence.
+- Keep Green's four-way account and Duan & Zhu's eight-category proposal separate. Ni's onset-F0 effects are not lexical tone or sandhi; Mooney's data do not provide a complete coda × tone × prosody cross-tab.
+- MDC and VOA are candidate corpus metadata only. Neither provides a presently authorized, speaker-linked, phonologically annotated gold set in the repository.
+- Runtime IPA and Ukrainian mappings remain unchanged. Full cross-product remains PARTIAL; independent adjudicated IPA gold remains 0.
