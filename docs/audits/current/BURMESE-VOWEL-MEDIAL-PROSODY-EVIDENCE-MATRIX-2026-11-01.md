@@ -409,3 +409,7 @@ Ni's “Bidirectional Consonantal Effects on Vowel F0 Production in Burmese” i
 - The following voiceless onset is associated with higher F0 and the voiced onset with lower F0, anticipatorily in the late minor and as carry-over in the early major. Significant: /b–p/ β=2.46 p=.036, /g–k/ β=2.98 p=.011, /s–z/ β=3.84 p=.001. /d–t/ β=1.88 p=.108 is not significant.
 - Reporting caveats: prose calls /b–p/ largest although listed β is numerically largest for /s–z/; prose classifier means (61.7%, 47.2%) do not match confusion-matrix diagonal calculations (~56.8%, ~48.4%).
 - This is bounded phonetic F0 perturbation, not lexical tone, sandhi or general surface IPA. Runtime remains WITHHELD.
+
+## Ni (2025) repository integration verification — 2026-12-17
+
+The detailed Ni source/claim/evidence link and regression test passed on PR #239 head `de6872d7b85a9b5471b0062244e59dde271a5ce5` (workflow #50140469150 SUCCESS). The source-scoped rime/prosody ledger contains 23 rows. The observation remains WITHHELD from runtime; it is not lexical tone, a general sandhi rule or a surface IPA value.

@@ -3618,3 +3618,9 @@ All 37 matrix rows are `runtime_status=WITHHELD`. Engineering tests verify regis
 |---|---|---|---|
 | BURMESE-NI2025-ONSET-F0-001 | DONE_VERIFIED (bounded evidence registration) | Source `NI2025`, claim `CLM-NI2025-BIDIRECTIONAL-ONSET-F0-001`, evidence row `NI25-BIDIRECTIONAL-ONSET-F0-001`; regression test `tests/test_ni2025_evidence.py`. | Preserve four-speaker Yangon-origin /ʔə/+ /a/ carrier-sentence scope, F0-only measurements, pair-specific significance and reporting caveats. |
 | BURMESE-NI2025-RUNTIME-001 | WITHHELD | The observation is not a lexical tone or general sandhi rule. | Do not promote to IPA, Ukrainian output or runtime rule without broader controlled evidence and adjudication. |
+
+## 2026-12-17 — Ni (2025) integration verification
+
+- Exact-head PR run #50140469150 SUCCESS: 388 Python tests +68 subtests; wheel, npm audit (0 vulnerabilities), npm build, generated-data check, npm tests and 82 Chromium passed.
+- Optional comparator diagnostics #50140469100 SUCCESS; these are raw-output/source-concordance checks only, not accuracy. Independent adjudicated IPA gold remains 0.
+- Ni evidence remains source-scoped and runtime WITHHELD. Full matrix: 37 rows /15 dimensions; rime/prosody evidence ledger: 23 rows.

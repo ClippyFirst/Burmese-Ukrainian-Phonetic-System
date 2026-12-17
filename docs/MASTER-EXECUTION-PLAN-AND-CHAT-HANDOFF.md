@@ -4374,3 +4374,12 @@ Registered a newly found large Burmese audio candidate from the Hugging Face dat
 - Scope: four Yangon-origin Burmese–English bilinguals; minor `/ʔə/` plus open major `/a/`; major H/L tone; four onset pairs; carrier-sentence F0 only. Three pair contrasts significant; /d–t/ not significant.
 - Caveats preserved: paper calls /b–p/ largest although listed β is highest for /s–z/; prose classifier means differ from confusion-matrix diagonal calculations.
 - No lexical tone, sandhi rule, IPA, Ukrainian mapping or runtime behavior inferred. Evidence remains WITHHELD.
+
+## 2026-12-17 — final Ni evidence handoff
+
+- PR #239 head before this documentation sync: `de6872d7b85a9b5471b0062244e59dde271a5ce5`.
+- Exact PR CI [50140469150 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50140469150): 388 Python tests +68 subtests, wheel registry verification, npm audit 0 vulnerabilities, npm build, generated-data drift, npm tests and 82 Chromium tests.
+- Optional comparator workflow [50140469100 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50140469100): Google WFST 6/6 structural probes / 0 errors / gold 0 / accuracy null; CRF 100 predictions /84 source-concordant / gold 0 / accuracy null / possible training overlap; Epitran raw-output capture passed.
+- PR Pages build #50140469090 was still in progress at handoff. It is a PR check; no production deployment.
+- Matrix 37 rows /15 dimensions; rime/prosody ledger 23 rows; Ni (2025) tone × onset row now linked to its source claim and evidence record. Runtime remains WITHHELD.
+- PR #239 remains stacked on PR #238. PR #238 is 70 ahead/1 behind current main after PR #240 and reports mergeable=false; base reconciliation is required before this stack can merge. No merge performed.
