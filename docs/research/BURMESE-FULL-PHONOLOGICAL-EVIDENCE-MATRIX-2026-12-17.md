@@ -43,8 +43,8 @@ Coverage statuses across 37 rows: 14 source-scoped attested, 12 source-scoped pa
 
 - Green's major syllable is represented as `C(G)V((V)C)`; major syllables may have simple C or complex CG onsets.
 - Green's minor syllables are schwa-only, open, toneless, simple-onset and non-final in the described foot analysis. Reduction of a major syllable may delete the second member of a complex onset when it becomes minor.
-- The repository's `ipa_onsets.csv` contains 30 grapheme-to-source-IPA entries with mixed statuses. These are source-backed registry entries, not an independently adjudicated complete lexical onset inventory. The conflict between Green's /s/ and LREC 2020's /tʃ/ treatment of စ remains visible.
-- `ipa_vowels.csv` contains 13 vowel-related entries with established, analysis-dependent or context-dependent status. It does not amount to a complete lexical vowel × coda × tone table.
+- The repository's `ipa_onsets.csv` contains 29 grapheme-to-source-IPA entries with mixed statuses. These are source-backed registry entries, not an independently adjudicated complete lexical onset inventory. The conflict between Green's /s/ and LREC 2020's /tʃ/ treatment of စ remains visible.
+- `ipa_vowels.csv` contains 12 vowel-related entries with established, analysis-dependent or context-dependent status. It does not amount to a complete lexical vowel × coda × tone table.
 - The Unicode vowel-sign and final-marker registries are orthographic inventories. U+103A asat, U+1036 anusvara, U+1038 visarga and kinzi must not be treated as interchangeable phonological codas.
 
 ## 3. Medials and onset interactions
