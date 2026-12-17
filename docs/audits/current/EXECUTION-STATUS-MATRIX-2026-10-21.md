@@ -3909,3 +3909,8 @@ The subsequent documentation-only main checkpoint before this closeout was 071a9
 ## 2026-12-17 matrix update: Burmese Speech Collection catalog scope
 
 MDC_BURMESE_2026 source record now captures the official catalog's 41-hour, 7.21-GB controlled read-speech description, 44.1-kHz/16-bit/mono audio, SNR and clip-duration claims, manually verified transcripts, speaker metadata fields, request-gated/paid access (USD 7,875 listed), and MDC DLA-1.0 restrictions. Actual speaker count, regional profile, lexical balance and phonetic labels remain unspecified. Added a regression assertion. Matrix status remains PARTIAL; no token-level cross-product is inferred from corpus size or transcript metadata.
+
+
+## 2026-12-17 matrix update: VOA Myanmar Voices candidate
+
+Registered freococo/voa_myanmar_voices as a discovery-only audio candidate: card claims ~8,200 h, ~1.48M 20-second chunks, 1,424,257 ASR-derived transcript pairs, 16-kHz mono FLAC, CC0-1.0/public-domain VOA source. Transcripts are v8 ASR output with card-estimated ~9% sentence error; no human speaker IDs/demographics or phonetic labels; shard count description is inconsistent (239 numbered archive names vs 149 stated shards). Item-level provenance and rights still require review. Not usable as speaker-linked gold or a completed cross-product. Regression test added; status remains PARTIAL.
