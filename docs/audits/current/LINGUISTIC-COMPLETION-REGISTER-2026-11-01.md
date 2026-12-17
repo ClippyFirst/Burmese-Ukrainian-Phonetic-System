@@ -3572,3 +3572,10 @@ Added `MED-REPETTI2023-HA-SONORANTS-001` to the existing evidence matrix. The Ph
 - **DONE_VERIFIED:** PR #237 head `671050c5b8df1ced3db19e5e7fe0c9399afa61d7` passed hosted tests (372 + 68 subtests), Pages deployment and optional Epitran raw-output benchmark: runs 49905348078, 49905347922 and 49905347978.
 - **DONE_VERIFIED:** current main after PR #235 merge (`4f87178d781fe57372a85a361fe5819a80a199ba`) passed tests and Pages (49904031870, 49904031810).
 - PR #236 closed as superseded by #237; branch retained. PR #237 remains open for integration review.
+
+
+## 2026-12-17 — Ni (2025) exact onset-F0 extraction
+
+| Task ID | Status | Evidence / completion | Remaining acceptance |
+|---|---|---|---|
+| BURMESE-NI2025-ONSET-F0-NUMERIC-DETAIL-001 | PARTIAL | Exact four β/p pairs, sample scope and source reporting caveats documented; regression assertions added | Exact-head hosted CI confirmation; no general tone/sandhi rule or lexical IPA is supported |
