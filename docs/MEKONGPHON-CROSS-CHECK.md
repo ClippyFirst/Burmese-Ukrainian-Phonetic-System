@@ -8,7 +8,7 @@
 - Pages build [#50148870764 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50148870764); PR deploy job skipped. No production deployment.
 - Python-only `make_consensus_backend` remains caller-configured and diagnostic: exact NFC-normalized IPA consensus from at least two distinct provider families, same-source aliases collapsed, internally conflicting families excluded, unresolved cases abstain with typed candidates/provenance. No default CLI/browser provider configuration and no separately trained Burmese checkpoint.
 - SIGMORPHON 2022 training data remains BLOCKED pending organizer approval. The g2p2 0.3.0 `my` extra is a BLOCKED lead because the exact Myanmar artifact, per-language lineage and underlying data licenses are not verified; it is not counted as independent from Epitran.
-- Source registry: **108 sources / 235 claims** (rows excluding headers). Independent adjudicated Burmese IPA gold remains 0; accuracy NOT_ASSESSED. This is engineering verification, not pronunciation validation or release readiness.
+- Source registry: **111 sources / 241 claims** (rows excluding headers). Independent adjudicated Burmese IPA gold remains 0; accuracy NOT_ASSESSED. This is engineering verification, not pronunciation validation or release readiness.
 
 # Current Burmese cross-check verification — 2026-12-17
 
@@ -20,7 +20,7 @@
 - Pages build [#50147572080 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50147572080); PR deploy job skipped. No production deployment.
 - Python-only `make_consensus_backend` remains caller-configured and diagnostic: exact NFC-normalized IPA consensus from at least two distinct provider families, same-source aliases collapsed, internally conflicting families excluded, and unresolved cases abstain with typed candidates/provenance. No default CLI/browser provider configuration and no separately trained Burmese checkpoint.
 - SIGMORPHON 2022 training data remains BLOCKED pending organizer approval. The g2p2 0.3.0 `my` extra is registered as a BLOCKED lead because the exact Myanmar artifact, per-language lineage and underlying data licenses are not verified; it is not counted as independent from Epitran.
-- Source registry: **108 sources / 235 claims** (rows excluding headers). Independent adjudicated Burmese IPA gold remains 0; accuracy NOT_ASSESSED. This is engineering verification, not pronunciation validation or release readiness.
+- Source registry: **111 sources / 241 claims** (rows excluding headers). Independent adjudicated Burmese IPA gold remains 0; accuracy NOT_ASSESSED. This is engineering verification, not pronunciation validation or release readiness.
 
 ## Final Burmese cross-check verification — 2026-12-17 (supersedes earlier checkpoints)
 
@@ -82,3 +82,10 @@ Reviewed [`kyaw-yethu/burmese-G2P`](https://github.com/kyaw-yethu/burmese-G2P). 
 ## Additional Burmese candidate lead: g2p2 (not cleared for use)
 
 The current search identified `g2p2 0.3.0` and its SEA model group as a possible Myanmar comparator: the package advertises a `my` extra, says model blobs are built from WikiPron/Epitran/LLM data, and claims MIT OR Apache-2.0. The related SEA model-group wheel has no PyPI provenance attestation; per-language model asset, source lineage, underlying dataset licenses and profile are not established. Independence from Epitran is therefore unknown. It is registered as a BLOCKED research lead only; it has not been downloaded, executed, integrated or counted as an independent vote.
+
+
+## Consolidated Burmese evidence matrix — 2026-12-17
+
+- This cross-check branch now includes the source-scoped Burmese research batch previously held in PR #242: 37 unique source-linked rows across 15 dimensions and 23 rime/prosody records, including bounded Mooney (2021) and Ni (2025) evidence. Every matrix row remains `WITHHELD`; this is an evidence/unknowns register, not an empirically complete Cartesian lexicon or runtime tone model.
+- Epitone 0.1.0 source was located at [changelinglab/epitone](https://github.com/changelinglab/epitone), commit `5e424898ddebb3f59a666b7edfb593bc1060ecee`. Static review identifies a rule-based heuristic, no documented scholarly/data lineage, and a declared BREATHY phonation that the current phonation decision function never emits. It is not included as a consensus provider.
+- Combined registry: **111 sources / 241 claims**; independent adjudicated Burmese IPA gold remains 0 and accuracy remains NOT_ASSESSED. The separate SIGMORPHON and g2p2 candidates remain blocked by approval/provenance/licensing constraints. The consensus wrapper is an orchestration API, not a separately trained Burmese MekongPhon checkpoint.
