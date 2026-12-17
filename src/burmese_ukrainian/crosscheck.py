@@ -50,8 +50,8 @@ class CrossCheckEngine:
         verifier_language: str,
         verifier_id: str,
     ) -> None:
-        if language not in {"km", "my"} or verifier_language != language:
-            raise ValueError("verifier language must exactly match the primary language (km or my)")
+        if language != "my" or verifier_language != "my":
+            raise ValueError("Burmese verifier language must be exactly 'my'")
         self.primary_engine = primary_engine
         self.verifier = verifier
         self.language = language
