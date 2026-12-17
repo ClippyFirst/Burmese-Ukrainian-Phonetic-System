@@ -1,3 +1,11 @@
+## MekongPhon Cross-Check implementation checkpoint — 2026-12-17
+
+- Added `src/burmese_ukrainian/crosscheck.py`: primary-first confidence gate with explicit language-match enforcement, uncertainty triggers, provenance-bearing provisional candidates and fail-closed verifier errors. Canonical Burmese IPA/Ukrainian fields are never overwritten.
+- Added regression coverage for confident skip, uncertain invocation, provenance requirements, failure isolation, language mismatch and uncertainty markers.
+- **Burmese MekongPhon model remains BLOCKED.** The Khmer `byumatrixlab/khmer-ipa` checkpoint is not a Burmese model and is not accepted by the Burmese adapter. Existing Google WFST, myG2P, Epitran and Goruut candidates remain separately attributed; no candidate was renamed or promoted.
+- Branch `feat/mekongphon-crosscheck-confidence-gate-2026-12-17`, based on main `634b475dd5882904077148e5c029313820a6b2bd`. Exact-head CI pending. The wrapper is executable infrastructure, not evidence of Burmese MekongPhon model availability.
+- Acceptance blocker: a Burmese-specific immutable model/checkpoint with reviewed license, Yangon/profile scope, provenance and independent evaluation. Independent adjudicated Burmese IPA gold remains 0.
+
 ## Burmese sentence-level phonation evidence continuation — 2026-12-16
 
 - Starting `main`: `0018e9b761298231bb7edf8570211da1a72136b2` (PR #227 merged after successful Python/npm/browser and pinned Google Burmese WFST/OpenFst verification).
