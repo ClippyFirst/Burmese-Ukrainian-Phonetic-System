@@ -1,3 +1,11 @@
+## Final Burmese cross-check verification — 2026-12-17
+
+- Final code SHA before this documentation-only update: 56e2aaa3ba2fbb7f0d371190a909be3318dab0ad.
+- Exact-head tests workflow #50125653491 SUCCESS: 382 Python tests +68 subtests; wheel registry verification, npm build, generated-data drift, npm tests and Chromium browser tests (82) passed.
+- Pages build/deploy workflow #50125653517 was still building the pinned Google Burmese WFST at checkpoint; this is a production build verification, not a MekongPhon model test.
+- Burmese CrossCheckEngine requires an explicit verifier identity and language my; no Burmese MekongPhon checkpoint exists. Actual second-engine status remains BLOCKED. The shared API can accept a future Burmese-specific provider without relabelling current comparators.
+- Independent adjudicated Burmese IPA gold remains 0. No pronunciation accuracy claim is made.
+
 ## 2026-12-17 — Burmese verifier attribution hardening
 
 The generic second-pass adapter now requires explicit `verifier_id` and strict Burmese language matching. No Burmese model was relabelled. Tests #50125248649 passed on `f6f903da7af9164de983195d2c2ee2c7156e13e1` (382 Python tests +68 subtests; 82 browser tests). The actual MekongPhon model remains BLOCKED by missing independently licensed, Burmese-specific model evidence.
