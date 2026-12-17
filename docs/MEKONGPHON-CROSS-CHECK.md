@@ -21,9 +21,9 @@ Reviewed [`kyaw-yethu/burmese-G2P`](https://github.com/kyaw-yethu/burmese-G2P). 
 ### Burmese hybrid consensus implementation — 2026-12-17
 
 - Added `make_consensus_backend` to `burmese_ukrainian.hybrid`, exported from the package API. It wraps the existing provider collector and requires at least two distinct engine families to agree on exact NFC-normalized IPA.
-- Provider-family aliases prevent myG2P dictionary and CRF variants from counting as independent votes. A unique consensus yields a `PARTIAL` provisional candidate with all provider provenance and dissenting outputs; ties, disagreement and insufficient evidence yield `UNRESOLVED`.
+- Provider-family aliases prevent myG2P dictionary and CRF variants from counting as independent votes. If aliases within one family disagree, that whole family is excluded from consensus. A unique consensus yields a `PARTIAL` provisional candidate with all provider provenance and dissenting outputs; ties, disagreement and insufficient evidence yield `UNRESOLVED`.
 - `CrossCheckEngine` now preserves typed unresolved candidates and provenance rather than misreporting a legitimate abstention as a provider failure. Primary IPA and Ukrainian output remain unchanged.
-- Exact-head engineering run on `5289448bc1622c30e6fee82885f4bd0ac1abbd8b`: 386 Python tests +68 subtests, npm build, generated-data drift check, npm tests and 82 Chromium tests passed. This is engineering verification only; independent adjudicated Burmese IPA gold remains 0.
+- Exact-head engineering run on `eb6ebcf0b04457f5db9fc06c801e9ed5a041bf87`: workflow [50137950352 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50137950352), 388 Python tests +68 subtests, npm audit 0 vulnerabilities, wheel verification, npm build, generated-data drift check, npm tests and 82 Chromium tests passed. This is engineering verification only; independent adjudicated Burmese IPA gold remains 0.
 
 ### SIGMORPHON 2022 Burmese G2P training-data candidate — 2026-12-17
 

@@ -20,7 +20,7 @@ The published site has a **browser-side hybrid diagnostic shell**, not a voting 
 1. **Phonetic mode (IPA-first hybrid with explicit completeness states):** the browser parser supplies project segmental IPA candidates; the hybrid orchestrator runs these through the same Ukrainian IPA adapter and also collects narrow Epitran 1.35.3 and local Google Burmese Thrax/OpenFst candidates. A segmental string such as ka may be displayed with a Ukrainian candidate, but both are explicitly PARTIAL/PROVISIONAL until tone/phonation/quantity and a named profile are established. Only a fully scoped project IPA may be labeled canonical. The Google grammar is not established as a specific Yangon speaker profile. Provider outputs retain provenance and are never voted or used as fallback; unresolved structures remain withheld. Google is compiled from pinned source during the GitHub Pages build and served as a same-origin static JSON model; no server API receives user input. The Epitran port is not the full Python/PanPhon stack. The Python package and browser still have separate parsers, but both now consume the same CSV-backed onset/vowel registries and emit the same typed segmental-IPA contract. Shared fixtures exercise the same supported and withheld cases in Python and the built browser. Full parser and phonological parity remains PARTIAL.
 2. **Romanization mode (third-party engine + project adapter):** the browser calls vendored **Mya2Rom 0.4.4** to obtain MLCTS romanization, then applies the project's own MLCTS-to-Ukrainian correspondence table. This is an orthographic route, not IPA and not the phonetic engine. Mya2Rom is distributed under CC BY-SA 4.0; see `vendor/mya2rom/NOTICE.md` and `vendor/mya2rom/License.md`. Its source rime inventory remains evidence-limited.
 
-The separate Python `HybridBurmeseEngine` is still a research wrapper for explicitly injected providers such as myG2P, CRF and CLI backends. myG2P is not bundled because its dictionary is CC BY-NC-SA 4.0. The public browser's two external comparators are Epitran and Google WFST; both remain diagnostic until independent, profile-matched IPA gold supports promotion. Therefore the accurate description is: **project-owned canonical phonetic rules + browser-local Epitran/Google IPA candidates + a separate Mya2Rom/MLCTS romanization route**. This is a hybrid shell, but not a consensus/voting G2P engine.
+The Python `HybridBurmeseEngine` collects explicitly injected providers such as myG2P, CRF, Google WFST, Epitran and command-line backends. Its optional `make_consensus_backend` factory can be passed to `CrossCheckEngine` as a second-pass verifier: it requires exact NFC-normalized IPA agreement from at least two distinct provider families; aliases from the same source (for example myG2P dictionary and CRF) count once, and a family that emits conflicting IPA forms is excluded entirely from consensus. A unique agreement yields only a provisional candidate; ties, disagreement or insufficient providers return `UNRESOLVED` with candidate provenance. This is a Python-only programmatic API, not enabled in the public browser or default CLI. It never promotes canonical IPA or claims pronunciation accuracy. myG2P is not bundled because its dictionary is CC BY-NC-SA 4.0. The public browser's two external comparators remain Epitran and Google WFST, diagnostic until independent, profile-matched IPA gold supports promotion. Therefore the accurate description is: **project-owned canonical phonetic rules + browser-local Epitran/Google IPA candidates + optional Python-only confidence-gated consensus API + a separate Mya2Rom/MLCTS romanization route**.
 
 ## Scope
 
@@ -128,6 +128,7 @@ Implemented:
 - Machine-readable practical rule registry and provenance claims.
 - Executable Ukrainian practical target layer.
 - Whole-IPA sequence adapter with longest-match affricates, contextual /j/ yotation, and tone/length trace.
+- Optional Python Burmese second-pass consensus provider with distinct-family gating and explicit abstention.
 - Ukrainian practical rendering integrated after IPA in the deterministic engine.
 - Comparative Russian-vs-Ukrainian documentation.
 - Serbian/Bulgarian comparator audit.
@@ -173,6 +174,7 @@ Russian practical transcription is documentary evidence for Russian practice. It
 - data/burmese/ukrainian_practical.csv
 - data/burmese/practical_rules.csv
 - data/burmese/source_claims.csv
+- docs/MEKONGPHON-CROSS-CHECK.md — confidence-gated second-pass and provider consensus contract.
 - docs/practical-transcription.md
 - docs/russian-vs-ukrainian.md
 - docs/serbian-bulgarian-comparison.md

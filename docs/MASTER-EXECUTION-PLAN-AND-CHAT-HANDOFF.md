@@ -4317,3 +4317,12 @@ Reviewed [`kyaw-yethu/burmese-G2P`](https://github.com/kyaw-yethu/burmese-G2P). 
 - Registered SIGMORPHON 2022 Burmese data at immutable commit `eb5c6f4772950cf8adf9e803910ea01d9f97dd3f`: 800 train / 100 dev / 100 test-input rows; 841 Shan transfer rows; 0 split overlap. CC BY-SA 3.0; WikiPron/Wiktionary-derived roughly-phonemic IPA; organizer approval required before external-data use. No data copied and no model trained.
 - Official shared-task baseline: Burmese high-data WER 29.00; mixed/low baseline did not train. Not a project benchmark.
 - Acceptance: organizer approval; then a separately licensed/pinned model build, dev-only diagnostics and independent profile-matched adjudication. Gold remains 0; accuracy NOT_ASSESSED.
+
+## 2026-12-17 — Burmese MekongPhon hybrid and G2P source reconciliation
+
+- Branch `feat/mekongphon-crosscheck-confidence-gate-2026-12-17`, PR #241. The programmatic `make_consensus_backend` can be injected into the language-locked, confidence-gated `CrossCheckEngine`.
+- It returns a provisional candidate only on exact NFC-normalized IPA agreement from at least two distinct provider families. Same-source aliases count once; conflicting outputs within one family exclude that family from consensus. Tie/disagreement/insufficient evidence returns `UNRESOLVED` with all candidate provenance. Primary IPA and Ukrainian output are never overwritten.
+- This is a Python-only diagnostic API; no default provider configuration, CLI command or browser integration was added. It is not a separately trained Burmese model/checkpoint.
+- SIGMORPHON 2022 Burmese target data is registered at pinned commit `eb5c6f4772950cf8adf9e803910ea01d9f97dd3f`: 800 train, 100 dev, 100 test inputs without IPA labels, 841 Shan transfer rows, zero split overlap; CC BY-SA 3.0; Wiktionary/WikiPron-derived; organizer approval required before external-data use. No data copied or model trained.
+- Exact-head CI [50137950352 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50137950352): 388 Python tests +68 subtests; wheel verification; npm audit found 0 vulnerabilities; npm build, generated-data check, npm tests and 82 Chromium tests passed. This proves engineering behavior only. Independent IPA gold = 0; accuracy NOT_ASSESSED.
+- Remaining blockers: organizer approval for SIGMORPHON data use; trained model with immutable revision/license/provenance; default/CLI wiring if desired; independent profile-matched adjudicated IPA gold. No merge, production deployment or release performed.

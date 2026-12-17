@@ -270,3 +270,10 @@ PR #144 merged as `690266b72979df2758e89992e635b2e39ad95196`. Source registry no
 - No Burmese-specific trained MekongPhon checkpoint exists. The hybrid is a caller-configured diagnostic API, not an end-user CLI/default runtime path.
 - SIGMORPHON 2022 Burmese data candidate registered with immutable source commit, exact split counts and CC BY-SA 3.0 terms. It is Wiktionary/WikiPron-derived, not independent IPA gold. External data use requires organizer discussion/approval; no model training or data redistribution occurred.
 - Independent adjudicated Burmese IPA gold remains 0; phonological cross-product remains PARTIAL; accuracy is NOT_ASSESSED.
+
+## 2026-12-17 — Burmese hybrid consensus implementation and SIGMORPHON candidate
+
+- Python-only consensus API is implemented and tested: distinct provider-family exact IPA consensus, aliases collapsed, conflicting aliases within one family excluded, and UNRESOLVED abstention with provenance. Canonical primary IPA/Ukrainian outputs remain unchanged.
+- The browser runtime and default CLI are unchanged; no default providers are configured. This is not a trained Burmese model or validated pronunciation system.
+- SIGMORPHON 2022 data candidate registered with pinned commit and exact split audit. License CC BY-SA 3.0; data is Wiktionary/WikiPron-derived; organizer approval is required before use. No training/data redistribution performed.
+- Exact-head CI [50137950352 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50137950352): 388 Python +68 subtests, 0 high-severity npm vulnerabilities, wheel/build/generated-data/Node/browser checks passed; Chromium 82 passed. No IPA accuracy score; independent gold 0.
