@@ -3581,3 +3581,8 @@ The Ni (2025) bidirectional onset-F0 evidence is already represented in parallel
 | BURMESE-MDC-SCALE-001 | PARTIAL candidate / access BLOCKED | MDC catalogue reports 41 hours of native Burmese read speech, 7.21 GB WAV/TSV, manually verified transcripts and gender/age balance; no speaker count, dialect, lexical distribution or phonological/prosodic labels. | Authorized acquisition and DLA review; inspect sample distribution and annotate speaker×item×onset×medial×rime×tone/phonation×prosody. No current matrix cell is filled. |
 
 | BURMESE-VERIFICATION-20261217 | DONE_VERIFIED (engineering checks only) | Exact evidence head `d08b6ff56dff9063fef55c671bef503cf0cb97c4`: 376 Python tests + 68 subtests, 67 Node tests, 82 Chromium tests; raw-output/CRF/Google-FST checks and production build succeeded; Pages deploy skipped. | Research status remains PARTIAL: obtain authorized speaker-linked token data and annotate the full medial×onset×rime×tone/phonation×prosody cross-product. MDC candidate remains access-gated and insufficiently annotated. |
+
+
+## 2026-12-17 completion register: Burmese MDC catalog verification
+
+MDC_BURMESE_2026 metadata refined from the official catalog: approximately 41 h, 7.21 GB, 44.1-kHz/16-bit/mono WAV, controlled recording sessions, manually reviewed audio/transcript pairs, 8–18 s clips, and speaker_id plus age/gender/theme/domain/sub_theme/sentence_ID fields. The record does not disclose the actual speaker count, dialect mix or phonetic labels. Catalog access is request-gated and lists USD 7,875; no request or purchase was made. MDC DLA-1.0 restrictions recorded; added source-scope regression test. Burmese full cross-product remains PARTIAL.
