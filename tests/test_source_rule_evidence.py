@@ -816,3 +816,31 @@ def test_duan_2025_full_text_scope_is_consistent_and_eight_tone_account_stays_co
     assert analyses["eight_tone_double_register"]["status"] == "analysis_dependent"
     assert analyses["eight_tone_double_register"]["source_id"] == "DUAN2025"
     assert analyses["four_way_traditional"]["source_id"] != analyses["eight_tone_double_register"]["source_id"]
+
+
+def test_mozilla_burmese_collection_source_record_captures_actual_audio_and_access_scope():
+    sources = {row["source_id"]: row for row in _rows(DATA / "sources.csv")}
+    source = sources["MDC_BURMESE_2026"]
+    assert "41 hours" in source["scope"]
+    assert "44.1 kHz, 16-bit, mono" in source["scope"]
+    assert "speaker_id" in source["scope"]
+    assert "verified transcripts" in source["scope"]
+    assert "USD 7,875" in source["scope"]
+    assert "MDC DLA-1.0" in source["scope"]
+    assert "Speaker count, regional variety/dialect" in source["scope"]
+    # Catalog claims do not establish phonetic labels or the full
+    # medial × onset × rime × tone/phonation × prosody cross-product.
+    assert "phonological/prosodic annotation remain unspecified" in source["scope"]
+
+
+def test_voa_myanmar_voices_is_labeled_as_noisy_unverified_discovery_audio():
+    sources = {row["source_id"]: row for row in _rows(DATA / "sources.csv")}
+    source = sources["VOA_MYANMAR_VOICES_2026"]
+    assert "8,200 hours" in source["scope"]
+    assert "1.48 million chunks" in source["scope"]
+    assert "1,424,257 (key, text) pairs" in source["scope"]
+    assert "myanmar_asr v8 model" in source["scope"]
+    assert "about 9%" in source["scope"]
+    assert "No human speaker IDs" in source["scope"]
+    assert "internally inconsistent" in source["scope"]
+    assert "not a gold transcript or speaker-linked phonological corpus" in source["scope"]
