@@ -3904,3 +3904,16 @@ The subsequent documentation-only main checkpoint before this closeout was 071a9
 - Exact PR-head CI for PR #197: 330 Python tests + 68 subtests, 54 Node tests and 78 built Chromium tests; CRF, Google WFST raw-output and build checks SUCCESS. PR #198 exact head: 332 Python tests + 68 subtests, 54 Node tests and 79 built Chromium tests; CRF, raw-output and Google WFST jobs SUCCESS.
 - **DONE_VERIFIED (main post-merge):** commit `0fe1789c3c84ca7f0ec80c3f09f3d32b9785ed06`. Quality run [44944085979](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System-/actions/runs/44944085979) SUCCESS — 332 Python tests + 68 subtests and 54 Node tests; build/deploy run [44944066807](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System-/actions/runs/44944066807) SUCCESS — pinned Google Burmese WFST build, symbol-table and browser-alphabet checks, upstream CLI parity, 79 built Chromium tests, Pages deployment and deployed HTML/JS/CSS/WFST asset smoke; raw-output and CRF run [44944066775](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System-/actions/runs/44944066775) SUCCESS. Public beta: https://clippyfirst.github.io/Burmese-Ukrainian-Phonetic-System-/.
 - Independent Yangon-profile gold remains 0; accuracy remains NOT_ASSESSED. Burmese B inventory remains four source-traceable segmental examples.
+
+## 2026-12-17 — Burmese source matrix and corpus-candidate reconciliation
+
+- Added 37-row /15-dimension source-scoped matrix, source-linked quantitative snapshot, Ni (2025) result note and regression coverage.
+- Rime/prosody ledger is 23 rows. Mooney (2021) is single-speaker Yangon evidence; Ni (2025) is four-speaker Yangon-origin onset-F0 evidence. Both are withheld from runtime.
+- MDC Burmese Speech Collection is request/purchase gated and lacks public speaker count, dialect and phonetic labels; VOA Myanmar Voices contains ASR-derived transcripts without human speaker/dialect labels and has inconsistent shard metadata. Both remain discovery candidates only.
+- No raw audio acquired, no training data vendored, no IPA gold created, no runtime rule promoted. Empirical full cross-product remains PARTIAL/BLOCKED.
+
+## 2026-12-17 — consolidated Burmese evidence branch verification
+
+- Exact head `d1fcf7916e02259f16c13fba9fbda2eb163ac2f8`: 390 Python tests +68 subtests, wheel verification, npm audit 0 vulnerabilities, build, generated-data drift, npm tests and 82 Chromium passed (PR run #50157390874 SUCCESS; push #50157377826 SUCCESS).
+- Optional Google WFST/CRF/Epitran diagnostics #50157390945 SUCCESS: Google 6/6 structural outputs, 0 errors, gold 0, accuracy null; CRF 100 outputs, 84 source-concordant, gold 0, accuracy null, possible training overlap; Epitran raw-output capture passed. Not accuracy evidence.
+- Pages PR build pending; no deploy.
