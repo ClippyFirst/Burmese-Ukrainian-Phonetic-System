@@ -20,7 +20,7 @@ def test_rime_prosody_evidence_is_schema_shaped_linked_and_withheld():
     evidence = rows(DATA / "rime_prosody_evidence.csv")
     schema = json.loads((ROOT / "schemas" / "rime_prosody_evidence.schema.json").read_text(encoding="utf-8"))
 
-    assert len(evidence) == 21
+    assert len(evidence) == 22
     assert len({row["evidence_id"] for row in evidence}) == len(evidence)
     for row in evidence:
         jsonschema.validate(row, schema)
@@ -145,3 +145,20 @@ def test_mdc_burmese_corpus_is_a_blocked_candidate_not_phonological_coverage():
     assert "not annotated" in candidate["vowel_class"]
     assert "not annotated" in candidate["coda_class"]
     assert "Do not populate" in candidate["implementation_consequence"]
+
+
+def test_duan2025_eight_tone_analysis_remains_separate_and_mixed_regional():
+    sources = {row["source_id"] for row in rows(DATA / "sources.csv")}
+    claims = {row["claim_id"] for row in rows(DATA / "source_claims.csv")}
+    evidence = {row["evidence_id"]: row for row in rows(DATA / "rime_prosody_evidence.csv")}
+    row = evidence["DUAN2025-DOUBLE-REGISTER-001"]
+
+    assert "DUAN2025" in sources
+    assert row["source_id"] == "DUAN2025"
+    assert row["claim_id"] in claims
+    assert "four modal-voiced" in row["reported_realization"]
+    assert "four breathy-voiced" in row["reported_realization"]
+    assert "two Yangon, two Taunggyi, one Mandalay" in row["profile_scope"]
+    assert "694 valid word tokens" in row["profile_scope"]
+    assert row["runtime_status"] == "WITHHELD"
+    assert "not project consensus" in row["notes"]
