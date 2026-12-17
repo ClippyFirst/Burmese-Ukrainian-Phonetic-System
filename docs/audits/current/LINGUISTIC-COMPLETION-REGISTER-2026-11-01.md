@@ -3681,3 +3681,19 @@ Reviewed [`kyaw-yethu/burmese-G2P`](https://github.com/kyaw-yethu/burmese-G2P). 
 | BURMESE-EPITONE-G2P-001 | PARTIAL (source inspected; comparator validation BLOCKED) | PyPI 0.1.0 MIT/Alpha; no release provenance. GitHub source inspected at `5e424898ddebb3f59a666b7edfb593bc1060ecee`; Burmese modules are heuristic, cite only Wikipedia, and the breathy enum is not emitted by the phonation decision function. PyPI artifact not matched to Git source; no execution or independent gold. | Verify exact PyPI artifact/source identity; establish scholarly rule/data lineage and dialect profile; execute reproducibly and compare against independent profile-matched held-out IPA gold. Until then do not integrate or count as an independent consensus provider. |
 
 | BURMESE-RESEARCH-REGISTRY-VERIFICATION-20261217 | DONE_VERIFIED (engineering checks only) | Consolidated head `d1fcf7916e02259f16c13fba9fbda2eb163ac2f8`; PR tests #50157390874 and push tests #50157377826 SUCCESS: 390 Python +68 subtests, wheel, npm audit 0 vulnerabilities, build/generated-data/Node and 82 Chromium checks. Optional diagnostics #50157390945 SUCCESS. | Evidence registration only. All 37 matrix rows and 23 rime/prosody records remain WITHHELD; independent adjudicated IPA gold = 0; accuracy NOT_ASSESSED. Pages PR build pending; no production deployment. |
+
+
+## Consolidated merge verification — 2026-12-17
+
+| Task | Status | Evidence / acceptance boundary |
+|---|---|---|
+| Burmese source registry and claim registry reconciliation | DONE_VERIFIED | Main commit `c7ac705d2db2ad01db0d51e41a2cd07b512351f2`; 111 unique sources and 241 unique claims; duplicate IDs = 0. |
+| Source-linked phonological matrix documentation | DONE_VERIFIED | 37 rows × 15 dimensions, all `WITHHELD`; 23 rime × prosody records. This verifies the documented evidence inventory, not a complete empirical Cartesian dataset. |
+| Confidence-gated Burmese Cross-Check API | DONE_VERIFIED | Merged with provider-family consensus and unresolved disagreement handling. API only; no separately trained model or default CLI/browser integration. |
+| Main test/build gates | DONE_VERIFIED | Post-merge run 50170136293: 410 Python + 68 subtests, 82 Chromium, wheel, npm audit 0, npm build/tests and generated-data freshness all passed. |
+| Pages / production deployment | PARTIAL | PR Pages artifact build 50169227593 passed on identical tree; main push deployment 50170136285 was still running at handoff synchronization. |
+| Independent Burmese IPA gold | BLOCKED | 0 adjudicated IPA records; requires authorized audio, speaker/profile metadata and independent phonetic adjudication. Acceptance: held-out gold with source and annotator provenance. |
+| SIGMORPHON 2022 training data | BLOCKED | External-use approval from organizers is not yet recorded. Acceptance: written approval and a license/attribution record before model training or redistribution. |
+| Burmese MekongPhon trained checkpoint | TODO / BLOCKED | No separately trained, provenance-cleared checkpoint exists. Acceptance: authorized corpus, reproducible training recipe, model/data license, and independent held-out IPA evaluation. |
+| Epitone comparator | PARTIAL | Public code inspected; PyPI artifact/source identity, rule lineage and independent accuracy remain unverified. Not integrated or counted as an independent vote. |
+| Full empirical phonological cross-product | TODO / EVIDENCE-LIMITED | Current 37 × 15 inventory documents source coverage and withheld cells; complete medial × onset × rime × tone/phonation × prosody evidence is not established. |

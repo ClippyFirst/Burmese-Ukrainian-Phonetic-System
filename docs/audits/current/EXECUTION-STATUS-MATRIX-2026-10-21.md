@@ -3917,3 +3917,14 @@ The subsequent documentation-only main checkpoint before this closeout was 071a9
 - Exact head `d1fcf7916e02259f16c13fba9fbda2eb163ac2f8`: 390 Python tests +68 subtests, wheel verification, npm audit 0 vulnerabilities, build, generated-data drift, npm tests and 82 Chromium passed (PR run #50157390874 SUCCESS; push #50157377826 SUCCESS).
 - Optional Google WFST/CRF/Epitran diagnostics #50157390945 SUCCESS: Google 6/6 structural outputs, 0 errors, gold 0, accuracy null; CRF 100 outputs, 84 source-concordant, gold 0, accuracy null, possible training overlap; Epitran raw-output capture passed. Not accuracy evidence.
 - Pages PR build pending; no deploy.
+
+
+## 2026-12-17 Burmese consolidation closeout
+
+- `DONE_VERIFIED`: PR #241 merged to main as `c7ac705d2db2ad01db0d51e41a2cd07b512351f2`; all PR #242 research files were ported before PR #242 was closed as superseded. Registry counts: 111 sources, 241 claims; unique identifiers verified.
+- `DONE_VERIFIED`: matrix inventory 37 × 15 and 23 rime/prosody records. All 37 matrix rows remain `WITHHELD`.
+- `DONE_VERIFIED`: post-merge main tests run 50170136293 passed (410 Python + 68 subtests, 82 Chromium, build, generated-data, npm and audit checks; 0 npm vulnerabilities).
+- `DONE_VERIFIED`: PR Pages build 50169227593 passed on the identical Git tree; main push deployment run 50170136285 remained in progress at handoff synchronization.
+- `PARTIAL`: Cross-Check is a callable programmatic API, not a separately trained Burmese model and not integrated into the default CLI/browser path.
+- `BLOCKED`: independent IPA gold remains 0; SIGMORPHON approval, G2P2 provenance/rights, separate MekongPhon training and profile-matched evaluation remain open.
+- `PARTIAL`: Epitone source inspected, but exact release/source identity, rule lineage and accuracy are not verified; do not integrate or count as an independent vote.
