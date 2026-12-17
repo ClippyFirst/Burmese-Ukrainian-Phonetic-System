@@ -79,3 +79,14 @@ def test_matrix_keeps_orthographic_medial_inventory_separate_from_phonological_v
         assert matrix[key]["dimension"] == "medial"
         assert matrix[key]["runtime_status"] == "WITHHELD"
     assert matrix["MEDIAL-MULTIPLE"]["coverage_status"] == "ORTHOGRAPHIC_ONLY"
+
+
+def test_segmental_registry_counts_match_the_consolidated_matrix():
+    onsets = rows(DATA / "ipa_onsets.csv")
+    vowels = rows(DATA / "ipa_vowels.csv")
+    matrix = {row["matrix_id"]: row for row in rows(DATA / "full_phonological_evidence_matrix.csv")}
+
+    assert len(onsets) == 29
+    assert "29 onset correspondences" in matrix["SEGMENTAL-ONSET-REGISTER"]["established_finding"]
+    assert len(vowels) == 12
+    assert "12 vowel-related entries" in matrix["SEGMENTAL-VOWEL-REGISTER"]["established_finding"]
