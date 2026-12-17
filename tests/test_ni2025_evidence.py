@@ -33,6 +33,6 @@ def test_ni2025_onset_f0_evidence_is_registered_and_withheld():
     assert row["runtime_status"] == "WITHHELD"
     assert "/b–p/ β=2.46 p=.036" in row["reported_realization"]
     assert "/d–t/ β=1.88 p=.108" in row["reported_realization"]
-    assert "four native Burmese–English bilinguals" in row["profile_scope"]
-    assert "not a general" in row["implementation_consequence"].lower()
+    assert "four native Burmese–English bilinguals" in row["profile_scope"].lower()
+    assert "general sandhi rule" in row["implementation_consequence"].lower()
     assert "confusion matrices" in row["notes"]
