@@ -1367,4 +1367,4 @@ Task ledger: engineering/build/deployment = DONE_VERIFIED; repository-owned code
 - Machine-readable matrix: `data/burmese/full_phonological_evidence_matrix.csv`, 37 source-linked rows across 15 dimensions.
 - Bounded evidence consolidation: `DONE_VERIFIED`; full empirical lexical cross-product: `BLOCKED` by the explicit absence of audio/token access and independent annotators in the user's current scope.
 - All new matrix records remain withheld from runtime. Green's four-way analysis and Duan & Zhu's eight-category proposal remain separate; no IPA, tone rule, Ukrainian mapping or accuracy score is inferred.
-- PR #239 remains an open draft; no merge, release or deployment.
+- PR #239 remains an open draft stacked on PR #238; reconcile the base PR with current `main` before considering merge. No merge, release or deployment.
