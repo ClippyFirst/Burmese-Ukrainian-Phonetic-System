@@ -81,3 +81,8 @@ BURMESE-GOLD-PILOT-001 — DEFERRED for beta / BLOCKED for expert-validated clai
 - **DEFERRED for beta:** expert IPA gold pilot issue #85. It is required before expert-validated linguistic claims, not for the explicitly scoped public beta.
 
 The engineering beta is verified. The repository is not linguistically release-ready. No GitHub Release/tag was published; owner authorization remains required for any formal release publication.
+
+
+## Exact-main release-gate verification — 2026-12-18
+
+Current main `c9657886bc0921747d55815915f8d1695b0ccc06`: Tests [50174476234](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50174476234) SUCCESS (410 Python + 68 subtests, 82 Chromium, wheel verification, generated-data freshness, npm audit 0 vulnerabilities); Pages/deploy [50174476128](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50174476128) SUCCESS, including deployed-site/runtime smoke. Public beta engineering is verified. Linguistic accuracy remains unassessed (gold=0); manual accessibility remains human TODO; no WCAG claim. No GitHub Release or tag was created.

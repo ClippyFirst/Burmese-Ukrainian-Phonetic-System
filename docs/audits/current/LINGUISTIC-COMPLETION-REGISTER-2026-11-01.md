@@ -3710,3 +3710,15 @@ Reviewed [`kyaw-yethu/burmese-G2P`](https://github.com/kyaw-yethu/burmese-G2P). 
 - **BLOCKED:** SIGMORPHON 2022 external-data approval; G2P2 per-language artifact lineage and data rights; separate Burmese MekongPhon checkpoint with licensed training corpus; independent profile-matched held-out evaluation.
 - **PARTIAL:** Epitone 0.1.0 public source inspected; no artifact-to-source identity, reliable rule/data lineage or independent accuracy evidence. Not integrated or counted as an independent vote.
 - **No open PRs.** Historical divergent branches were inspected and preserved. Current main already contains the numeric-spellout and provisional medial code from older feature branches; no duplicate port is required.
+
+
+## Exact-main CI and production deployment closeout — 2026-12-18
+
+**Verified commit:** `c9657886bc0921747d55815915f8d1695b0ccc06` (main).
+
+- **DONE_VERIFIED — required tests:** [workflow 50174476234](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50174476234) completed SUCCESS on this exact commit. Job logs confirm 410 Python tests + 68 subtests passed; editable install and wheel build/registry verification passed; npm audit found 0 vulnerabilities; generated web data freshness passed; npm tests passed; 82 built-site Chromium/Playwright tests passed.
+- **DONE_VERIFIED — Pages build and deployment:** [workflow 50174476128](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50174476128) completed SUCCESS on this exact commit. Pinned Google Burmese WFST/OpenFst build, IPA symbol-table invariants, browser input-alphabet parity, static browser model export, upstream `thrax_g2p` parity, npm build/tests, Chromium built-site tests, Pages artifact upload, deployment, and deployed-site/runtime-assets smoke test all passed.
+- **No open PRs** at the latest repository inventory; no GitHub Release or tag was published.
+- **Human accessibility remains TODO:** issue #173 remains open. Automated assertions do not constitute human screen-reader, physical mobile, full contrast sampling, or 200/400% zoom review. No WCAG conformance claim.
+- **Linguistic research remains PARTIAL/DEFERRED/BLOCKED as registered:** Burmese evidence matrix 37 × 15, all rows WITHHELD; adjudicated IPA gold 0; accuracy NOT_ASSESSED. Issue #85 remains open; expert gold pilot deferred for public beta, required before expert-validated claims. No inference or synthetic labels added.
+- **Readiness:** public beta engineering/deployment gates are DONE_VERIFIED on exact current main. Not linguistically release-ready or accuracy-validated.

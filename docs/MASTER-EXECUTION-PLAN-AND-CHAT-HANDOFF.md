@@ -4448,3 +4448,15 @@ Reviewed [`kyaw-yethu/burmese-G2P`](https://github.com/kyaw-yethu/burmese-G2P). 
 - **Open human gates:** issue [#173](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/issues/173) remains TODO for manual keyboard/screen-reader/zoom/contrast/mobile QA; automation and Pages smoke do not substitute for human assistive-technology evidence. Issue [#85](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/issues/85) remains open for future expert IPA gold validation; the owner explicitly deferred expert gold for the public-beta milestone. Gold remains 0 and linguistic accuracy remains NOT_ASSESSED.
 - **Research limits:** the 37 × 15 evidence inventory remains entirely WITHHELD; the Cross-Check is an optional API, not a separately trained Burmese MekongPhon checkpoint and not enabled in the default CLI/browser path. Epitone remains unintegrated and unscored. SIGMORPHON approval, G2P2 provenance/rights, licensed model training and profile-matched adjudicated evaluation remain blocked or deferred as previously recorded.
 - **Readiness:** public beta engineering and Pages deployment gates are DONE_VERIFIED. The repository is not linguistically release-ready and makes no measured Burmese pronunciation-accuracy or WCAG-conformance claim.
+
+
+## Exact-main CI and production deployment closeout — 2026-12-18
+
+**Verified commit:** `c9657886bc0921747d55815915f8d1695b0ccc06` (main).
+
+- **DONE_VERIFIED — required tests:** [workflow 50174476234](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50174476234) completed SUCCESS on this exact commit. Job logs confirm 410 Python tests + 68 subtests passed; editable install and wheel build/registry verification passed; npm audit found 0 vulnerabilities; generated web data freshness passed; npm tests passed; 82 built-site Chromium/Playwright tests passed.
+- **DONE_VERIFIED — Pages build and deployment:** [workflow 50174476128](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50174476128) completed SUCCESS on this exact commit. Pinned Google Burmese WFST/OpenFst build, IPA symbol-table invariants, browser input-alphabet parity, static browser model export, upstream `thrax_g2p` parity, npm build/tests, Chromium built-site tests, Pages artifact upload, deployment, and deployed-site/runtime-assets smoke test all passed.
+- **No open PRs** at the latest repository inventory; no GitHub Release or tag was published.
+- **Human accessibility remains TODO:** issue #173 remains open. Automated assertions do not constitute human screen-reader, physical mobile, full contrast sampling, or 200/400% zoom review. No WCAG conformance claim.
+- **Linguistic research remains PARTIAL/DEFERRED/BLOCKED as registered:** Burmese evidence matrix 37 × 15, all rows WITHHELD; adjudicated IPA gold 0; accuracy NOT_ASSESSED. Issue #85 remains open; expert gold pilot deferred for public beta, required before expert-validated claims. No inference or synthetic labels added.
+- **Readiness:** public beta engineering/deployment gates are DONE_VERIFIED on exact current main. Not linguistically release-ready or accuracy-validated.

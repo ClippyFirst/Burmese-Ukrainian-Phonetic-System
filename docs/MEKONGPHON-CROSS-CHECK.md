@@ -103,3 +103,15 @@ Main 40f8a75ec2fb4e400f3946d94701c4ca0b42d719 supersedes earlier status text in 
 Exact-main tests [50170646291](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50170646291) and Pages deployment [50170646234](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50170646234) both completed SUCCESS. Pages build and deploy succeeded, including the deployed-site/runtime-assets smoke test.
 
 The Cross-Check remains a programmatic confidence-gated API, not a trained Burmese MekongPhon checkpoint or default CLI/browser service. Numeric spellout and provisional medial analyses already exist on main. The evidence matrix remains 37 × 15 with every row WITHHELD; no phonological rules are inferred from those withheld cells. Independent adjudicated IPA gold=0; accuracy NOT_ASSESSED. Issue #85 is deferred for the public-beta milestone pending specialist recruitment, rights and blind adjudication. Issue #173 still requires manual accessibility evidence. No WCAG conformance claim is made.
+
+
+## Exact-main CI and production deployment closeout — 2026-12-18
+
+**Verified commit:** `c9657886bc0921747d55815915f8d1695b0ccc06` (main).
+
+- **DONE_VERIFIED — required tests:** [workflow 50174476234](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50174476234) completed SUCCESS on this exact commit. Job logs confirm 410 Python tests + 68 subtests passed; editable install and wheel build/registry verification passed; npm audit found 0 vulnerabilities; generated web data freshness passed; npm tests passed; 82 built-site Chromium/Playwright tests passed.
+- **DONE_VERIFIED — Pages build and deployment:** [workflow 50174476128](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50174476128) completed SUCCESS on this exact commit. Pinned Google Burmese WFST/OpenFst build, IPA symbol-table invariants, browser input-alphabet parity, static browser model export, upstream `thrax_g2p` parity, npm build/tests, Chromium built-site tests, Pages artifact upload, deployment, and deployed-site/runtime-assets smoke test all passed.
+- **No open PRs** at the latest repository inventory; no GitHub Release or tag was published.
+- **Human accessibility remains TODO:** issue #173 remains open. Automated assertions do not constitute human screen-reader, physical mobile, full contrast sampling, or 200/400% zoom review. No WCAG conformance claim.
+- **Linguistic research remains PARTIAL/DEFERRED/BLOCKED as registered:** Burmese evidence matrix 37 × 15, all rows WITHHELD; adjudicated IPA gold 0; accuracy NOT_ASSESSED. Issue #85 remains open; expert gold pilot deferred for public beta, required before expert-validated claims. No inference or synthetic labels added.
+- **Readiness:** public beta engineering/deployment gates are DONE_VERIFIED on exact current main. Not linguistically release-ready or accuracy-validated.

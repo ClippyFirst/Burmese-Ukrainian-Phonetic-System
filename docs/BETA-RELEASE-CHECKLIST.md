@@ -70,3 +70,8 @@ The earlier checklist snapshots above are historical. The current mainline engin
 - **DEFERRED for beta — expert IPA gold:** issue #85 remains open by explicit owner decision. Gold=0 and accuracy=NOT_ASSESSED; not a beta blocker.
 
 No GitHub Release or release tag was created. This remains a public research beta, not an expert-validated linguistic release.
+
+
+## Exact-main public beta deployment verification — 2026-12-18
+
+Current main commit `c9657886bc0921747d55815915f8d1695b0ccc06` has both exact-head workflows complete SUCCESS: Tests [50174476234](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50174476234) (410 Python + 68 subtests, 82 Chromium, wheel verification, generated-data freshness, npm audit 0 vulnerabilities) and Pages [50174476128](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50174476128) (pinned Google WFST/OpenFst, IPA symbol-table/browser parity, Thrax parity, build, browser suite, Pages deploy and deployed-site smoke). The beta engineering/deployment gate is DONE_VERIFIED on this exact commit. Issue #173 manual accessibility remains TODO; no WCAG conformance claim. Issue #85 expert IPA gold remains DEFERRED for beta; gold=0, accuracy=NOT_ASSESSED. No formal GitHub Release/tag was published.
