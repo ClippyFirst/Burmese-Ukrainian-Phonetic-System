@@ -3565,3 +3565,13 @@ Added `MED-REPETTI2023-HA-SONORANTS-001` to the existing evidence matrix. The Ph
 - **DONE_VERIFIED (bounded evidence registration):** exact PR head `93e366057473412f2730a3aa5a225bf31aba4993` passed hosted tests [49920673415 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49920673415): 372 Python tests + 68 subtests, 67 Node tests, build and generated-data drift checks, and 82 Chromium browser tests. Exact-head Pages workflow [49920673223 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49920673223); PR-event deployment was not performed. The linguistic matrix itself remains PARTIAL.
 - **WITHHELD:** no formant-derived vowel value, lexical IPA, Ukrainian mapping, runtime tone rule or complete four-way/eight-category reconciliation is derived. One speaker, missing complete word list/token counts, no raw audio and no complete coda × tone × context cross-tabulation remain limitations.
 - **Overall Burmese matrix:** PARTIAL/TODO; full medial × onset × rime × tone/phonation × prosody cross-product remains unfilled. The four-category and eight-category analyses remain separate.
+
+
+## 2026-12-17 — Ni (2025) bounded Yangon-origin onset/F0 evidence
+
+| Workstream | Status | Evidence / acceptance criterion |
+|---|---|---|
+| BUR-NI25-ONSET-F0-REGISTRY-001 | DONE_VERIFIED after exact-head CI | Existing NI2025 source and claim are linked to a schema-conformant CSV evidence row and regression assertions. |
+| BUR-NI25-ONSET-F0-GENERALIZATION-001 | PARTIAL / EVIDENCE-LIMITED | Only four Yangon-origin bilingual speakers, fixed /ʔə/ + open /a/, four onset pairs and H/L in one carrier sentence. Acceptance requires broader lexical items, other rhyme/coda/medial environments, tone categories, token-level data and independently replicated speakers. |
+
+No tone-to-IPA, onset-to-F0 runtime rule or Ukrainian mapping is authorized.

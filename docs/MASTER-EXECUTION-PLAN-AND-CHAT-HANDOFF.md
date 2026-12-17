@@ -4282,3 +4282,10 @@ This section supersedes the earlier closeout sentence saying that no runtime cod
 - **Boundary:** single speaker, partial stimulus coverage and no complete coda × tone × phrase-context cross-tabulation. Evidence remains WITHHELD for runtime; no IPA, Ukrainian output, full four-tone model or eight-category mapping is inferred.
 - **Verification:** PR [#238](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/pull/238), exact head `93e366057473412f2730a3aa5a225bf31aba4993`, hosted tests [49920673415 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49920673415): 372 Python tests + 68 subtests, 67 Node tests, build/generated-data checks and 82 Chromium browser tests. Exact-head Pages workflow [49920673223 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49920673223); this pull_request event verified the Pages build workflow but did not deploy the site. PR remains open in Draft; no merge performed.
 - Burmese full medial × onset × rime × tone/phonation × prosody remains PARTIAL/TODO. Four traditional categories and the eight-category proposal remain separate.
+
+
+## Ni (2025) bounded onset-voicing evidence — 2026-12-17
+
+- Added evidence row NI25-ONSET-VOICING-F0-001, linked to existing source NI2025 and claim CLM-NI25-ONSET-F0-001.
+- The row captures the four Yangon-origin speakers, fixed /ʔə/ + open /a/ targets, four voiced–voiceless obstruent pairs, H/L only, carrier-sentence repetition design, pair-specific F0 coefficients and the 61.7%/47.2% classification contrast.
+- This is an onset perturbation slice, not a medial/rhyme/tone/prosody cross-product. No item list or token-level measurements are available. runtime_status=WITHHELD; no IPA or Ukrainian rule follows.

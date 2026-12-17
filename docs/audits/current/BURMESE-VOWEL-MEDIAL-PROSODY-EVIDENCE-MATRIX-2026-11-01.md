@@ -343,3 +343,13 @@ The existing source MOONEY2021 is now linked to claim CLM-MOONEY2021-YANGON-RHYM
 This is a useful bounded slice of tone × syllable type × phrase context, not a complete medial × onset × rime × tone/phonation × prosody cross-product. Preserve the source's four traditional labels; it does not adjudicate the separate eight-category yin/yang analysis. runtime_status=WITHHELD; no surface IPA, runtime rule or Ukrainian mapping is derived.
 
 **Engineering verification:** PR #238 exact head `93e366057473412f2730a3aa5a225bf31aba4993` passed hosted Python/Node/build/generated-data/Chromium checks in run [49920673415](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49920673415): 372 Python tests + 68 subtests, 67 Node tests, 82 browser tests. Exact-head Pages workflow [49920673223](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49920673223) also succeeded; no PR-event deployment was performed. This verifies the registry and regression, not the linguistic completeness of the matrix.
+
+
+## Ni (2025) — Yangon-origin onset-voicing/F0 perturbation — 2026-12-17
+
+The existing source NI2025 and claim CLM-NI25-ONSET-F0-001 are now represented by evidence row NI25-ONSET-VOICING-F0-001.
+
+- **Design:** four native Burmese–English bilingual speakers originally from Yangon (two women, two men; ages 30–40); fixed minor /ʔə/ + open major /a/; four onset pairs /p–b/, /t–d/, /k–g/, /s–z/; only High and Low tones; three repetitions in one carrier sentence.
+- **F0 result:** voiceless onsets were associated with higher F0. Reported pair contrasts: /b/–/p/ β=2.46 (p=.036), /g/–/k/ β=2.98 (p=.011), /s/–/z/ β=3.84 (p=.001), /d/–/t/ β=1.88 (p=.108; not significant). Minor-syllable F0 classified upcoming onset voicing at 61.7%, while following H/L tone classification was 47.2%.
+- **Boundary:** no complete lexical item list, target count or token-level data; no medial manipulation, coda, other major vowel, Creaky/Checked tone, spontaneous speech or complete Yangon dialect survey. Remote Zoom recordings and four-speaker bilingual sample limit generalization.
+- **Implementation:** evidence-only; runtime_status=WITHHELD. This does not add an onset-to-F0 rule, tone assignment, IPA, or Ukrainian mapping.
