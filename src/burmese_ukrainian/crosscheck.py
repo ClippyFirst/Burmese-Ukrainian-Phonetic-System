@@ -72,6 +72,37 @@ class CrossCheckEngine:
             raw = self.verifier(result.get("normalized", text))
             if not isinstance(raw, dict):
                 raise ValueError("verifier must return typed candidate metadata")
+            if str(raw.get("status", "")).upper() == "UNRESOLVED":
+                candidates = raw.get("candidates", [])
+                provenance = raw.get("provenance")
+                reason = raw.get("reason")
+                if not isinstance(candidates, list):
+                    raise ValueError("unresolved verifier candidates must be a list")
+                for item in candidates:
+                    if (
+                        not isinstance(item, dict)
+                        or not isinstance(item.get("provider"), str)
+                        or not item["provider"].strip()
+                        or not isinstance(item.get("ipa_raw"), str)
+                        or not item["ipa_raw"].strip()
+                        or not isinstance(item.get("provenance"), dict)
+                        or not item["provenance"]
+                    ):
+                        raise ValueError("each unresolved candidate requires provider, IPA and provenance")
+                if not isinstance(provenance, dict) or not provenance:
+                    raise ValueError("unresolved verifier result requires provenance")
+                if not isinstance(reason, str) or not reason.strip():
+                    raise ValueError("unresolved verifier result requires a reason")
+                result["crosscheck"] = {
+                    "status": "UNRESOLVED",
+                    "language": self.language,
+                    "verifier": self.verifier_id,
+                    "reason": reason,
+                    "candidates": candidates,
+                    "provenance": provenance,
+                    "canonical_unchanged": True,
+                }
+                return result
             ipa = raw.get("ipa")
             provenance = raw.get("provenance")
             if not isinstance(ipa, str) or not ipa.strip() or not isinstance(provenance, dict) or not provenance:
