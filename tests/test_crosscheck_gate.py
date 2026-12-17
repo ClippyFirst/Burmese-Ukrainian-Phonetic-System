@@ -124,3 +124,11 @@ def test_unresolved_verifier_rejects_non_ipa_candidate_metadata():
         language="my", verifier_language="my", verifier_id="test-consensus",
     ).analyze("test")
     assert result["crosscheck"]["status"] == "VERIFIER_FAILED"
+
+def test_burmese_crosscheck_rejects_a_khmer_language_pair():
+    import pytest
+    with pytest.raises(ValueError, match="Burmese.*my"):
+        CrossCheckEngine(
+            Engine({}), lambda _text: {},
+            language="km", verifier_language="km", verifier_id="test-provider",
+        )
