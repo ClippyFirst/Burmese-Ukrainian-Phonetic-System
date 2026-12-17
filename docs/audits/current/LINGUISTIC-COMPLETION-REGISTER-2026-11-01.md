@@ -3557,3 +3557,10 @@ Added `MED-REPETTI2023-HA-SONORANTS-001` to the existing evidence matrix. The Ph
 - Repository engineering gate: DONE_VERIFIED on main `d835fbed8bf06107ad0ade7c63f11c813730d59b`, tests [49837480754 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49837480754), Pages [49837480813 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49837480813).
 - `BUR-MEDIAL-PROSODY-001`: PARTIAL — Green (1995) 50-rhyme extraction, bounded HA acoustic evidence and sentence-level phonation sources do not constitute the full medial × onset × rime × tone/phonation/prosody cross-product. `BUR-TONE-ANALYSIS-001`: PARTIAL / unresolved — keep Green's four-category account distinct from Duan & Zhu's eight yin/yang proposal.
 - Remaining acceptance: source-matched lexical onset/rime crosswalks, coda and positional conditioning, multi-speaker tone/phonation evidence, connected-speech prosody, and negative/held-out tests. Unsupported cells stay withheld; no canonical IPA/Ukrainian values are inferred.
+
+
+## Runtime typed IPA adapter boundary — 2026-12-17
+
+| ID | Status | Evidence | Acceptance boundary |
+|---|---|---|---|
+| BUR-IPA-TYPED-ADAPTER-001 | PARTIAL (implementation committed; final exact-head CI pending at documentation time) | PR #240; implementation head d51fbde6a398fe29a7ea36df72d41ec5ed092350. | Python and browser IPA candidates carry source-linked segments, syllable boundaries and unresolved prosodic features; target adaptation consumes the typed candidate envelope. Completion requires exact-head Python, Node, generated-data and Chromium checks. No phonological accuracy or gold-corpus promotion is implied. |
