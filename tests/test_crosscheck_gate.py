@@ -37,6 +37,16 @@ def test_uncertain_result_runs_verifier_but_never_promotes_candidate():
     assert result["ukrainian"] == "???"
 
 
+def test_comparable_candidates_report_exact_agreement_without_promotion():
+    primary = Engine({"ipa": "mjəmà", "ipa_status": "ESTABLISHED", "confidence_tier": "C"})
+    result = CrossCheckEngine(
+        primary, lambda text: {"ipa": "mjəmà", "provenance": {"revision": "pinned-test"}},
+        language="my", verifier_language="my",
+    ).analyze("test")
+    assert result["crosscheck"]["comparison"]["relation"] == "EXACT_AGREEMENT"
+    assert result["ipa"] == "mjəmà"
+
+
 def test_verifier_failure_does_not_erase_primary_result():
     primary = Engine({"ipa": None, "ipa_status": "NOT_ESTABLISHED"})
     result = CrossCheckEngine(
