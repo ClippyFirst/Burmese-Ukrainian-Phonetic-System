@@ -1359,3 +1359,12 @@ Task ledger: engineering/build/deployment = DONE_VERIFIED; repository-owned code
 - BUR-MANUAL-A11Y-001 remains TODO (Issue #173): no human keyboard, screen-reader, zoom/reflow or mobile evidence has been produced. CI is not a substitute.
 - Third-party rights remain PARTIAL/BLOCKED; unknown/conflicting sources stay excluded. Do not describe this source-level reconciliation as legal clearance.
 - Burmese PR #182 was merged after exact-head Tests and Pages build/deploy both succeeded. Merge commit: 86930db20a8a88f5c6d46ec0e9fe851a603e00aa. This does not close the linguistic or manual QA gates.
+
+
+## 2026-12-17 — Burmese full phonological evidence matrix
+
+- Canonical synthesis: [BURMESE-FULL-PHONOLOGICAL-EVIDENCE-MATRIX-2026-12-17.md](../../research/BURMESE-FULL-PHONOLOGICAL-EVIDENCE-MATRIX-2026-12-17.md).
+- Machine-readable matrix: `data/burmese/full_phonological_evidence_matrix.csv`, 37 source-linked rows across 15 dimensions.
+- Bounded evidence consolidation: `DONE_VERIFIED`; full empirical lexical cross-product: `BLOCKED` by the explicit absence of audio/token access and independent annotators in the user's current scope.
+- All new matrix records remain withheld from runtime. Green's four-way analysis and Duan & Zhu's eight-category proposal remain separate; no IPA, tone rule, Ukrainian mapping or accuracy score is inferred.
+- PR #239 remains an open draft; no merge, release or deployment.
