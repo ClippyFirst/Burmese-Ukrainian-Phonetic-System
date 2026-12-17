@@ -226,3 +226,24 @@ test("browser carries the evidence tier supplied by the source-side phonology st
   }]);
   assert.equal(result.records[0].confidenceTier, "B");
 });
+
+
+test("browser typed IPA candidate preserves source segments, syllable boundaries and prosodic gaps", () => {
+  const result = analyzeHybrid([{
+    raw: "ကာ", nonMyanmar: false, ipa: "ka", status: "ESTABLISHED",
+    prosodyStatus: "NOT_ESTABLISHED", profileId: "my-yangon-careful-citation-v1",
+    phonology: {
+      status: "SEGMENTAL_ONLY", ipa: "ka",
+      segments: [
+        { kind: "onset", source: "က", ipa: "k", evidence: ["BURMESE_ONSET"] },
+        { kind: "vowel", source: "AA", ipa: "a", evidence: ["BURMESE_VOWEL"] },
+      ],
+      unresolved_features: ["tone", "phonation", "quantity"],
+    },
+  }]);
+  const candidate = result.records[0].provisionalPhoneticResult;
+  assert.deepEqual(candidate.segments.map(item => item.ipa), ["k", "a"]);
+  assert.deepEqual(candidate.syllable_boundaries, [0, 2]);
+  assert.ok(candidate.unresolved_features.includes("tone"));
+  assert.equal(result.records[0].provisionalAdaptation.text, "ка");
+});
