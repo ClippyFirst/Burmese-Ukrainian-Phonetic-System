@@ -173,3 +173,14 @@ def test_mdc_burmese_candidate_records_dla_restrictions_without_claiming_access(
     assert "do not disclose or redistribute licensed data" in candidate["notes"]
     assert "re-hosting" in candidate["notes"]
     assert candidate["runtime_status"] == "WITHHELD"
+
+
+def test_mdc_burmese_candidate_has_corpus_scale_but_no_phonetic_factor_labels():
+    evidence = {row["evidence_id"]: row for row in rows(DATA / "rime_prosody_evidence.csv")}
+    candidate = evidence["MDC-BURMESE-SPEECH-COLLECTION-2026-001"]
+    assert "41 hours" in candidate["reported_realization"]
+    assert "7.21 GB" in candidate["reported_realization"]
+    assert "manually verified transcripts" in candidate["reported_realization"]
+    assert "speaker count" in candidate["profile_scope"]
+    assert candidate["tone_class"] == "not annotated"
+    assert candidate["runtime_status"] == "WITHHELD"
