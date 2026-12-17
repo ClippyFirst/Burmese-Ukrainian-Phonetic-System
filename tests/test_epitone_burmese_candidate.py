@@ -31,4 +31,4 @@ def test_epitone_burmese_g2p_is_registered_as_unverified_candidate_only():
     assert claim["source_id"] == "EPITONE_BURMESE_G2P_2026"
     assert claim["status"] == "DOCUMENTARY"
     assert "do not count it as independent adjudicated evidence" in claim["claim"]
-    assert "not canonical IPA" in claim["claim"]
+    assert "promote its output to canonical IPA" in claim["claim"]
