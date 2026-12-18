@@ -4475,3 +4475,34 @@ Reviewed [`kyaw-yethu/burmese-G2P`](https://github.com/kyaw-yethu/burmese-G2P). 
 - **Remaining acceptance gates unchanged:** issue #173 manual keyboard/screen-reader/zoom/contrast/mobile QA remains TODO/HUMAN; issue #85 expert IPA gold remains DEFERRED for beta, gold=0 and accuracy=NOT_ASSESSED. Full empirical medial × onset × rime × tone/phonation × prosody coverage remains PARTIAL/evidence-limited. SIGMORPHON organizer approval, G2P2 provenance/rights and a separately trained Burmese MekongPhon checkpoint with licensed data remain BLOCKED. Cross-Check remains an optional API, not a separately trained checkpoint or default CLI/browser path.
 - **Readiness:** public-beta engineering and deployment are DONE_VERIFIED on exact main. The linguistic evidence inventory is more complete, but Burmese pronunciation accuracy remains unvalidated; no WCAG conformance or linguistically release-ready claim. No GitHub Release/tag was created. No local test commands are claimed; verification was performed by exact-head GitHub Actions.
 
+
+
+## Final exact-main closeout — 2026-12-18 (PR #244)
+
+**Authoritative default branch:** `main` at `597a17d384b9e6fb44334192e0d0e4080f5af4b0`. This is the squash merge of [PR #244](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/pull/244), which reconciles the canonical evidence matrix from 37 to 38 rows. PR #244 changed only the matrix documentation; it did not alter runtime code or research data.
+
+- **DONE_VERIFIED — evidence inventory:** 112 unique source records / 242 unique claim records; 38 source-linked matrix rows × 15 dimensions; 24 rime/prosody records; duplicate IDs = 0. Every matrix row and every rime/prosody row remains `runtime_status=WITHHELD`. Gruber & Feizollahi (2006) is a source-scoped partial cue-design record only, not a Yangon-specific rule, lexical IPA, classifier or resolution of competing tone analyses.
+- **DONE_VERIFIED — exact-main tests:** [workflow 50247056523](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50247056523) SUCCESS on exact SHA `597a17d384b9e6fb44334192e0d0e4080f5af4b0`. Python/pytest, IPA gold corpus structure, wheel registry verification, npm audit, production build, generated-data freshness, npm tests and built-site Chromium tests all passed.
+- **DONE_VERIFIED — exact-main build and deployment:** [workflow 50247056487](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50247056487) SUCCESS on the same SHA. Pinned Google Burmese WFST/OpenFst build, IPA symbol-table invariants, browser alphabet parity, static model export, upstream Thrax CLI parity, npm build/tests, Chromium tests, Pages deployment and deployed-site/runtime-assets smoke test all passed.
+- **PR/branch reconciliation:** PR #244 merged; no open PRs. PR #243 and #240 are merged. PR #241 contains the integrated work from the closed-unmerged research PRs #237–#239 and the ported changes from #242; #242 was closed as superseded. Historical branches were preserved. No stale branch was blindly merged, rewritten or deleted.
+- **DONE_VERIFIED — preserved runtime:** the typed IPA target adapter, CSV-backed Burmese phonology registries, Python/browser shared fixtures, Google WFST browser model, separate MLCTS route and confidence-gated Python CrossCheck API remain intact. The CrossCheck API is not a separately trained Burmese MekongPhon checkpoint and is not enabled in the default CLI/browser path.
+
+### Current task ledger
+
+| Workstream | Status | Acceptance boundary |
+|---|---|---|
+| Engineering build, tests and Pages deployment on exact main | DONE_VERIFIED | Exact-SHA workflows above passed. |
+| 38 × 15 source-scoped evidence inventory and 24 rime/prosody records | DONE_VERIFIED as an evidence map | All rows remain WITHHELD; this is not a complete empirical Cartesian grammar. |
+| Typed IPA-first adapter boundary | DONE_VERIFIED (engineering) | Full pronunciation/prosody and independent lexical validation remain separate. |
+| Full medial × onset × rime/coda × tone/phonation × prosody coverage | PARTIAL / EVIDENCE-LIMITED | Requires matched, profile-labelled observations and defensible negative cases across the dimensions. |
+| Independent adjudicated IPA gold (Issue #85) | DEFERRED / HUMAN-DEPENDENT | Approved convention, two independent annotators, third adjudicator, curator, blind intake, 30 rights-cleared attested lexeme groups and validated double annotations. Gold remains 0; accuracy NOT_ASSESSED. |
+| Manual accessibility review (Issue #173) | TODO / HUMAN QA | Keyboard, screen reader, 200/400% zoom and reflow, contrast, touch targets, reduced motion and Unicode evidence, with remediation/retest. CI is not a substitute. |
+| SIGMORPHON 2022 training data | BLOCKED | Written organizer approval for the intended use and verified data terms. |
+| G2P2 Myanmar model candidate | BLOCKED | Exact artifact, immutable revision, per-language lineage, source-data rights and profile suitability. |
+| Epitone 0.1.0 candidate | PARTIAL / NOT INTEGRATED | Source inspected as a heuristic; artifact identity/provenance and independent profile-matched evaluation are absent. Do not treat as an independent provider or gold. |
+| Burmese MekongPhon trained checkpoint | BLOCKED | Licensed Burmese training data, reproducible immutable model, documented lineage and independent profile-matched evaluation. |
+| Full Python/browser parser parity and target feature-distance ranking | PARTIAL / BLOCKED | Shared fixtures cover declared cases only; broader parity and a consumable, sourced target-inventory feature contract are still required. |
+
+No independent adjudicated IPA gold exists; pronunciation accuracy remains NOT_ASSESSED. Do not infer new IPA or runtime rules from the expanded matrix or from external engine agreement.
+
+**Release/readiness decision:** public engineering beta and Pages deployment are verified. The repository is research-ready for the documented, source-scoped evidence map, but is **not linguistically validated, not accuracy-scored, and not WCAG-conformance-certified**. No GitHub release or tag was created. No local test command is claimed; verification evidence is from exact-head GitHub Actions.

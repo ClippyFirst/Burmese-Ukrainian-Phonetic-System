@@ -3973,3 +3973,17 @@ No PRs are open. No release tag or release was created. Public beta engineering 
 | Separate Burmese MekongPhon checkpoint and external data rights | BLOCKED | Requires cleared licensed corpus, reproducible training/provenance and independent profile-matched held-out IPA evaluation. |
 
 No open PRs remain after #243 merged. No GitHub Release/tag was published. Engineering beta deployment is verified; the repository is not linguistically release-ready and makes no WCAG-conformance or pronunciation-accuracy claim.
+
+
+## Exact-main status update — 2026-12-18 (PR #244)
+
+| Work item | Status | Exact evidence / remaining acceptance |
+|---|---|---|
+| Mainline engineering CI and Pages deployment | DONE_VERIFIED | Exact main SHA `597a17d384b9e6fb44334192e0d0e4080f5af4b0`; tests [50247056523](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50247056523) and build/deploy [50247056487](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50247056487) both SUCCESS. |
+| Burmese evidence map | DONE_VERIFIED as a source inventory | 112 sources / 242 claims; 38 rows × 15 dimensions; 24 rime/prosody records; duplicate IDs=0. All rows remain WITHHELD. |
+| Full phonological cross-product | PARTIAL / EVIDENCE-LIMITED | Requires matched speaker/item/onset/medial/rime/coda/tone/phonation/prosody evidence; current studies are non-commensurate slices. |
+| IPA gold and measured accuracy | DEFERRED / HUMAN-DEPENDENT | Issue #85: convention approval, two annotators, adjudicator, curator, blind intake, 30 attested rights-cleared items; gold=0, accuracy NOT_ASSESSED. |
+| Manual accessibility acceptance | TODO / HUMAN QA | Issue #173: manual keyboard, AT, zoom/reflow, contrast, mobile/touch, reduced-motion and Unicode review plus fixes/retest. |
+| External model/data candidates | BLOCKED or PARTIAL | SIGMORPHON approval; G2P2 provenance/rights; licensed Burmese MekongPhon training/checkpoint; Epitone artifact provenance and independent evaluation. |
+
+PR #244 only corrected the matrix documentation; no runtime rules or IPA values were added. Public engineering beta is verified; linguistic accuracy and WCAG conformance are not established.
