@@ -609,6 +609,8 @@ test("Google WFST model status is explicit in the browser provider panel",async(
   if (model.available) {
     await expect(page.locator("#hybrid-provider-results")).toContainText("GOOGLE_WFST");
     await expect(page.locator("#hybrid-provider-results")).not.toContainText("MODEL_NOT_DEPLOYED");
+    const diagnostics=await page.locator("#hybrid-provider-results").innerText();
+    expect(diagnostics).toMatch(/вирівнювання Google WFST: (SYLLABLE_ALIGNED|RUN_LEVEL_ONLY|NOT_AVAILABLE)/u);
   }
 });
 
