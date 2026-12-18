@@ -106,7 +106,7 @@ The Mozilla Data Collective and VOA Myanmar Voices entries remain candidate corp
 
 ## 7. Engineering and linguistic status
 
-- **DONE_VERIFIED:** consolidate the currently available source claims into a 37-row, 15-dimension machine-readable matrix; source IDs and evidence locators are checked by tests.
+- **DONE_VERIFIED:** consolidate the currently available source claims into a 38-row, 15-dimension machine-readable matrix; source IDs and evidence locators are checked by tests.
 - **BLOCKED:** the empirical full phonological cross-product. The matrix is complete as an evidence/uncertainty map, not as a complete observed Cartesian grammar.
 - **WITHHELD:** all new matrix entries at runtime. No IPA, tone classifier, Ukrainian adaptation or generated pronunciation is enabled by this documentation work.
 - **DEFERRED:** independent IPA gold. No user-provided access exists; do not reopen this workstream unless access changes.
@@ -127,3 +127,10 @@ The paper calls `/b–p/` the largest effect although the listed coefficient is 
 A newly registered abstract-level study adds a narrow **five vowel qualities × four source-described register categories** acoustic design slice. Four speakers produced 20 words (5 vowel qualities × high, low, creaky and killed registers), with five consecutive repetitions in a frame sentence surrounded by low-register syllables. The abstract reports F0 sampling at vowel quartiles and peaks/valleys, plus H1-H2 spectral slope from a 50-ms FFT window. Pitch height and timing differed consistently across registers; spectral slope did not differ significantly. [DOI 10.1121/1.4786672](https://doi.org/10.1121/1.4786672).
 
 **Evidence boundary:** this is a conference abstract, not a full-text or audio review. It does not identify the speakers' dialect, lexical items, coda/medial environments or token-level measurements. It therefore supports a source-scoped partial cue-design record only; it does not establish a Yangon-specific rule, a four-way classifier, lexical IPA, or a resolution of the competing four- versus eight-category analyses. Runtime remains WITHHELD.
+
+
+## Exact-main reconciliation — 2026-12-18
+
+The Gruber & Feizollahi (2006) source-scoped partial row is included in the canonical inventory. The machine-readable matrix now contains **38 rows × 15 dimensions**, and the rime/prosody ledger contains **24 records**. All 38 matrix rows and all 24 rime/prosody records remain `runtime_status=WITHHELD`; the additional row does not authorize a new runtime rule or lexical IPA value.
+
+Verified current `main`: `074c1c4e5e37c028d677a13bcf43873f20dbdd06`. Exact-main Tests [50179370096](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50179370096) and Pages build/deployment [50179370014](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50179370014) both completed successfully on that SHA. This verifies engineering and deployment only; independent IPA gold remains 0 and pronunciation accuracy remains NOT_ASSESSED.
