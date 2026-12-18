@@ -1415,3 +1415,16 @@ Human acceptance remains outstanding: issue #173 manual accessibility review; is
 - **Remaining acceptance gates unchanged:** issue #173 manual keyboard/screen-reader/zoom/contrast/mobile QA remains TODO/HUMAN; issue #85 expert IPA gold remains DEFERRED for beta, gold=0 and accuracy=NOT_ASSESSED. Full empirical medial × onset × rime × tone/phonation × prosody coverage remains PARTIAL/evidence-limited. SIGMORPHON organizer approval, G2P2 provenance/rights and a separately trained Burmese MekongPhon checkpoint with licensed data remain BLOCKED. Cross-Check remains an optional API, not a separately trained checkpoint or default CLI/browser path.
 - **Readiness:** public-beta engineering and deployment are DONE_VERIFIED on exact main. The linguistic evidence inventory is more complete, but Burmese pronunciation accuracy remains unvalidated; no WCAG conformance or linguistically release-ready claim. No GitHub Release/tag was created. No local test commands are claimed; verification was performed by exact-head GitHub Actions.
 
+
+
+## Final exact-main reconciliation — 2026-12-18 (PR #244)
+
+Current `main`: `597a17d384b9e6fb44334192e0d0e4080f5af4b0`. PR [#244](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/pull/244) is merged. Exact-SHA tests [50247056523](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50247056523) and Pages build/deploy [50247056487](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50247056487) both completed SUCCESS; the latter includes the deployed-site/runtime-assets smoke test.
+
+The canonical evidence inventory is 112 sources / 242 claims, 38 × 15 source-linked matrix rows and 24 rime/prosody records, with zero duplicate IDs. All 62 evidence rows remain `WITHHELD` for runtime use. The Gruber & Feizollahi (2006) addition is abstract-level, source-scoped partial evidence only. No runtime behavior changed in PR #244.
+
+PR #240 and #243 are merged; PR #241 is merged and contains the consolidated #237–#239 research plus #242's ported paths; PR #242 is closed as superseded; PR #244 is merged. No PRs are open. Historical branches remain preserved.
+
+Human/evidence gates: Issue #173 remains TODO for manual accessibility QA. Issue #85 remains DEFERRED/HUMAN-DEPENDENT; the gold files remain empty, gold=0 and accuracy NOT_ASSESSED. Full phonological cross-product remains PARTIAL. SIGMORPHON approval, G2P2 provenance/rights and a separately trained licensed Burmese MekongPhon checkpoint remain BLOCKED. Epitone remains an unintegrated, unscored heuristic candidate. No WCAG or pronunciation-accuracy claim is justified.
+
+Readiness: verified public engineering beta / source-scoped research inventory; not linguistically validated and not accessibility-conformance certified.
