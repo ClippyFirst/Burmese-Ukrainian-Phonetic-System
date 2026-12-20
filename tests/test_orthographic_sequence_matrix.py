@@ -1,0 +1,46 @@
+from __future__ import annotations
+
+import csv
+from pathlib import Path
+
+from burmese_ukrainian.parser import parse_burmese
+
+ROOT = Path(__file__).resolve().parents[1]
+MATRIX = ROOT / "tests" / "fixtures" / "burmese-orthographic-sequence-matrix.csv"
+
+
+def load_cases():
+    with MATRIX.open(encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def test_unicode18_sequence_matrix_preserves_source_and_expected_structure():
+    cases = load_cases()
+    assert len(cases) >= 10
+
+    for case in cases:
+        result = parse_burmese(case["input"])
+        assert result["normalized"] == "".join(result["graphemes"]), case["case_id"]
+        assert len(result["syllables"]) == 1, case["case_id"]
+        assert result["syllables"][0]["status"] == case["expected_parser_status"], case["case_id"]
+        assert result["syllables"][0]["raw"] == result["normalized"], case["case_id"]
+
+
+def test_canonically_equivalent_dot_below_asat_orders_normalize_identically():
+    cases = {case["case_id"]: case for case in load_cases()}
+    first = parse_burmese(cases["DOT_ASAT_A"]["input"])
+    second = parse_burmese(cases["DOT_ASAT_B"]["input"])
+
+    assert first["normalized"] == second["normalized"]
+    assert first["syllables"][0]["status"] == "established"
+    assert second["syllables"][0]["status"] == "established"
+
+
+def test_matrix_does_not_confuse_parser_structure_with_pronunciation_gold():
+    cases = load_cases()
+    assert all("expected_ipa" not in case for case in cases)
+    assert {case["classification"] for case in cases} == {
+        "TABLE_SEQUENCE",
+        "CANONICAL_EQUIVALENCE",
+        "ORDER_CONTRARY",
+    }
