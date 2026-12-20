@@ -1,6 +1,6 @@
 # Myanmar Heritage UI/UX Redesign — Design Brief
 
-**Status:** Approved by the repository owner for autonomous one-pass execution on 2026-12-20.
+**Status:** Approved by the repository owner for autonomous one-pass execution; visual direction refined to premium Myanmar lacquer on 2026-12-21.
 
 ## Product and audience
 
@@ -12,10 +12,12 @@ A visitor should immediately understand where to paste Burmese text, what the pr
 
 ## Design direction
 
-Myanmar lacquerware × contemporary linguistic research instrument.
+Premium Myanmar lacquer × contemporary linguistic research instrument.
 
-- Warm paper, dark lacquer, jade, aged brass and Burmese script accents.
-- Abstract ornamental geometry and restrained material cues; no generic tourist imagery or sacred iconography.
+- Dark lacquer shell, deep Burmese red, warm ivory and restrained aged gold.
+- Burmese script and abstract lacquer geometry as identity cues; no generic tourist imagery, pseudo-glyphs or sacred iconography.
+- Dark header/navigation frame a light, high-legibility conversion workspace.
+- IPA/phonetic route uses Burmese red; MLCTS/orthographic route uses aged gold, with textual labels retained.
 - Clear hierarchy: input → Ukrainian result → IPA/MLCTS → optional research diagnostics.
 - The site must remain a serious research tool, not a marketing landing page.
 
@@ -34,7 +36,7 @@ Myanmar lacquerware × contemporary linguistic research instrument.
 2. The Ukrainian practical result has the strongest result hierarchy.
 3. IPA and MLCTS remain separate and clearly described.
 4. Research controls are progressively disclosed and closed by default.
-5. The Myanmar cultural identity is visible through restrained palette, script and abstract geometry.
+5. The Myanmar cultural identity is visible through premium lacquer palette, Burmese script and abstract geometry.
 6. The methodology page shares the same design language.
 7. At a 390px viewport, the service has no page-level horizontal overflow and primary controls remain at least 44px high.
 8. Existing converter behavior and browser selectors remain intact.
