@@ -27,8 +27,8 @@ def test_report_preserves_raw_and_both_unicode_normalizations():
     )
     record = report["records"][0]
     assert record["raw_output"] == raw
-    assert record["nfd"] == "ka\u0303\u0323˧"
-    assert record["nfc"] == "kã\u0323˧"
+    assert record["nfd"] == "ka\u0323\u0303˧"
+    assert record["nfc"] == "kạ\u0303˧"
 
 
 def test_report_keeps_provider_errors_as_records():
