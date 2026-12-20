@@ -277,7 +277,7 @@ test("research validation limits are visible to site visitors", async ({ page })
   await expect(page.locator(".research-notice")).toContainText("/h/ → г");
   await page.goto("/methodology.html");
   await expect(page.locator("#s2")).toContainText("IPA");
-  await expect(page.locator("#s8")).toContainText("джерел");
+  await expect(page.locator("#s8")).toContainText("Українські адаптери");
   await expect(page.getByText("не читається як «х» у класичному розумінні", {exact:false})).toBeVisible();
 });
 
