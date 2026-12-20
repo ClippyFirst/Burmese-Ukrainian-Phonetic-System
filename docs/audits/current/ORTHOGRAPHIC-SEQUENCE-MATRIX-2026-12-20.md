@@ -59,7 +59,7 @@ The machine-readable cases are in `tests/fixtures/burmese-orthographic-sequence-
 | Medial after vowel | ကေျ | Out-of-order probe; not promoted to a valid parse |
 | Virama after vowel | ကေ္က | Invalid structural placement in this parser |
 
-The positive controls are deliberately few and source-anchored. The negative controls test only clear ordering/placement violations; they do not establish that every unlisted combination is invalid. The contraction example is intentionally a gap detector: Unicode documents it as a valid spelling, while this parser snapshot currently returns `partially_unparsed`. This is a concrete coverage gap, not a claim that the Unicode example is malformed.
+The positive controls are deliberately few and source-anchored. The negative controls test only clear ordering/placement violations; they do not establish that every unlisted combination is invalid. The contraction example was initially a gap detector. The stacked follow-up PR #255 now recognizes the documented shared coda-onset structure for this form while preserving the original code-point sequence. This closes the structural parsing gap only; it does not supply pronunciation gold or settle the surface realization.
 
 ## Known limitations and next acceptance gates
 
