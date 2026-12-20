@@ -1,5 +1,5 @@
 source_id,title,author,year,type,scope,url
-U18,"Unicode Standard 18.0.0 Chapter 16: Southeast Asia-I, §16.3.1 Myanmar",Unicode Consortium,2026,standard,Burmese Myanmar script and Modern Burmese Syllabic Structure (Table 16-4),https://unicode.org/versions/Unicode18.0.0/core-spec/chapter-16/
+U18,"Unicode Standard 18.0.0 Chapter 16: Southeast Asia-I, §16.3.1 Myanmar",Unicode Consortium,2026,standard,"Burmese Myanmar script, Modern Burmese Syllabic Structure (Table 16-4), and the two documented double-acting consonant contractions",https://unicode.org/versions/Unicode18.0.0/core-spec/chapter-16/
 UTN11,Representing Myanmar in Unicode,Unicode Consortium,2007,technical_note,Myanmar script and encoding,https://www.unicode.org/notes/tn11/
 GREEN2002,"Word, Foot, and Syllable Structure in Burmese",Antony Dubach Green,2002,working_paper,"C(G)V((V)C), 50 major-syllable rhymes, major/minor syllables, four-tone analysis; October 2002 ROA version",https://roa.rutgers.edu/files/551-1002/551-1002-GREEN-0-0.PDF
 MOONEY2021,Sonority and syllable structure: The case of Burmese tone,Kate Mooney; Chiara Repetti-Ludlow,2021,peer_reviewed,Burmese tone and vowel alternations,https://journals.linguisticsociety.org/proceedings/index.php/PLSA/article/view/4900
