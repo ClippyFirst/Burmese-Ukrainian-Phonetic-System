@@ -100,7 +100,9 @@ The service is release-ready when:
 - unit and browser tests pass;
 - release checks pass;
 - documentation describes the implemented behavior exactly;
-- the Myanmar national palette is used as an identity accent without sacrificing readability.
+- a restrained Myanmar heritage identity (lacquer, jade, warm paper, brass and Burmese script) is used without sacrificing readability;
+- the Ukrainian result remains primary, while IPA/MLCTS and provider diagnostics are visually distinct;
+- research controls are progressively disclosed rather than competing with the main input task.
 
 ## 6. Product language
 

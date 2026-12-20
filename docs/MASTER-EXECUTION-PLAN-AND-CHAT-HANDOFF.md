@@ -4545,3 +4545,37 @@ No independent adjudicated IPA gold exists; pronunciation accuracy remains NOT_A
 - **Remaining human/external acceptance gates:** #85 requires an approved profile-specific transcription convention, two independent annotators, adjudication/curation, blind intake and 30 rights-cleared attested lexeme groups. #173 requires manual keyboard, screen-reader, zoom/reflow, contrast, touch-target, reduced-motion and Unicode QA, remediation and retest. SIGMORPHON approval, G2P2 artifact/rights verification, and a licensed Burmese MekongPhon checkpoint remain blocked on external evidence/permissions. Epitone remains an unintegrated, unscored heuristic candidate.
 - **Readiness:** public engineering beta, CI and GitHub Pages deployment are DONE_VERIFIED. Research evidence inventory is available. The system is **not linguistically validated, not accuracy-scored, and not WCAG-conformance-certified**. No release/tag or project-license decision was made.
 
+
+
+## Myanmar heritage UI/UX redesign — 2026-12-20
+
+- **Branch:** `redesign/myanmar-heritage-ui-ux`, created from main `a10df4c3fe163a14ee4c0cf1ae3d9aff9d237f33`.
+- **Scope:** visual hierarchy and styling only. No parser, phonology, IPA, Ukrainian adapter, MLCTS, provider, model, generated data, benchmark or source-evidence changes.
+- **Implemented:** redesigned `index.html` around the input → Ukrainian practical result → supporting IPA/MLCTS → research drawer sequence; established a Myanmar lacquerware-inspired warm-paper/lacquer/jade/brass visual system in `src/web/styles.css`; aligned `system.html` and the legacy `methodology.html`; updated `docs/DESIGN-SYSTEM.md` and `docs/PRODUCT-REQUIREMENTS.md`.
+- **Preserved:** IDs and data attributes consumed by `src/web/app.js`, browser-local processing, copy/example/clear controls, output-mode and detail selectors, provider diagnostics, provisional statuses, structural analysis, IPA-first flow and separate MLCTS route.
+- **Added:** `tests/browser/heritage-ui.spec.js` with service hierarchy, distinct result layers, mobile 390px overflow / 44px touch-target, and methodology-page checks; source audit at `docs/audits/current/UI-UX-AUDIT-2026-12-20.md`; approved design brief and implementation plan under `docs/superpowers/`.
+- **Design decision:** cultural identity is expressed through restrained material cues and abstract geometry rather than flag-like decoration, generic tourism imagery or sacred motifs.
+- **Verification status:** local execution was unavailable because the container could not resolve `github.com` (git clone failed with DNS resolution error); the Superdesign CLI preflight timed out. The GitHub connector remains available for branch operations. No local test, build, screenshot inspection or manual accessibility result is claimed. New Playwright assertions and the complete repository suite must be verified by the PR workflow.
+- **Visual audit limit:** live page structure and source were inspected. A screenshot URL was produced, but the image could not be retrieved and inspected in this environment; the source audit records this limitation explicitly.
+- **External skill installation:** available Superpowers skills were invoked for brainstorming, planning, TDD and verification guidance. The five external skill repositories were inspected at README level, but could not be installed in the agent runtime because direct GitHub network access was unavailable. They were not added as runtime dependencies.
+- **Status:** implementation PARTIAL pending exact-head CI, screenshot/viewport review and manual accessibility review. No merge, release or production deployment.
+
+
+
+## UI/pipeline integration disposition — 2026-12-20
+
+- The UI redesign is being integrated as a dependent change on top of `feat/burmese-full-ipa-pipeline-2026-12-20`, not merged directly to `main`. This preserves the independent-vowel and parser/IPA work in PR #249.
+- Only the two overlapping files required reconciliation: `methodology.html` now keeps the pipeline branch's expanded independent-vowel and Google WFST content while adopting the Myanmar lacquer/jade/brass visual stylesheet; this handoff retains the pipeline branch's ledger and adds the UI scope above.
+- PR #249 remains a draft and is not merged or promoted by this UI task. The dependent UI PR must merge only after #249 is accepted/merged, or be rebased onto the then-current main with both files revalidated.
+- UI implementation source, design docs and Playwright acceptance coverage are included in the dependent branch. No phonology or linguistic logic from #249 was rewritten by this styling integration.
+- Manual screenshot review and accessibility checks remain a human release gate; automated tests do not establish WCAG conformance.
+
+
+## Final stacked UI verification — 2026-12-20
+
+- Dependent UI PR: [#251](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/pull/251), branch `integration/myanmar-heritage-ui-ux`, based on the still-draft parent PR #249. Standalone PR #250 is closed as superseded. PR #249 was not modified, promoted or merged by the UI task.
+- Latest exact UI-branch test run [#50674740343](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50674740343): **SUCCESS** — 430 Python tests + 68 subtests, npm audit 0 vulnerabilities, production build, generated-data drift, Node tests and Playwright **90 passed / 1 skipped**.
+- Stacked Pages build [#50674602440](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50674602440): **SUCCESS** for the build job. Pinned Google Burmese WFST/OpenFst, symbol-table and input-alphabet checks, model export, upstream Thrax parity, production build, Node/browser tests (89 passed) and Pages artifact upload all passed. Artifact ID `17385647457`, SHA-256 `585ab874f08fafdc06ac800d8ffab9e18c22d028194137d7ec29e986e6eb4099`. The deploy job was skipped because the run was a pull request; this does not publish to production.
+- The Pages artifact was inspected structurally. Rendered screenshot review and manual keyboard/screen-reader/forced-colors/zoom/reflow/real-device checks remain incomplete; no WCAG conformance is claimed.
+- Only docs and browser assertions changed after the Pages artifact's source commit; no application runtime source changed. The later exact-head test workflow covers those latest assertions.
+- Release order remains: merge/accept #249 first, then rebase/retarget #251 to main and rerun full CI/Pages. No PR merge, production deployment, linguistic accuracy claim or WCAG certification is made by this UI task.
