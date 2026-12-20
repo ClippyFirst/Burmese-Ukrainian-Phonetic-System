@@ -49,4 +49,5 @@ def test_matrix_does_not_confuse_parser_structure_with_pronunciation_gold():
         "TABLE_SEQUENCE",
         "CANONICAL_EQUIVALENCE",
         "ORDER_CONTRARY",
+        "UNICODE_WORKED_EXAMPLE",
     }
