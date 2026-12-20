@@ -109,3 +109,10 @@ The parser keeps the seven inventory-listed independent vowel letters separate f
 Myanmar digits, punctuation and symbols U+1040–U+104F are retained as non-phonetic text boundaries. In particular, U+104E MYANMAR SYMBOL AFOREMENTIONED is not a consonant onset. Python and browser regression tests enforce this boundary.
 
 These are targeted structural corrections, not a claim of complete Myanmar script or Burmese phonological coverage.
+
+
+## Source-backed independent-vowel candidates
+
+`data/burmese/ipa_independent_vowels.csv` stores seven Google Burmese G2P outputs as `analysis_dependent` records. The registry separates the raw token sequence from the joined IPA candidate, records source IDs and exact grammar locators, and labels the output `phonemic_candidate`. Python's phonology layer and the generated browser registry expose `provisional_ipa`, `provisional_segments`, source provenance and unresolved profile/gold features; neither writes these candidates into canonical `ipa`.
+
+When the compiled Google WFST is present in the Pages build, the browser uses that live provider. When it is absent (for example, in the ordinary local build), the same source-located candidate registry supplies a provisional preview. This avoids treating a model-derived phonemic output as independently established phonetic truth. The practical Ukrainian preview adapts the candidate, while the IPA candidate and its uncertainty remain inspectable.

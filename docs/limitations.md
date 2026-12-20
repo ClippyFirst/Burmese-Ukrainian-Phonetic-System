@@ -60,3 +60,8 @@ Myanmar digits, punctuation and symbols U+1040–U+104F are preserved as non-pho
 
 
 External G2P probes for all seven independent vowels (2026-12-20) show Epitran returning broad candidates (`ʔi`, `ʔu`, `ʔe`, `ʔɔ`) while Epitone 0.1.0 passes all seven through as Myanmar text. These are unscored outputs from structural-only probes, not pronunciation gold. The project therefore keeps independent-vowel IPA as NOT_ESTABLISHED; see `docs/audits/current/INDEPENDENT-VOWEL-G2P-PROBE-2026-12-20.md`.
+
+
+## Independent-vowel IPA candidate update — 2026-12-20
+
+The seven independent vowels now have source-backed **phonemic IPA candidates** from the Google Burmese Thrax/OpenFst grammar described in Oo et al. (LREC 2020). The candidate registry is `data/burmese/ipa_independent_vowels.csv`; Python and browser engines expose it as `provisional_ipa`, while canonical `ipa` remains null. Each record is labelled `analysis_level=phonemic_candidate`, with `profile_adjudication` and `independent_vowel_gold_validation` unresolved. The Google model is based on a Yangon-recorded speech corpus; it is not proof of narrow phonetic realization or universal dialect coverage. Epitran's broader candidates and Epitone's pass-through outputs remain diagnostic only. See `docs/audits/current/INDEPENDENT-VOWEL-G2P-PROBE-2026-12-20.md`.
