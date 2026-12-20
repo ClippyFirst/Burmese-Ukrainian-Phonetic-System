@@ -261,3 +261,17 @@ This section supersedes the earlier gold-corpus status and any next-step wording
 ## Numeric preprocessing verification addendum — 2026-12-15
 
 **DONE_VERIFIED:** CLDR Burmese cardinal spellout is integrated before the existing phonological/typed-IPA pipeline. PR [#214](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/pull/214) merged as `7addd299fedd3480f4c2d761014430cf4b7c25ec`. Exact post-merge main checks all passed: tests [49581701052](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49581701052), optional Epitran raw-output benchmark [49581701014](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49581701014), and Pages build/deploy [49581701057](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/49581701057). This is orthographic number expansion, not IPA gold or pronunciation-accuracy evidence. Independent Yangon IPA gold remains DEFERRED / OUT OF SCOPE.
+
+
+## Structural inventory correction — 2026-12-20
+
+A targeted review found two structural category errors that affected the meaning of “recognized”:
+
+- U+1023, U+1024, U+1025, U+1026, U+1027, U+1029 and U+102A are independent vowel letters listed in `data/burmese/independent_vowels.csv`. They had been included in Python `BASE_CONSONANTS`, causing them to be represented as onset consonants. They are now represented as `independent_vowel` in the Python syllable model and the browser parser's generated inventory. Their IPA remains withheld as `independent_vowel_realization`: the orthographic registry does not itself establish surface IPA.
+- U+104E is MYANMAR SYMBOL AFOREMENTIONED, not a consonant. It was included in `BASE_CONSONANTS`. Myanmar digits, punctuation and symbols U+1040–U+104F are now preserved as non-phonetic text boundaries in both runtimes; U+104E no longer creates a synthetic onset.
+
+The schema now allows the explicit nullable `independent_vowel` field. Regression tests cover all seven registered independent vowels, U+104E preservation, browser candidate withholding, and Python/browser symbol passthrough.
+
+Verification at commit `6817c5034d32eadf4d571a442f8a6d3d92e626bb`: CI [#50664394976 — SUCCESS](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50664394976), 422 Python tests +68 subtests, 84 browser tests, npm audit 0 vulnerabilities, build and generated-data drift checks passed.
+
+This corrects structural categorization; it does **not** add independent-vowel IPA values, establish all Myanmar code points as Burmese, complete phonological coverage, or provide accuracy evidence. Independent adjudicated IPA gold remains 0 and accuracy remains NOT_ASSESSED.

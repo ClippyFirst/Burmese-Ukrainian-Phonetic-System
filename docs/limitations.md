@@ -50,3 +50,10 @@ The Python adapter in `src/burmese_ukrainian/ukrainian.py` currently performs ex
 ## Runtime consistency update — 2026-11-16
 
 Python and browser now use the same canonical CSV-backed onset/vowel correspondences and return the same typed segmental-IPA contract for the cases in `tests/fixtures/shared_phonology_contract.json`. This is not full parser parity and adds no new pronunciation rules. Medials, codas, checked-syllable realization, nasalization, tone/register/phonation, quantity and dialect-profile adjudication remain incomplete. Independent adjudicated IPA gold remains 0; empirical accuracy remains unmeasured.
+
+
+## Structural recognition update — 2026-12-20
+
+The parser now distinguishes the seven registry-listed independent vowel letters (U+1023, U+1024, U+1025, U+1026, U+1027, U+1029, U+102A) from consonant onsets. Their structure is recognized, but their IPA realization remains NOT_ESTABLISHED until source-backed phonetic mappings and profile conditions are added.
+
+Myanmar digits, punctuation and symbols U+1040–U+104F are preserved as non-phonetic text boundaries rather than interpreted as syllable onsets. This does not imply support for all Myanmar Extended-A/B/C letters or all legal grapheme combinations. Full phonetic coverage and independent gold evaluation remain outstanding.

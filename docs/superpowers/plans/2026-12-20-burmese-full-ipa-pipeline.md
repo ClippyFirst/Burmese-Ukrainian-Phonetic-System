@@ -44,12 +44,12 @@
 - Each output record contains raw output, NFD/NFC forms, optional tokenized output, status and error type.
 - Report includes package version, pinned wheel SHA-256, fixture/harness hashes, runtime, zero eligible gold and null accuracy.
 
-- [ ] Write tests for output-count validation, preservation of raw/NFD/NFC output, explicit provider errors, zero-gold/null-accuracy reporting, and provenance fields.
-- [ ] Run `pytest tests/test_benchmark_epitone.py -q`; expected failure because the benchmark module does not yet exist.
-- [ ] Implement the benchmark using `epitone.BurmeseG2P(include_tones=True, include_phonation=True)`; catch each probe error independently and preserve it.
-- [ ] Add an isolated Epitone job to the existing optional G2P workflow. Install only `epitone==0.1.0` with `--no-deps --require-hashes` and wheel SHA-256 `371f5633855664173b4349cf2495318827a6883769645b25a49d1c1ea656b965`. Grant only `contents: read`; do not expose repository secrets; upload raw report and checksum.
-- [ ] Run the focused test and inspect the exact Actions artifact. Expected: every probe has a raw result or explicit error; gold count 0; accuracy null.
-- [ ] Document package metadata, missing PyPI provenance, claimed Burmese features, observed probe coverage and the decision whether deeper source review is justified.
+- [x] Write tests for output-count validation, preservation of raw/NFD/NFC output, explicit provider errors, zero-gold/null-accuracy reporting, and provenance fields.
+- [x] Run the focused tests through CI; first red run confirmed the missing module, then the implemented harness passed.
+- [x] Implement the benchmark using `epitone.BurmeseG2P(include_tones=True, include_phonation=True)`; catch each probe error independently and preserve it.
+- [x] Add an isolated Epitone job to the existing optional G2P workflow. Install only `epitone==0.1.0` with `--no-deps --require-hashes` and wheel SHA-256 `371f5633855664173b4349cf2495318827a6883769645b25a49d1c1ea656b965`. Grant only `contents: read`; do not expose repository secrets; upload raw report and checksum.
+- [x] Run the focused test and inspect the exact Actions artifact. Eight probes returned; 5 complete, 3 partial with residual U+103A; gold count 0; accuracy null.
+- [x] Document package metadata, source review, observed probe coverage and the decision to retain Epitone as diagnostic only.
 
 ### Task 2: External provider audit and adapter boundary
 
@@ -83,6 +83,7 @@
 - Parser output preserves original spans and reports malformed, unsupported and ambiguous structures explicitly.
 
 - [ ] Enumerate Myanmar, Extended-A/B and Myanmar Extended-C code points separately from the Burmese core inventory.
+- [x] Separate the seven registry-listed independent vowels from onset consonants and preserve U+104C–U+104F Myanmar symbols as non-phonetic text; verify Python/browser parsing and schema parity.
 - [ ] Generate coverage tests from the canonical registry; test combining-order and NFC/NFD equivalence.
 - [ ] Add valid/invalid combinations for consonants, virama stacks, kinzi, medials, dependent/independent vowels, asat, finals, tone marks, digits and punctuation.
 - [ ] Ensure Python/browser shared fixtures agree and that no source span is silently discarded.
@@ -111,6 +112,7 @@
 - Modify: `src/web/hybrid-engine.js`, `src/web/ukrainian-adapter.js` only if contracts require it
 - Test: `tests/fixtures/shared_phonology_contract.json`, `tests/test_shared_output_contract.py`, `tests/web/contract.test.mjs`, browser tests
 
+- [x] Align Python and browser structural classification for independent vowels and U+104C–U+104F non-phonetic symbols.
 - [ ] Make Python and browser return the same layer statuses, candidate metadata and uncertainty for all shared fixtures.
 - [ ] Ensure all IPA candidates use the same Ukrainian adapter and preserve the aspiration marker convention.
 - [ ] Verify syllable alignment and mixed-script passthrough end to end in the built browser.
@@ -134,6 +136,6 @@
 - Modify: `docs/architecture/burmese-ipa-pipeline.md`, `docs/limitations.md`, `docs/MASTER-EXECUTION-PLAN-AND-CHAT-HANDOFF.md`, `README.md`, methodology page only after runtime behavior is verified
 
 - [ ] Update structural and phonetic coverage separately with evidence-backed counts.
-- [ ] Run `python -m pytest -q`, `npm run build`, `npm run generate:web && git diff --exit-code -- src/web/generated/data.js`, `npm test`, and `npm run test:browser:built`.
+- [x] Run `python -m pytest -q`, `npm run build`, generated-data drift check, `npm test`, and `npm run test:browser:built` through the verified CI workflow.
 - [ ] Inspect final diff, provider rights, generated data, browser asset paths, Actions and Pages deployment.
 - [ ] Report verified coverage, unresolved features, gold count, accuracy status and deferred research blockers without overstating completeness.

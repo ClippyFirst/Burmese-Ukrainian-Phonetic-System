@@ -16,6 +16,7 @@ The source-side segmental correspondences are maintained in:
 
 - `data/burmese/ipa_onsets.csv`
 - `data/burmese/ipa_vowels.csv`
+- `data/burmese/independent_vowels.csv` (orthographic classification only; it does not supply IPA values)
 
 Python loads these files through `burmese_ukrainian.phonology.load_phonology_registry()`. The browser build generates `src/web/generated/data.js` from the same CSV registries; `src/web/phonology.js` consumes the generated tables. The Python wheel includes the two canonical registries under its shared data directory, and the loader checks the source checkout first before resolving installed package data.
 
@@ -99,3 +100,12 @@ The Python and browser engines now carry the same inspectable candidate envelope
 - provenance including the source-side engine, profile and source IDs.
 
 The Ukrainian adapter validates that it received an IPA candidate and consumes only its raw IPA string. It does not inspect Myanmar graphemes, romanization, or source spelling. Per-syllable adaptation preserves existing practical-output spacing. External diagnostic candidates remain distinct from the selected project candidate. This is an engineering boundary improvement, not a new phonological analysis: segmental-only candidates remain partial and prosodic completeness remains withheld.
+
+
+## Independent vowels and non-phonetic Myanmar symbols
+
+The parser keeps the seven inventory-listed independent vowel letters separate from consonant onsets. Python exposes an `independent_vowel` structural field; the browser receives the same inventory from the CSV generator. Since the independent-vowel registry currently supplies Unicode identity and orthographic category rather than established surface IPA, the phonology stage returns `NOT_ESTABLISHED` with `independent_vowel_realization` unresolved. External G2P output may appear as a provisional candidate, but it does not override this gate.
+
+Myanmar digits, punctuation and symbols U+1040–U+104F are retained as non-phonetic text boundaries. In particular, U+104E MYANMAR SYMBOL AFOREMENTIONED is not a consonant onset. Python and browser regression tests enforce this boundary.
+
+These are targeted structural corrections, not a claim of complete Myanmar script or Burmese phonological coverage.
