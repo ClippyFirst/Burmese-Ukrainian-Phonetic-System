@@ -9,6 +9,7 @@ export default defineConfig({
       input: {
         main: resolve(process.cwd(), "index.html"),
         system: resolve(process.cwd(), "system.html"),
+        methodology: resolve(process.cwd(), "methodology.html"),
       },
     },
   },
