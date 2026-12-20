@@ -41,6 +41,19 @@ def load_probes(path: Path) -> list[str]:
     ]
 
 
+def unconverted_myanmar_codepoints(value: str) -> list[str]:
+    """Return residual Myanmar letters/marks, excluding preserved punctuation and digits."""
+    found = []
+    for char in value:
+        name = unicodedata.name(char, "")
+        category = unicodedata.category(char)
+        if name.startswith("MYANMAR ") and category not in {"Po", "Nd", "Zs"}:
+            codepoint = f"U+{ord(char):04X}"
+            if codepoint not in found:
+                found.append(codepoint)
+    return found
+
+
 def capture_outputs(inputs: list[str], g2p: Any) -> list[dict[str, Any]]:
     """Preserve each raw result or its isolated failure."""
     outputs = []
@@ -51,12 +64,15 @@ def capture_outputs(inputs: list[str], g2p: Any) -> list[dict[str, Any]]:
             if not isinstance(raw, str):
                 raise TypeError("Epitone transliterate() did not return a string.")
             tokens = tokenized(text) if callable(tokenized) else None
+            residual = unconverted_myanmar_codepoints(raw)
             outputs.append({
-                "status": "OK",
+                "status": "PARTIAL" if residual else "OK",
                 "raw_output": raw,
                 "nfd": unicodedata.normalize("NFD", raw),
                 "nfc": unicodedata.normalize("NFC", raw),
                 "tokens": tokens,
+                "tokens_scope": "SYLLABLE_PHONE_TOKENS_NO_TEXT_SPANS",
+                "unconverted_myanmar": residual,
                 "error_type": None,
             })
         except Exception as exc:  # keep one provider failure from hiding other probes
@@ -66,6 +82,8 @@ def capture_outputs(inputs: list[str], g2p: Any) -> list[dict[str, Any]]:
                 "nfd": None,
                 "nfc": None,
                 "tokens": None,
+                "tokens_scope": "SYLLABLE_PHONE_TOKENS_NO_TEXT_SPANS",
+                "unconverted_myanmar": [],
                 "error_type": type(exc).__name__,
             })
     return outputs
@@ -83,8 +101,8 @@ def build_report(
     if len(inputs) != len(outputs):
         raise ValueError("There must be exactly one output per input.")
     for output in outputs:
-        if not isinstance(output, dict) or output.get("status") not in {"OK", "ERROR"}:
-            raise ValueError("Each output must be a typed OK or ERROR record.")
+        if not isinstance(output, dict) or output.get("status") not in {"OK", "PARTIAL", "ERROR"}:
+            raise ValueError("Each output must be a typed OK, PARTIAL or ERROR record.")
 
     return {
         "schema_version": "1.0",
@@ -92,7 +110,9 @@ def build_report(
         "engine": "epitone",
         "engine_version": engine_version,
         "input_count": len(inputs),
-        "successful_output_count": sum(item["status"] == "OK" for item in outputs),
+        "returned_output_count": sum(item["status"] in {"OK", "PARTIAL"} for item in outputs),
+        "complete_output_count": sum(item["status"] == "OK" for item in outputs),
+        "partial_output_count": sum(item["status"] == "PARTIAL" for item in outputs),
         "error_count": sum(item["status"] == "ERROR" for item in outputs),
         "provenance": {
             "engine": "epitone",
@@ -110,7 +130,8 @@ def build_report(
         "accuracy_status": "NOT_ASSESSED_NO_INDEPENDENT_GOLD",
         "note": (
             "Raw Epitone output only. These structural probes are not pronunciation gold. "
-            "Provider output, including tone and phonation, is not independently validated."
+            "Provider output, including tone and phonation, is not independently validated. "
+            "PARTIAL marks output retaining Myanmar letters or combining signs; punctuation and digits may pass through."
         ),
         "records": [
             {"input": text, **output}
@@ -164,7 +185,8 @@ def main() -> int:
         print(f"Epitone raw-output report: {args.output}")
         print(f"Report SHA-256: {digest}")
         print(
-            f"Outputs: {report['successful_output_count']}/{report['input_count']}; "
+            f"Returned: {report['returned_output_count']}/{report['input_count']}; "
+            f"complete: {report['complete_output_count']}; partial: {report['partial_output_count']}; "
             f"errors: {report['error_count']}; gold: 0; accuracy: NOT_ASSESSED"
         )
     else:
