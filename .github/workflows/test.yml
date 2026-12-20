@@ -15,6 +15,12 @@ jobs:
       - name: Generate Impeccable replacement-world assignment
         if: github.ref == 'refs/heads/redesign/dual-path-ukrainian-transcription-2026-12-20'
         run: sh agent-skills/upstream/impeccable/.agents/skills/impeccable/scripts/impeccable concept-seed --scope direction --mode operate --replace-world --print
+      - name: Generate UI UX Pro Max design-system recommendation
+        if: github.ref == 'refs/heads/redesign/dual-path-ukrainian-transcription-2026-12-20'
+        run: python agent-skills/upstream/ui-ux-pro-max/.claude/skills/ui-ux-pro-max/scripts/search.py "Burmese transcription research tool two independent Ukrainian output methods" --design-system --project-name "Burmese Ukrainian Transcription" --format markdown --tokens css
+      - name: Search targeted UX guidance for mode selection
+        if: github.ref == 'refs/heads/redesign/dual-path-ukrainian-transcription-2026-12-20'
+        run: python agent-skills/upstream/ui-ux-pro-max/.claude/skills/ui-ux-pro-max/scripts/search.py "two mode selector distinct output states" --domain ux
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
