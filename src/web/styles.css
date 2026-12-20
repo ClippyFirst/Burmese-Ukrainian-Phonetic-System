@@ -248,3 +248,149 @@ textarea::placeholder{color:var(--muted);opacity:1}
   html{scroll-behavior:auto}
   *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+
+
+/* Premium Myanmar lacquer direction — approved 2026-12-21 */
+:root{
+  color-scheme:light;
+  --ink:#211918;
+  --muted:#756a62;
+  --paper:#eee5d8;
+  --surface:#fffaf1;
+  --surface-raised:#fffdf7;
+  --line:#dfd0bc;
+  --line-strong:#bda98d;
+  --lacquer:#982c36;
+  --lacquer-dark:#681d28;
+  --jade:#315b50;
+  --jade-soft:#e8eee8;
+  --gold:#c3a064;
+  --gold-soft:#f2e7d1;
+  --warning:#80551f;
+  --warning-soft:#f8efdE;
+  --danger:#912e32;
+  --danger-soft:#f8e9e5;
+  --focus:#1756a5;
+}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(135deg,rgba(255,255,255,.34),transparent 42%),repeating-linear-gradient(0deg,rgba(83,54,38,.018) 0,rgba(83,54,38,.018) 1px,transparent 1px,transparent 5px);
+}
+.site-header{
+  padding:22px 30px 0;
+  border:1px solid rgba(195,160,100,.58);
+  border-bottom:0;
+  background:
+    radial-gradient(ellipse at 86% 22%,rgba(152,44,54,.22),transparent 34%),
+    linear-gradient(145deg,#211918 0%,#171312 62%,#2a1b19 100%);
+  color:#f7eddd;
+  box-shadow:0 18px 38px rgba(36,20,18,.14),inset 0 0 0 5px rgba(195,160,100,.035);
+}
+.site-header:after{
+  display:block;
+  height:3px;
+  margin:0 -30px;
+  background:linear-gradient(90deg,transparent,var(--gold) 12%,var(--lacquer) 50%,var(--gold) 88%,transparent);
+  content:"";
+}
+.brand{color:#f7eddd}
+.brand-mark{
+  border:1px solid var(--gold);
+  border-radius:7px;
+  background:linear-gradient(145deg,#3a2521,#130f0e);
+  color:#f3d9a8;
+  box-shadow:inset 0 0 0 3px rgba(195,160,100,.1),0 5px 14px rgba(0,0,0,.2);
+}
+.brand-wordmark>span{color:#f1d6a7}
+.brand-wordmark i{color:var(--gold)}
+.local{color:#d0c2b1}
+.local i{background:#80a18d;box-shadow:0 0 0 4px rgba(128,161,141,.14)}
+.hero{padding-top:58px;padding-bottom:42px}
+.eyebrow,.kicker{color:var(--gold)}
+.eyebrow-rule{background:var(--gold)}
+.hero h1{color:#fff5e6}
+.hero h1 em{color:#e4bd78}
+.subtitle{color:#d1c3b4}
+.hero-meta{color:#c8b8a6}
+.hero-meta b{color:#e0bb78}
+.hero-art:before,.hero-art:after{
+  border-color:rgba(195,160,100,.48);
+  border-radius:50%;
+}
+.hero-art:after{border-color:rgba(152,44,54,.52)}
+.hero-art-frame{
+  width:218px;height:218px;
+  border:1px solid rgba(222,187,119,.9);
+  border-radius:10px;
+  background:
+    radial-gradient(circle at 50% 35%,rgba(152,44,54,.34),transparent 56%),
+    linear-gradient(145deg,#30201d,#151110 70%);
+  color:#f7e9d0;
+  box-shadow:0 20px 40px rgba(0,0,0,.32),inset 0 0 0 5px rgba(195,160,100,.06),inset 0 0 0 6px rgba(195,160,100,.28);
+}
+.hero-art-kicker{color:#dfbd80}
+.hero-art-glyph{color:#fff0d8}
+.hero-art-caption{color:#cdbda8}
+.hero-art-seal{border-color:#d5ad68;color:#f0d19a}
+.nav{margin:0 -30px;padding:0 30px 14px;border-top:1px solid rgba(195,160,100,.22)}
+.nav a{color:#d4c5b4}
+.nav a:hover,.nav a.active{border-color:var(--gold);color:#fff3df}
+.research-notice{border-color:rgba(195,160,100,.35);background:#261c1a;color:#f4e9d8}
+.research-notice-collapsed{margin:0 -30px;border-right:0;border-left:0;background:#201816}
+.notice-mark{border-color:var(--gold);color:#e3c182}
+.notice-copy small{color:#c5b4a2}
+.notice-toggle{color:#e1bb78}
+.research-notice-collapsed>div{color:#cdbdad}
+.research-notice a{color:#e4bd78}
+.workspace,.results,.document{
+  border-color:var(--line);
+  background:var(--surface);
+  box-shadow:0 14px 34px rgba(55,34,25,.075);
+}
+.workspace,.results{position:relative}
+.workspace:before,.results:before,.document:before{
+  position:absolute;top:0;left:0;width:100%;height:3px;
+  background:linear-gradient(90deg,var(--lacquer),var(--gold) 55%,transparent);
+  content:"";
+}
+.workspace{border-top:0}
+.section-number{border-color:rgba(195,160,100,.8);background:var(--gold-soft);color:var(--lacquer-dark)}
+.input-frame{border-color:#bda98d;background:#fffdf7}
+.input-frame:focus-within{border-color:var(--lacquer);box-shadow:0 0 0 3px rgba(152,44,54,.12)}
+.button.primary{border-color:var(--lacquer-dark);background:linear-gradient(145deg,#a3343d,#7d202c);box-shadow:0 4px 10px rgba(104,29,40,.16)}
+.button.primary:hover{background:var(--lacquer-dark)}
+.button:hover,.copy:hover{border-color:var(--lacquer);background:#f4e9dd}
+.empty{border-color:#cbb99e;background:rgba(255,250,241,.75)}
+.empty-glyph{border-radius:8px;border-color:rgba(195,160,100,.7);background:#f1e4ce;color:var(--lacquer)}
+.primary-result{border:1px solid #d6c4a9;border-top:3px solid var(--lacquer);background:linear-gradient(120deg,#fffdf7,#f7eddf)}
+.result-index{background:#2a1c1a;color:#f2d8a8}
+#ipa-panel{border-top:3px solid var(--lacquer)}
+#romanization-panel{border-top:3px solid var(--gold)}
+#ipa-panel .result-index{background:#f3e1df;color:#842832}
+#romanization-panel .result-index{background:#f1e7d2;color:#755323}
+.copy{border-color:#cdbb9f;background:#fffaf1}
+.research-drawer{border-color:#cdbb9f;background:#f8f0e4}
+.drawer-icon{border-color:#cbb99e;background:#fffaf1;color:var(--lacquer)}
+.method-switch{border-color:#cdbb9f;background:#eee3d3}
+.method-button.is-active{border-color:#bda98d;background:#fffaf1;color:var(--lacquer-dark)}
+.feedback{border-color:#cdb99c;background:linear-gradient(120deg,#2a1c1a,#1b1412);color:#f5ead9}
+.feedback h2{color:#fff0dc}
+.feedback p:last-child{color:#d2c1ae}
+.feedback-mark{border-color:var(--gold);color:#e5c27f}
+.feedback .button.secondary{border-color:#c7a86f;background:transparent;color:#f6e5c9}
+.footer{border-color:#cbb99e}
+.footer-brand strong{color:var(--ink)}
+.footer-brand strong span,.footer a{color:var(--lacquer)}
+.document{position:relative}
+.document th{background:#eee3d3;color:var(--lacquer-dark)}
+.pipeline{border-left-color:var(--lacquer);background:#f2e8d9}
+.pipeline b{color:var(--lacquer-dark)}
+.status-grid div{border-color:#d8c8b1;background:#f8f1e6}
+.status-grid b{color:var(--lacquer)}
+@media(max-width:640px){
+  .site-header{padding:17px 16px 0}
+  .site-header:after{margin:0 -16px}
+  .nav{margin:0 -16px;padding:0 16px 12px}
+  .research-notice-collapsed{margin:0 -16px}
+  .hero{padding-top:36px}
+}
