@@ -78,33 +78,32 @@ def test_python_parser_preserves_multiline_mixed_script_adversarial_input():
 
 
 def test_every_assigned_myanmar_letter_and_mark_is_losslessly_accounted_for():
-    import unicodedata
+    import csv
+    from pathlib import Path
 
-    ranges = (
-        (0x1000, 0x109F),
-        (0xA9E0, 0xA9FF),
-        (0xAA60, 0xAA7F),
-        (0x116D0, 0x116FF),
-    )
+    coverage_path = Path(__file__).resolve().parents[1] / "data" / "burmese" / "grapheme_coverage.csv"
+    with coverage_path.open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    expected = [
+        row for row in rows
+        if row["assigned"] == "true" and row["general_category"][:1] in {"L", "M"}
+    ]
     tested = 0
-    for start, end in ranges:
-        for codepoint in range(start, end + 1):
-            char = chr(codepoint)
-            if unicodedata.category(char)[0] not in {"L", "M"}:
-                continue
-            result = parse_burmese(char)
-            assert "".join(item["raw"] for item in result["syllables"]) == char, (
-                f"source lost for U+{codepoint:04X}"
-            )
-            assert len(result["syllables"]) == 1
-            syllable = result["syllables"][0]
-            assert syllable["codepoints"] == [f"U+{codepoint:04X}"]
-            if syllable["analysis"]["status"] != "established":
-                assert syllable["onset"] == {}
-            tested += 1
+    for row in expected:
+        char = row["character"]
+        result = parse_burmese(char)
+        assert "".join(item["raw"] for item in result["syllables"]) == char, (
+            f"source lost for {row['codepoint']}"
+        )
+        assert len(result["syllables"]) == 1, row["codepoint"]
+        syllable = result["syllables"][0]
+        expected_codepoints = [f"U+{ord(item):04X}" for item in syllable["raw"]]
+        assert syllable["codepoints"] == expected_codepoints, row["codepoint"]
+        if syllable["analysis"]["status"] != "established":
+            assert syllable["onset"] == {}
+        tested += 1
+    assert tested == len(expected)
     assert tested > 0
-
-
 def test_unmodelled_myanmar_extension_letter_never_receives_synthetic_ipa():
     from burmese_ukrainian.ipa import to_ipa
 
@@ -183,3 +182,33 @@ def test_kinzi_is_attached_as_final_nasal_to_preceding_syllable():
     assert first["coda"]["character"] == "င"
     assert first["coda"]["orthographic_function"] == "kinzi_final_nasal"
     assert first["analysis"]["status"] == "established"
+
+
+def test_independent_vowels_are_structural_vowels_not_consonant_onsets():
+    from burmese_ukrainian.unicode import BASE_CONSONANTS, INDEPENDENT_VOWELS
+
+    for codepoint in (0x1023, 0x1024, 0x1025, 0x1026, 0x1027, 0x1029, 0x102A):
+        character = chr(codepoint)
+        assert character in INDEPENDENT_VOWELS
+        assert character not in BASE_CONSONANTS
+        result = parse_burmese(character)
+        assert result["graphemes"] == [character]
+        syllable = result["syllables"][0]
+        assert syllable["onset"] == {}
+        assert syllable["independent_vowel"]["character"] == character
+        assert syllable["independent_vowel"]["codepoint"] == f"U+{codepoint:04X}"
+        assert syllable["analysis"]["status"] == "established"
+
+
+def test_myanmar_aforementioned_symbol_is_not_a_consonant_or_syllable_onset():
+    from burmese_ukrainian import segment_graphemes
+
+    symbol = "\u104e"
+    source = "က" + symbol + "က"
+    assert segment_graphemes(source) == ["က", symbol, "က"]
+    result = parse_burmese(source)
+    assert result["graphemes"] == ["က", symbol, "က"]
+    middle = result["syllables"][1]
+    assert middle["raw"] == symbol
+    assert middle["onset"] == {}
+    assert middle["status"] == "unsupported_or_malformed"

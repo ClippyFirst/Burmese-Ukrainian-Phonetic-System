@@ -179,3 +179,28 @@ def test_source_traceable_segmental_candidates_are_tier_b_not_gold():
 
     onset_only = engine.analyze("ဉ")
     assert onset_only["confidence_tier"] == "C"
+
+
+def test_independent_vowels_have_source_backed_provisional_ipa_but_no_canonical_ipa():
+    result = RuleBasedBurmeseEngine().analyze("ဣ")
+    assert result["ipa"] is None
+    assert result["canonical_ipa"] is None
+    assert result["provisional_ipa"] == "ʔḭ"
+    assert result["provisional_ukrainian"] == "і"
+    assert result["fallback_status"] == "PROVISIONAL"
+    assert result["phonology_status"] == "PARTIAL"
+    trace = result["fallback_trace"][0]
+    assert trace["rule_id"] == "GOOGLE2020-INDEPENDENT-VOWEL-1023"
+    assert trace["source_locator"]
+    assert trace["profile_scope"]
+    assert trace["analysis_level"] == "phonemic_candidate"
+    assert "LREC2020_BURMESE" in trace["evidence"]
+    assert "GOOGLE_MY_G2P_FST" in trace["evidence"]
+    assert "profile_adjudication" in trace["unresolved_features"]
+    assert "TONE_NOT_INFERRED" not in trace["warnings"]
+
+
+def test_myanmar_symbol_aforementioned_is_excluded_from_phonology_layer():
+    result = RuleBasedBurmeseEngine().analyze("၎")
+    assert result["graphemic_status"] == "NOT_APPLICABLE"
+    assert result["phonology_status"] == "NOT_APPLICABLE"

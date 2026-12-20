@@ -760,3 +760,38 @@ test("date-like numeric input is not guessed as a Burmese cardinal",async({page}
   await page.locator("#source").fill("၂၀၂၆-၁၂-၁၅");
   await expect(page.locator("#issues")).toContainText("Числові записи потребують контексту або виправлення");
 });
+
+
+test("independent Burmese vowels can receive an external candidate but no canonical IPA",async({page})=>{
+  await page.goto("/");
+  await page.locator("#source").fill("ဣ");
+  await expect(page.locator("#ipa")).toContainText("???");
+  await expect(page.locator("#uk-status")).toContainText("IPA: ANALYSIS_DEPENDENT");
+  await expect(page.locator("#hybrid-provider-results")).toContainText("Epitran");
+  await expect(page.locator("#syllables")).toContainText("ʔ");
+  await expect(page.locator("#syllables")).toContainText("ḭ");
+  await expect(page.locator("#hybrid-candidate-preview-list")).toContainText("і");
+});
+
+test("Myanmar symbol U+104E is preserved as non-phonetic text, not parsed as an onset",async({page})=>{
+  await page.goto("/");
+  await page.locator("#source").fill("ကာ၎ကာ");
+  await expect(page.locator("#ipa")).toContainText("၎");
+  await expect(page.locator("#uk")).toContainText("၎");
+});
+
+
+test("Google WFST emits a provisional independent-vowel IPA candidate when the Pages model is available",async({page})=>{
+  await page.goto("/");
+  const model=await page.evaluate(async()=>{
+    const response=await fetch("./models/google-burmese-wfst.json");
+    return response.ok?response.json():null;
+  });
+  test.skip(!model?.available,"Google WFST is generated only by the Pages build workflow.");
+  await page.locator("#source").fill("ဣ");
+  await expect(page.locator("#hybrid-provider-results")).toContainText("Google WFST");
+  await expect(page.locator("#hybrid-provider-results")).toContainText("ʔ");
+  await expect(page.locator("#hybrid-provider-results")).toContainText("ḭ");
+  await expect(page.locator("#hybrid-candidate-preview-list")).toContainText("і");
+  await expect(page.locator("#uk-status")).toContainText("IPA: ANALYSIS_DEPENDENT");
+});

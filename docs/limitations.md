@@ -50,3 +50,18 @@ The Python adapter in `src/burmese_ukrainian/ukrainian.py` currently performs ex
 ## Runtime consistency update — 2026-11-16
 
 Python and browser now use the same canonical CSV-backed onset/vowel correspondences and return the same typed segmental-IPA contract for the cases in `tests/fixtures/shared_phonology_contract.json`. This is not full parser parity and adds no new pronunciation rules. Medials, codas, checked-syllable realization, nasalization, tone/register/phonation, quantity and dialect-profile adjudication remain incomplete. Independent adjudicated IPA gold remains 0; empirical accuracy remains unmeasured.
+
+
+## Structural recognition update — 2026-12-20
+
+The parser now distinguishes the seven registry-listed independent vowel letters (U+1023, U+1024, U+1025, U+1026, U+1027, U+1029, U+102A) from consonant onsets. Their structure is recognized, but their IPA realization remains NOT_ESTABLISHED until source-backed phonetic mappings and profile conditions are added.
+
+Myanmar digits, punctuation and symbols U+1040–U+104F are preserved as non-phonetic text boundaries rather than interpreted as syllable onsets. This does not imply support for all Myanmar Extended-A/B/C letters or all legal grapheme combinations. Full phonetic coverage and independent gold evaluation remain outstanding.
+
+
+External G2P probes for all seven independent vowels (2026-12-20) show Epitran returning broad candidates (`ʔi`, `ʔu`, `ʔe`, `ʔɔ`) while Epitone 0.1.0 passes all seven through as Myanmar text. These are unscored outputs from structural-only probes, not pronunciation gold. The project therefore keeps independent-vowel IPA as NOT_ESTABLISHED; see `docs/audits/current/INDEPENDENT-VOWEL-G2P-PROBE-2026-12-20.md`.
+
+
+## Independent-vowel IPA candidate update — 2026-12-20
+
+The seven independent vowels now have source-backed **phonemic IPA candidates** from the Google Burmese Thrax/OpenFst grammar described in Oo et al. (LREC 2020). The candidate registry is `data/burmese/ipa_independent_vowels.csv`; Python and browser engines expose it as `provisional_ipa`, while canonical `ipa` remains null. Each record is labelled `analysis_level=phonemic_candidate`, with `profile_adjudication` and `independent_vowel_gold_validation` unresolved. The Google model is based on a Yangon-recorded speech corpus; it is not proof of narrow phonetic realization or universal dialect coverage. Epitran's broader candidates and Epitone's pass-through outputs remain diagnostic only. See `docs/audits/current/INDEPENDENT-VOWEL-G2P-PROBE-2026-12-20.md`.

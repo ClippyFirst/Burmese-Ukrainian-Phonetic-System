@@ -118,6 +118,7 @@ def build_report(
     fst_sha256: str,
     bazel_version: str,
     corpus_sha256: str,
+    corpus_path: str = DEFAULT_CORPUS.as_posix(),
     stderr: str = "",
 ) -> dict[str, Any]:
     if len(rows) != len(outputs):
@@ -162,7 +163,7 @@ def build_report(
             "The upstream LREC 2020 paper describes the FST output tape as IPA; "
             "the project's own IPA profile has not been independently validated."
         ),
-        "corpus": "data/burmese/phonology_corpus.csv",
+        "corpus": corpus_path,
         "corpus_sha256": corpus_sha256,
         "input_count": len(rows),
         "output_count": len(outputs),
@@ -179,6 +180,8 @@ def build_report(
             "phoneme_symbols_sha256": phoneme_symbols_sha256,
             "fst_sha256": fst_sha256,
             "bazel_version": bazel_version,
+            "corpus_path": corpus_path,
+            "corpus_sha256": corpus_sha256,
             "harness_path": "scripts/benchmark_google_fst.py",
             "harness_sha256": sha256_file(Path(__file__).resolve()),
             "python_version": platform.python_version(),
@@ -191,7 +194,7 @@ def build_report(
         "stderr": stderr,
         "records": records,
         "limitations": [
-            "The six repository inputs are structural-only probes, not pronunciation gold.",
+            "The supplied inputs are structural-only probes, not pronunciation gold.",
             "No PER, CER, exact-match accuracy or IPA accuracy can be computed from this corpus.",
             "The upstream paper reports IPA output, but no independent adjudication for this project's Standard Burmese profile exists.",
             "The upstream repository is pinned to a source commit; its WORKSPACE contains upstream dependency references that are not all content-address pinned.",
@@ -232,6 +235,7 @@ def main() -> int:
         fst_sha256=sha256_file(args.fst),
         bazel_version=args.bazel_version,
         corpus_sha256=sha256_file(args.corpus),
+        corpus_path=args.corpus.as_posix(),
         stderr=stderr,
     )
     report_sha256 = write_report(args.output, report)

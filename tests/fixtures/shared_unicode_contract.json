@@ -20,6 +20,23 @@
       }
     },
     {
+      "id": "myanmar-extended-b-a9e0",
+      "input": "ꧠ",
+      "codepoints": [
+        "U+A9E0"
+      ],
+      "category": "recognized_myanmar_script_but_unsupported_inventory",
+      "python": {
+        "top_level_status": "contains_uncertainty_or_invalid_input",
+        "syllable_status": "unsupported_or_malformed",
+        "graphemes_preserved": true
+      },
+      "browser": {
+        "uk_status": "UNSUPPORTED",
+        "must_not_report_passthrough": true
+      }
+    },
+    {
       "id": "myanmar-extended-a-aa60",
       "input": "ꩠ",
       "codepoints": [
@@ -451,7 +468,7 @@
         "ipa": null
       },
       "browser": {
-        "ipa": "\u007fk???"
+        "ipa": "k???"
       }
     },
     {
@@ -462,7 +479,7 @@
         "ipa": null
       },
       "browser": {
-        "ipa": "k\u009f???"
+        "ipa": "k???"
       }
     }
   ],

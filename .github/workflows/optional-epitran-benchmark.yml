@@ -5,6 +5,12 @@ on:
   push:
     paths:
       - "scripts/benchmark_g2p.py"
+      - "scripts/benchmark_epitone.py"
+      - "tests/test_benchmark_epitone.py"
+      - "tests/fixtures/goruut-probes.txt"
+      - "tests/fixtures/independent-vowel-probes.csv"
+      - "tests/fixtures/independent-vowel-probes.txt"
+      - "tests/test_independent_vowel_probe_fixture.py"
       - "scripts/benchmark_google_fst.py"
       - "tests/test_benchmark_google_fst.py"
       - "data/burmese/phonology_corpus.csv"
@@ -16,6 +22,12 @@ on:
   pull_request:
     paths:
       - "scripts/benchmark_g2p.py"
+      - "scripts/benchmark_epitone.py"
+      - "tests/test_benchmark_epitone.py"
+      - "tests/fixtures/goruut-probes.txt"
+      - "tests/fixtures/independent-vowel-probes.csv"
+      - "tests/fixtures/independent-vowel-probes.txt"
+      - "tests/test_independent_vowel_probe_fixture.py"
       - "data/burmese/phonology_corpus.csv"
       - "data/burmese/sources.csv"
       - ".github/workflows/optional-epitran-benchmark.yml"
@@ -44,12 +56,17 @@ jobs:
         run: |
           mkdir -p artifacts
           python scripts/benchmark_g2p.py --engine epitran --output artifacts/burmese-epitran-raw-output.json
+      - name: Probe all independent Burmese vowel letters
+        run: |
+          python scripts/benchmark_g2p.py --engine epitran \
+            --corpus tests/fixtures/independent-vowel-probes.csv \
+            --output artifacts/burmese-epitran-independent-vowels.json
       - name: Upload raw-output report
         if: always()
         uses: actions/upload-artifact@v7
         with:
           name: burmese-epitran-raw-output
-          path: artifacts/burmese-epitran-raw-output.json*
+          path: artifacts/burmese-epitran-*.json*
           if-no-files-found: warn
           retention-days: 90
 
@@ -183,11 +200,55 @@ jobs:
             --fst language-resources/bazel-bin/my/G2P.fst \
             --bazel-version "$(cd language-resources && bazel --version)" \
             --output artifacts/burmese-google-fst-raw-output.json
+      - name: Probe all independent Burmese vowel letters
+        run: |
+          python scripts/benchmark_google_fst.py \
+            --binary language-resources/bazel-bin/utils/thrax_g2p \
+            --grammar language-resources/my/burmese.grm \
+            --phoneme-symbols language-resources/bazel-bin/my/ipa_phoneme.syms \
+            --fst language-resources/bazel-bin/my/G2P.fst \
+            --corpus tests/fixtures/independent-vowel-probes.csv \
+            --bazel-version "$(cd language-resources && bazel --version)" \
+            --output artifacts/burmese-google-fst-independent-vowels.json
       - name: Upload raw outputs and provenance
         if: always()
         uses: actions/upload-artifact@v7
         with:
           name: burmese-google-fst-raw-output
-          path: artifacts/burmese-google-fst-raw-output.json*
+          path: artifacts/burmese-google-fst-*.json*
           if-no-files-found: warn
           retention-days: 90
+
+
+  epitone-raw-output:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install exact Epitone wheel without dependencies
+        run: |
+          python -m pip install --disable-pip-version-check --no-deps --require-hashes -r requirements/epitone-benchmark.txt
+      - name: Capture raw Burmese outputs
+        run: |
+          mkdir -p artifacts
+          python scripts/benchmark_epitone.py \
+            --fixture tests/fixtures/goruut-probes.txt \
+            --output artifacts/epitone-burmese-raw-output.json
+      - name: Probe all independent Burmese vowel letters
+        run: |
+          python scripts/benchmark_epitone.py \
+            --fixture tests/fixtures/independent-vowel-probes.txt \
+            --output artifacts/epitone-burmese-independent-vowels.json
+      - name: Upload raw report and checksum
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: epitone-burmese-raw-output
+          path: artifacts/epitone-burmese-*.json*
+          if-no-files-found: warn
+          retention-days: 30

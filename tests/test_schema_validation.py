@@ -23,7 +23,7 @@ def test_syllable_schema_accepts_parser_records_and_malformed_statuses():
     schema = _load_schema("syllable.schema.json")
     validator = Draft202012Validator(schema)
 
-    for text in ("ကေ", "ကြွေ", "က္", "𑛐"):
+    for text in ("ကေ", "ကြွေ", "ဣ", "က္", "𑛐"):
         parsed = parse_burmese(text)
         assert parsed["syllables"], text
         for syllable in parsed["syllables"]:

@@ -225,3 +225,29 @@ test("closed LA-YA-HA sequence remains withheld because source examples vary by 
   assert.ok(result.unresolved_features.includes("coda"));
   assert.notDeepEqual(result.rule_ids, ["MEDIAL_HA_SIBILANT_FUSION"]);
 });
+
+
+test("independent vowels receive source-backed provisional IPA but remain non-canonical", () => {
+  const result = phonologizeSyllable({
+    raw: "ဣ",
+    onset: null,
+    independentVowel: "ဣ",
+    kinzi: false,
+    conjunct: [],
+    medials: [],
+    vowels: [],
+    asat: false,
+    coda: null,
+    prosodyMarks: [],
+    structureStatus: "established",
+    status: "ESTABLISHED",
+  });
+  assert.equal(result.status, "NOT_ESTABLISHED");
+  assert.equal(result.ipa, null);
+  assert.equal(result.provisional_ipa, "ʔḭ");
+  assert.equal(result.provisional_status, "PROVISIONAL_SEGMENTAL_ONLY");
+  assert.equal(result.analysis_level, "phonemic_candidate");
+  assert.ok(result.unresolved_features.includes("profile_adjudication"));
+  assert.ok(result.unresolved_features.includes("independent_vowel_gold_validation"));
+  assert.ok(result.rule_ids.length);
+});

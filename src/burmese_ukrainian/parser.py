@@ -11,6 +11,8 @@ from dataclasses import asdict
 from .model import Syllable
 from .unicode import (
     BASE_CONSONANTS,
+    INDEPENDENT_VOWELS,
+    SYLLABLE_BASES,
     KINZI,
     MEDIALS,
     SPECIAL,
@@ -30,12 +32,12 @@ def _is_unsafe_control(char: str) -> bool:
 def _is_myanmar_text(char: str) -> bool:
     """Match the browser's Myanmar text boundary, not just Unicode block membership.
 
-    Myanmar digits and punctuation U+1040..U+104B are preserved as ordinary
-    mixed-text separators; Extended-A/B/C letters remain recognized as
-    Myanmar script even when this Burmese inventory cannot pronounce them.
+    Myanmar digits, punctuation and symbols U+1040..U+104F are preserved as
+    ordinary mixed-text separators; Extended-A/B/C letters remain recognized
+    as Myanmar script even when this Burmese inventory cannot pronounce them.
     """
     cp = ord(char)
-    return is_myanmar(char) and not 0x1040 <= cp <= 0x104B
+    return is_myanmar(char) and not 0x1040 <= cp <= 0x104F
 
 
 def segment_graphemes(text: str) -> list[str]:
@@ -70,7 +72,7 @@ def segment_graphemes(text: str) -> list[str]:
                 and s[i + 1] == "\u103a"
             )
             if (
-                s[i] in BASE_CONSONANTS
+                s[i] in SYLLABLE_BASES
                 and not is_coda_base
                 and (
                     s[i - 1] != "\u1039"
@@ -98,6 +100,18 @@ def _parse_cluster(cluster: str) -> Syllable:
 
     if i >= len(cluster):
         sy.analysis.status = "invalid"
+        return sy
+
+    if cluster[i] in INDEPENDENT_VOWELS:
+        ch = cluster[i]
+        sy.independent_vowel = {
+            "character": ch,
+            "codepoint": f"U+{ord(ch):04X}",
+            "unicode_name": codepoint_name(ch),
+        }
+        i += 1
+        if i != len(cluster):
+            sy.analysis.status = "partially_unparsed"
         return sy
 
     if cluster[i] in BASE_CONSONANTS:
@@ -236,7 +250,7 @@ def project_syllable_structure(syllable: dict) -> dict:
     coda = syllable.get("coda") or {}
     vowel = syllable.get("vowel") or {}
     tone_mark = syllable.get("tone_mark") or {}
-    return {
+    projection = {
         "raw": syllable.get("raw", ""),
         "codepoints": list(syllable.get("codepoints", [])),
         "onset": onset.get("character"),
@@ -253,6 +267,10 @@ def project_syllable_structure(syllable: dict) -> dict:
         "tone_mark": tone_mark.get("marker"),
         "analysis_status": syllable.get("status", "established"),
     }
+    independent_vowel = syllable.get("independent_vowel") or {}
+    if independent_vowel:
+        projection["independent_vowel"] = independent_vowel.get("character")
+    return projection
 
 
 def parse_burmese(text: str) -> dict:

@@ -53,6 +53,10 @@ def test_registry_override_changes_real_ipa_output_without_editing_runtime_table
         vowel_rows.replace("aa,a,established", "aa,ɑ,established"),
         encoding="utf-8",
     )
+    (tmp_path / "ipa_independent_vowels.csv").write_text(
+        (ROOT / "data/burmese/ipa_independent_vowels.csv").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
 
     registry = load_phonology_registry(tmp_path)
     result = to_ipa("ကာ", registry=registry)
@@ -87,7 +91,7 @@ def test_installed_registry_data_is_used_without_a_source_checkout(tmp_path, mon
         / "burmese"
     )
     installed.mkdir(parents=True)
-    for name in ("ipa_onsets.csv", "ipa_vowels.csv"):
+    for name in ("ipa_onsets.csv", "ipa_vowels.csv", "ipa_independent_vowels.csv"):
         shutil.copyfile(ROOT / "data" / "burmese" / name, installed / name)
 
     monkeypatch.setattr(phonology, "_DEFAULT_DATA_DIR", tmp_path / "missing-source-tree")
@@ -290,3 +294,26 @@ def test_lateralized_ya_ha_sequence_is_not_promoted_in_closed_syllables():
     assert phonology["ipa"] is None
     assert "coda" in phonology["unresolved_features"]
     assert phonology.get("rule_ids") != ["MEDIAL_HA_SIBILANT_FUSION"]
+
+
+def test_independent_vowels_receive_google_source_candidates_but_not_canonical_ipa():
+    expected = {
+        "ဣ": "ʔḭ",
+        "ဤ": "ʔì",
+        "ဥ": "ʔṵ",
+        "ဦ": "ʔù",
+        "ဧ": "ʔè",
+        "ဩ": "ʔɔ́",
+        "ဪ": "ʔɔ̀",
+    }
+    for source, candidate in expected.items():
+        syllable = to_ipa(source)["syllables"][0]
+        assert syllable["independent_vowel"]["character"] == source
+        assert syllable["ipa"] is None
+        assert syllable["phonology"]["status"] == "NOT_ESTABLISHED"
+        assert syllable["phonology"]["provisional_ipa"] == candidate
+        assert syllable["phonology"]["provisional_status"] == "PROVISIONAL_SEGMENTAL_ONLY"
+        assert syllable["phonology"]["analysis_level"] == "phonemic_candidate"
+        assert "profile_adjudication" in syllable["phonology"]["unresolved_features"]
+        assert "independent_vowel_gold_validation" in syllable["phonology"]["unresolved_features"]
+        assert syllable["phonology"]["rule_ids"]
