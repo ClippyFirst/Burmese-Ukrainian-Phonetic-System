@@ -65,17 +65,6 @@ def segment_graphemes(text: str) -> list[str]:
         start = i
         i += 1
         while i < len(s) and _is_myanmar_text(s[i]):
-            # A base consonant followed by ASAT is a final of the current syllable,
-            # not the onset of a new syllable. Keep Python aligned with the browser.
-            is_shared_coda_onset = (
-                i > start
-                and s[i] in CODA_CONSONANTS
-                and i + 2 < len(s)
-                and s[i + 1] == "\u103a"
-                and (s[i + 2] in MEDIALS or s[i + 2] in VOWEL_SIGNS)
-            )
-            if is_shared_coda_onset:
-                break
             # In a source-attested repeated-consonant spelling, C+ASAT
             # starts the next syllable as well as closing the previous one.
             is_shared_coda_onset = (
