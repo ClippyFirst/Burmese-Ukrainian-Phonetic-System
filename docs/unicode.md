@@ -18,3 +18,20 @@ The regression set includes all four medials and selected combinations, subjoine
 Unicode 17.0 §16.3 and Table 16-4: https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-16/. The specification explicitly notes that canonical normalization can reorder U+103A ASAT after U+1037 dot below and implementations should treat the orders as fundamentally the same text.
 
 Coverage remains PARTIAL: this audit does not claim all legal/illegal orthographic permutations, or the extended conventions of Shan, Mon, Karen, Khamti, Pali or Sanskrit, are implemented. Those require language-specific inventories and should not be forced into the Modern Burmese parser.
+
+
+## Unicode 18.0 Myanmar block inventory
+
+The project now pins a generated inventory from the Unicode 18.0.0 UCD for all four Myanmar-related blocks:
+
+| Block | Range | Code points |
+|---|---:|---:|
+| Myanmar | U+1000–U+109F | 160 |
+| Myanmar Extended-B | U+A9E0–U+A9FF | 32 |
+| Myanmar Extended-A | U+AA60–U+AA7F | 32 |
+| Myanmar Extended-C | U+116D0–U+116FF | 48 |
+| **Total** | | **272** |
+
+The inventory records 243 assigned and 29 unassigned/reserved code points. Of the assigned code points, 59 are currently classified as Burmese core structural components (35 consonants, 7 independent vowels, 9 dependent vowel signs, 4 medials, 2 prosodic marks, asat and virama); 16 Myanmar digits/punctuation/symbols are explicitly non-phonological passthrough; 168 other assigned Myanmar-script code points are recognized as Myanmar but remain outside the selected Burmese phonological inventory. Independent vowels have provisional phonemic IPA candidates, not canonical phonetic IPA.
+
+The machine-readable matrix is `data/burmese/grapheme_coverage.csv`; provenance and UCD source blob identifiers are in `data/burmese/grapheme_coverage_manifest.json`. Regenerate it with `scripts/generate_grapheme_coverage.py` after downloading the three pinned UCD 18.0.0 files from [Unicode's UCD release](https://www.unicode.org/Public/18.0.0/ucd/). The generator verifies the exact source blob hashes. This inventory distinguishes Unicode block recognition from Burmese phonological support: being in a Myanmar block never licenses an invented IPA value.

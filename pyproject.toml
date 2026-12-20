@@ -26,4 +26,6 @@ test = ["pytest>=8", "jsonschema>=4.23,<5"]
   "data/burmese/ipa_onsets.csv",
   "data/burmese/ipa_vowels.csv",
   "data/burmese/ipa_independent_vowels.csv",
+  "data/burmese/grapheme_coverage.csv",
+  "data/burmese/grapheme_coverage_manifest.json",
 ]
