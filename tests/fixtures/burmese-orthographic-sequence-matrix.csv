@@ -1,0 +1,13 @@
+case_id,input,input_codepoints,classification,expected_parser_status,comparison_group,scope_note
+"KINZI_BASE","င်္က","U+1004 U+103A U+1039 U+1000","TABLE_SEQUENCE","established","","Unicode Table 16-4 kinzi precedes base"
+"SUBJOINED","က္က","U+1000 U+1039 U+1000","TABLE_SEQUENCE","established","","Virama plus eligible subjoined consonant"
+"MEDIAL_RA_WA_E","ကြွေ","U+1000 U+103C U+103D U+1031","TABLE_SEQUENCE","established","","Unicode 18 worked example"
+"VOWEL_E_AA","ကော","U+1000 U+1031 U+102C","TABLE_SEQUENCE","established","","Unicode 18 composite vowel example"
+"VOWEL_I_U","ကို","U+1000 U+102D U+102F","TABLE_SEQUENCE","established","","Unicode 18 composite vowel example"
+"AA_ASAT","ကာ်","U+1000 U+102C U+103A","TABLE_SEQUENCE","established","","Table 16-4 aa may be followed by asat"
+"MEDIAL_YA_ASAT","ကျ်","U+1000 U+103B U+103A","TABLE_SEQUENCE","established","","Table 16-4 medial ya may be followed by asat"
+"DOT_ASAT_A","ကေ့်","U+1000 U+1031 U+1037 U+103A","CANONICAL_EQUIVALENCE","established","DOT_ASAT","Unicode notes canonical reordering of asat and dot below"
+"DOT_ASAT_B","ကေ့်","U+1000 U+1031 U+103A U+1037","CANONICAL_EQUIVALENCE","established","DOT_ASAT","Canonically equivalent ordering probe"
+"MEDIAL_AFTER_VOWEL","ကေျ","U+1000 U+1031 U+103B","ORDER_CONTRARY","partially_unparsed","","Medial follows vowel instead of preceding it"
+"VIRAMA_AFTER_VOWEL","ကေ္က","U+1000 U+1031 U+1039 U+1000","ORDER_CONTRARY","invalid","","Virama is not licensed after vowel signs"
+"UNICODE_CONTRACTION_YEOKYAW","ယောက်ျား","U+101A U+1031 U+102C U+1000 U+103A U+103B U+102C U+1038","UNICODE_WORKED_EXAMPLE","partially_unparsed","","Unicode 18 contraction example; source-valid sequence remains only partially represented by current parser"
