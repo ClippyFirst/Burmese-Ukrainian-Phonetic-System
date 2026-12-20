@@ -10,7 +10,7 @@ Richard Ishida's *Myanmar (Burmese) Orthography Notes* §Consonant repetition an
 - `ယောက်ျား`, segmented in the source as `ယော,က်ျား`;
 - `ကျွန်ုပ်`, segmented in the source as `ကျွ,န်ု,ပ်`.
 
-Both sources give the same two lexical examples. Unicode calls the consonant “double-acting” and supplies encoded sequences plus broad IPA examples. Ishida additionally notes the unusual position of ASAT between the consonant and a following medial or vowel sign. Source locators: Ishida §Consonant repetition, lines 896–918, updated 2026-04-28; Unicode 18.0.0 §16.3.1, “Contractions”.
+Both sources give the same two lexical examples. Unicode calls the consonant “double-acting” and supplies encoded sequences plus broad IPA examples (`/jaʊʔ.t͡ɕá/` for `ယောက်ျား`; `/t͡ɕən.noʊʔ/` for `ကျွန်ုပ်`). Ishida's transcription for `ကျွန်ုပ်` is `/tɕʊ̀N.noʊʔ/`, so the sources do not provide one uniform narrow phonetic target. The project therefore records the orthographic contraction only and does not select or synthesize canonical IPA from these differing transcriptions. Ishida additionally notes the unusual position of ASAT between the consonant and a following medial or vowel sign. Source locators: Ishida §Consonant repetition, lines 896–918, updated 2026-04-28; Unicode 18.0.0 §16.3.1, “Contractions”.
 
 ## Parser representation
 
