@@ -46,3 +46,28 @@ test("methodology page shares the heritage design tokens and retains document co
   expect(paper).not.toBe("rgba(0, 0, 0, 0)");
   await expect(page.getByRole("link", { name: "Сервіс", exact: true })).toBeVisible();
 });
+
+
+test("legacy methodology page keeps pipeline evidence while using the heritage palette", async ({ page }) => {
+  await page.goto("/methodology.html");
+  await expect(page.locator("main.page")).toBeVisible();
+  await expect(page.locator("h1")).toBeVisible();
+  await expect(page.locator("#s3")).toContainText("фонемний кандидат");
+  await expect(page.locator("#s8")).toContainText("Google Burmese WFST");
+  const accent = await page.locator("html").evaluate(element =>
+    getComputedStyle(element).getPropertyValue("--accent").trim()
+  );
+  expect(accent).toBe("#963b32");
+});
+
+test("compact mobile viewport keeps the service within the screen width", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto("/");
+  await expect(page.locator("#source")).toBeVisible();
+  const dimensions = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    content: document.documentElement.scrollWidth
+  }));
+  expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
+  await expect(page.locator("#example")).toHaveCSS("min-height", "44px");
+});
