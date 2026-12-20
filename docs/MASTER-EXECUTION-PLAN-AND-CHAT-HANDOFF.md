@@ -4546,3 +4546,16 @@ No independent adjudicated IPA gold exists; pronunciation accuracy remains NOT_A
 - **Visual audit limit:** live page structure and source were inspected. A screenshot URL was produced, but the image could not be retrieved and inspected in this environment; the source audit records this limitation explicitly.
 - **External skill installation:** available Superpowers skills were invoked for brainstorming, planning, TDD and verification guidance. The five external skill repositories were inspected at README level, but could not be installed in the agent runtime because direct GitHub network access was unavailable. They were not added as runtime dependencies.
 - **Status:** implementation PARTIAL pending exact-head CI, screenshot/viewport review and manual accessibility review. No merge, release or production deployment.
+
+
+## Final UI redesign verification addendum — 2026-12-20
+
+- Final implementation head at verification: `d719fd8005d29fe77da9962c881f2413a2cb6adc`; PR [#250](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/pull/250) remains OPEN, unmerged, mergeable.
+- Required PR Tests workflow [#50672161122](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50672161122): **SUCCESS** — 412 Python tests +68 subtests; npm audit 0 vulnerabilities; production build; generated web-data drift; Node tests; Playwright built-site suite **86/86 passed**.
+- The first browser run exposed five presentation/compatibility regressions: old beta-notice wording, primary navigation labels/path, 4px tablet art overflow, low-contrast Burmese placeholder and a strict test locator. These were corrected; the subsequent run found only the exact lexical-gold-corpus caveat wording mismatch, which was corrected as well. The final exact-head run passed all 86 browser tests.
+- Structural comparison confirms **36/36 existing index IDs preserved**, no duplicate IDs, and all `data-copy` / `data-method-panel` values preserved. The restrictive Content Security Policy was retained.
+- No Python/JS phonology, IPA, Ukrainian adapter, MLCTS, providers, models, generated data, benchmarks or source evidence were changed.
+- Pages workflow [#50672161107](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50672161107) remained pending at this checkpoint; no deployment is claimed. PR is not merged.
+- Screenshot-based visual review could not be completed: the screenshot capture connector returned a URL, but this environment could not retrieve/inspect the image. Manual keyboard, screen-reader, forced-colors, zoom/reflow and real-device touch QA remain open. Do not claim WCAG conformance.
+- External skill repositories were inspected at README level but could not be installed into the runtime because outbound GitHub DNS resolution failed and the Superdesign CLI preflight timed out. Available Superpowers workflows were used; no external skill package was added as a runtime dependency.
+- **Disposition:** implementation and automated engineering verification DONE_VERIFIED; screenshot-based design sign-off and manual accessibility review PARTIAL; pronunciation accuracy remains NOT_ASSESSED. No merge, release or production deployment.
