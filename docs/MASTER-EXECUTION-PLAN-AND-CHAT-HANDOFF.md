@@ -4559,3 +4559,17 @@ No independent adjudicated IPA gold exists; pronunciation accuracy remains NOT_A
 - Screenshot-based visual review could not be completed: the screenshot capture connector returned a URL, but this environment could not retrieve/inspect the image. Manual keyboard, screen-reader, forced-colors, zoom/reflow and real-device touch QA remain open. Do not claim WCAG conformance.
 - External skill repositories were inspected at README level but could not be installed into the runtime because outbound GitHub DNS resolution failed and the Superdesign CLI preflight timed out. Available Superpowers workflows were used; no external skill package was added as a runtime dependency.
 - **Disposition:** implementation and automated engineering verification DONE_VERIFIED; screenshot-based design sign-off and manual accessibility review PARTIAL; pronunciation accuracy remains NOT_ASSESSED. No merge, release or production deployment.
+
+
+## Final status correction — exact PR head 2026-12-20
+
+This addendum supersedes earlier pending-status statements above.
+
+- Exact UI redesign PR head: `8d6d5f40546edd5baa3f83a4cb05a5f68e7b2161`.
+- Required PR test workflow [#50672409645](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50672409645): **SUCCESS**. It passed 412 Python tests + 68 subtests, npm audit (0 vulnerabilities), build, generated-data drift check, Node tests and 86 Playwright built-site tests.
+- Pages workflow [#50672409602](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50672409602): overall workflow **SUCCESS**; the build job completed, including the pinned Google Burmese WFST build, browser-model export, parity check, production build, npm tests, Playwright suite and Pages artifact upload. The deploy job was **SKIPPED BY DESIGN** because this run was triggered by `pull_request`; `.github/workflows/pages.yml` explicitly deploys only for non-PR events. Therefore this run validates the Pages build artifact but does **not** publish the PR branch to the live Pages site.
+- PR [#250](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/pull/250) remains open and unmerged. Production publication requires merging the PR (or an explicitly authorized non-PR deployment); neither is claimed here.
+- Screenshot-based visual inspection and manual keyboard/screen-reader/forced-colors/zoom/reflow/real-device checks remain open. Automated Playwright coverage is not a substitute for those checks and does not establish WCAG conformance.
+- External skill repositories could not be installed into this runtime because outbound GitHub DNS was unavailable and the Superdesign CLI preflight timed out; available Superpowers guidance was used instead.
+
+**Disposition:** implementation and automated engineering verification are complete; Pages build artifact is verified; production deployment and manual visual/accessibility sign-off are not complete. Linguistic accuracy was not evaluated by this UI-only change.
