@@ -14,12 +14,18 @@ def load_cases():
         return list(csv.DictReader(stream))
 
 
+def decode_codepoints(value: str) -> str:
+    return "".join(chr(int(item.removeprefix("U+"), 16)) for item in value.split())
+
+
 def test_unicode18_sequence_matrix_preserves_source_and_expected_structure():
     cases = load_cases()
     assert len(cases) >= 10
 
     for case in cases:
-        result = parse_burmese(case["input"])
+        source = decode_codepoints(case["input_codepoints"])
+        assert source == case["input"], case["case_id"]
+        result = parse_burmese(source)
         assert result["normalized"] == "".join(result["graphemes"]), case["case_id"]
         assert len(result["syllables"]) == 1, case["case_id"]
         assert result["syllables"][0]["status"] == case["expected_parser_status"], case["case_id"]
@@ -28,8 +34,8 @@ def test_unicode18_sequence_matrix_preserves_source_and_expected_structure():
 
 def test_canonically_equivalent_dot_below_asat_orders_normalize_identically():
     cases = {case["case_id"]: case for case in load_cases()}
-    first = parse_burmese(cases["DOT_ASAT_A"]["input"])
-    second = parse_burmese(cases["DOT_ASAT_B"]["input"])
+    first = parse_burmese(decode_codepoints(cases["DOT_ASAT_A"]["input_codepoints"]))
+    second = parse_burmese(decode_codepoints(cases["DOT_ASAT_B"]["input_codepoints"]))
 
     assert first["normalized"] == second["normalized"]
     assert first["syllables"][0]["status"] == "established"
