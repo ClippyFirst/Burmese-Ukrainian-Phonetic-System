@@ -246,6 +246,7 @@ test("independent vowels receive source-backed provisional IPA but remain non-ca
   assert.equal(result.ipa, null);
   assert.equal(result.provisional_ipa, "ʔḭ");
   assert.equal(result.provisional_status, "PROVISIONAL_SEGMENTAL_ONLY");
+  assert.equal(result.analysis_level, "phonemic_candidate");
   assert.ok(result.unresolved_features.includes("profile_adjudication"));
   assert.ok(result.unresolved_features.includes("independent_vowel_gold_validation"));
   assert.ok(result.rule_ids.length);

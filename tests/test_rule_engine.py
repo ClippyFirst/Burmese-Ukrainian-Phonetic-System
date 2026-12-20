@@ -193,6 +193,7 @@ def test_independent_vowels_have_source_backed_provisional_ipa_but_no_canonical_
     assert trace["rule_id"] == "GOOGLE2020-INDEPENDENT-VOWEL-1023"
     assert trace["source_locator"]
     assert trace["profile_scope"]
+    assert trace["analysis_level"] == "phonemic_candidate"
     assert "LREC2020_BURMESE" in trace["evidence"]
     assert "GOOGLE_MY_G2P_FST" in trace["evidence"]
     assert "profile_adjudication" in trace["unresolved_features"]

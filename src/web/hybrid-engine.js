@@ -140,6 +140,7 @@ export function analyzeHybrid(segments, googleModel = null) {
         source_ids: segment.phonology?.source_ids || [],
         source_locator: segment.phonology?.source_locator || null,
         profile_scope: segment.phonology?.profile_scope || null,
+        analysis_level: segment.phonology?.analysis_level || null,
         rule_ids: segment.phonology?.rule_ids || [],
       },
       profileId || "UNSPECIFIED",

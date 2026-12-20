@@ -37,6 +37,7 @@ def _provisional_preview(syllables: list[dict[str, Any]]) -> dict[str, Any] | No
                 "rule_id": (phonology.get("rule_ids") or ["BURMESE-ANALYSIS-DEPENDENT-SEGMENTAL-PREVIEW-V1"])[0] if is_provisional else None,
                 "source_locator": phonology.get("source_locator"),
                 "profile_scope": phonology.get("profile_scope"),
+                "analysis_level": phonology.get("analysis_level"),
                 "unresolved_graphemes": [],
                 "unresolved_features": list(dict.fromkeys(
                     (phonology.get("unresolved_features") or [])

@@ -59,6 +59,7 @@ export function phonologizeSyllable(syllable) {
         source_ids: evidence(row),
         source_locator: row.source_locator || null,
         profile_scope: row.profile_scope || null,
+        analysis_level: row.analysis_level || null,
       };
     }
     return {

@@ -117,6 +117,7 @@ def phonologize_syllable(
                 "source_ids": list(row["evidence"]),
                 "source_locator": row.get("source_locator"),
                 "profile_scope": row.get("profile_scope"),
+                "analysis_level": row.get("analysis_level"),
             }
         return {
             "status": "NOT_ESTABLISHED",

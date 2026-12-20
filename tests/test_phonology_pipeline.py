@@ -313,6 +313,7 @@ def test_independent_vowels_receive_google_source_candidates_but_not_canonical_i
         assert syllable["phonology"]["status"] == "NOT_ESTABLISHED"
         assert syllable["phonology"]["provisional_ipa"] == candidate
         assert syllable["phonology"]["provisional_status"] == "PROVISIONAL_SEGMENTAL_ONLY"
+        assert syllable["phonology"]["analysis_level"] == "phonemic_candidate"
         assert "profile_adjudication" in syllable["phonology"]["unresolved_features"]
         assert "independent_vowel_gold_validation" in syllable["phonology"]["unresolved_features"]
         assert syllable["phonology"]["rule_ids"]
