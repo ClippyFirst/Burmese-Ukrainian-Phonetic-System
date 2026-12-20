@@ -76,6 +76,18 @@ def segment_graphemes(text: str) -> list[str]:
             )
             if is_shared_coda_onset:
                 break
+            # In a source-attested repeated-consonant spelling, C+ASAT
+            # starts the next syllable as well as closing the previous one.
+            is_shared_coda_onset = (
+                i > start
+                and s[i] in CODA_CONSONANTS
+                and i + 2 < len(s)
+                and s[i + 1] == "\u103a"
+                and (s[i + 2] in MEDIALS or s[i + 2] in VOWEL_SIGNS)
+            )
+            if is_shared_coda_onset:
+                break
+            # Otherwise C+ASAT remains the coda of the current syllable.
             is_coda_base = (
                 i + 1 < len(s)
                 and s[i] in BASE_CONSONANTS
@@ -116,7 +128,7 @@ def _parse_cluster(cluster: str, *, shared_coda_onset: bool = False) -> Syllable
         if not (
             len(cluster) >= 3
             and cluster[0] in CODA_CONSONANTS
-            and cluster[1] == "\\u103a"
+            and cluster[1] == chr(0x103A)
             and (cluster[2] in MEDIALS or cluster[2] in VOWEL_SIGNS)
         ):
             sy.analysis.status = "partially_unparsed"
@@ -264,7 +276,7 @@ def _has_shared_coda_onset_prefix(cluster: str) -> bool:
     return (
         len(cluster) >= 3
         and cluster[0] in CODA_CONSONANTS
-        and cluster[1] == "\\u103a"
+        and cluster[1] == chr(0x103A)
         and (cluster[2] in MEDIALS or cluster[2] in VOWEL_SIGNS)
     )
 
