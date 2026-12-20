@@ -1,0 +1,79 @@
+"""Epitone is a raw-output comparator, never an IPA gold source."""
+import runpy
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / "scripts" / "benchmark_epitone.py"
+build_report = runpy.run_path(str(SCRIPT))["build_report"]
+
+
+def _output(raw="kə˨˩"):
+    import unicodedata
+    return {
+        "status": "OK",
+        "raw_output": raw,
+        "nfd": unicodedata.normalize("NFD", raw),
+        "nfc": unicodedata.normalize("NFC", raw),
+        "tokens": ["k", "ə", "˨˩"],
+        "error_type": None,
+    }
+
+
+def test_report_preserves_raw_and_both_unicode_normalizations():
+    raw = "ka\u0303\u0323˧"
+    report = build_report(
+        ["ကံ"], [_output(raw)], engine_version="0.1.0",
+        fixture_sha256="a" * 64, harness_sha256="b" * 64,
+    )
+    record = report["records"][0]
+    assert record["raw_output"] == raw
+    assert record["nfd"] == "ka\u0303\u0323˧"
+    assert record["nfc"] == "kã\u0323˧"
+
+
+def test_report_keeps_provider_errors_as_records():
+    failed = {
+        "status": "ERROR", "raw_output": None, "nfd": None, "nfc": None,
+        "tokens": None, "error_type": "ValueError",
+    }
+    report = build_report(
+        ["ကေ၊ ကော်။"], [failed], engine_version="0.1.0",
+        fixture_sha256="a" * 64, harness_sha256="b" * 64,
+    )
+    assert report["records"][0]["status"] == "ERROR"
+    assert report["records"][0]["error_type"] == "ValueError"
+
+
+def test_report_never_scores_structural_probes_as_gold():
+    report = build_report(
+        ["ကေ", "ကော်"], [_output(), _output()], engine_version="0.1.0",
+        fixture_sha256="a" * 64, harness_sha256="b" * 64,
+    )
+    assert report["eligible_verified_gold_count"] == 0
+    assert report["exact_match_count"] is None
+    assert report["exact_match_accuracy"] is None
+    assert report["accuracy_status"] == "NOT_ASSESSED_NO_INDEPENDENT_GOLD"
+
+
+def test_report_binds_engine_and_inputs_to_provenance():
+    report = build_report(
+        ["ကေ"], [_output()], engine_version="0.1.0",
+        fixture_sha256="a" * 64, harness_sha256="b" * 64,
+    )
+    provenance = report["provenance"]
+    assert provenance["engine"] == "epitone"
+    assert provenance["engine_version"] == "0.1.0"
+    assert provenance["fixture_sha256"] == "a" * 64
+    assert provenance["harness_sha256"] == "b" * 64
+    assert provenance["wheel_sha256"] == (
+        "371f5633855664173b4349cf2495318827a6883769645b25a49d1c1ea656b965"
+    )
+
+
+def test_report_rejects_mismatched_input_and_output_counts():
+    import pytest
+    with pytest.raises(ValueError, match="one output per input"):
+        build_report(
+            ["ကေ"], [], engine_version="0.1.0",
+            fixture_sha256="a" * 64, harness_sha256="b" * 64,
+        )
