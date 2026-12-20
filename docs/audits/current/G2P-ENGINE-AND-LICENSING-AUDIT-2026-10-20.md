@@ -302,3 +302,53 @@ Current source registry after the SIGMORPHON candidate registration: **107 sourc
 - The tokenized API returns syllable phone tokens but does not preserve punctuation/whitespace spans; the raw string API preserves them. Do not treat the token list as aligned full-text output.
 - The harness records raw/NFD/NFC strings, token scope, residual code points, errors, package version, fixture/harness/wheel hashes and runtime. It explicitly reports independent gold=0 and accuracy=null.
 - **Decision:** keep Epitone as an optional diagnostic comparator only. The source implementation is rule-based and cites general Wikipedia pages for Burmese data; its output has a demonstrated unconsumed-asat case on the structural probes. No canonical IPA promotion, majority vote, accuracy claim or production dependency. Reconsider only after broader source-located coverage, expert profile review and independent gold evaluation.
+
+## Goruut — Burmese provider source audit (2026-12-20)
+
+### Pinned snapshot and direct support evidence
+
+- Repository: [neurlang/goruut](https://github.com/neurlang/goruut), inspected at immutable master snapshot `083762d7fe1118af90be41485acb3b875750c5b9` (2026-12-15).
+- The README explicitly lists **Burmese** among supported languages and describes the product as a word-lexicon lookup plus a pre-trained transformer-based grapheme-to-phoneme model. It also advertises IPA output and tonal-phone support as general product features.
+- Burmese is not merely a README-only claim: `dicts/dicts.go` imports `dicts/burmese`, maps the language name `Burmese` to the embedded language package, and maps the package directory back to that language name.
+- The Burmese package's `language.go` embeds `language.json`, `language_reverse.json`, `missing*` and `weights*.bin.zlib` / `weights*.json.zlib` artifacts.
+- The repository metadata and root LICENSE declare MIT for the repository. No separate license notice was found in the inspected Burmese package directory.
+
+### What is actually present in the Burmese package
+
+Pinned package inventory:
+
+| Artifact | Observed size | Interpretation / limitation |
+|---|---:|---|
+| `language.json` | 12,825 bytes | 442 `Map` keys in the inspected JSON snapshot; keys map orthographic chunks to one or more IPA-like strings. |
+| `language_reverse.json` | 2,524 bytes | 103 reverse-map keys; not a substitute for a forward accuracy corpus. |
+| `missing.all.zlib` | 57,036 bytes | Compressed auxiliary artifact; its contents were not decoded in this review. |
+| `weights8.bin.zlib` | 67,143 bytes | Embedded model artifact; training corpus and exact training recipe are not identified by this file alone. |
+| `weights8_reverse.bin.zlib` | 67,056 bytes | Reverse-direction model artifact. |
+| `weights7.json.zlib` and reverse | 0 bytes each | Empty in the inspected snapshot. |
+| `missing.tsv` and `missing_reverse.tsv` | 0 bytes each | Empty in the inspected snapshot. |
+
+The package directory does **not** contain a `lexicon.tsv`. Goruut's own language-authoring guide says the normal process starts from a lexicon of word-to-IPA rows, derives a language map, aligns and cleans the lexicon, trains the G2P model, and then embeds the resulting artifacts. The absence of the source lexicon in this package means that the Burmese model cannot be independently rebuilt from the inspected package directory using the documented workflow. This is a reproducibility/provenance gap, not proof that no source corpus exists elsewhere.
+
+### Linguistic and evaluation limitations
+
+- The general README feature statement “tonal phones” does not document the Burmese-specific tone/phonation analysis, dialect profile, transcription convention, or the mapping from its output to the project's target IPA convention.
+- The visible forward map contains multiple alternative outputs for many keys, including tone-marked strings. That is useful diagnostic material, but alternatives are not confidence-calibrated predictions or independently adjudicated pronunciations.
+- The README states that the API exposes word tokens but not syllable tokens. A fair comparison with this project's syllable-structured output therefore needs an explicit, reproducible word-to-syllable alignment layer; raw string comparison alone would confound segmentation and phoneme errors.
+- No source-located Burmese held-out evaluation set, dialect-stratified accuracy report, tone/phonation error analysis, or independently adjudicated IPA gold was identified in the inspected repository materials.
+- The model artifacts were not executed in this review. A local clone/build attempt could not resolve GitHub from the execution environment, so no raw Goruut outputs or accuracy numbers are claimed.
+
+### Decision
+
+**Status: SOURCE_REVIEWED; EXECUTION_AND_EVALUATION_PENDING.**
+
+Goruut is a genuine Burmese G2P candidate and should remain on the benchmark shortlist. It is not yet eligible as an independent consensus vote, canonical IPA source, or default runtime provider. Before any integration:
+
+1. Pin and hash the exact executable/model bundle used for the benchmark.
+2. Obtain or document the Burmese training lexicon and its source/licensing lineage, or an explicit maintainer statement that resolves the missing training-data provenance.
+3. Establish the Burmese dialect/profile and IPA/tone/phonation convention represented by the model.
+4. Run the same raw structural and lexical probes used for the other providers, preserving punctuation, unknown characters, and all alternatives.
+5. Align outputs at word and syllable level, then evaluate only against independent, rights-cleared, profile-matched IPA gold.
+6. Report segmental, coda, medial, tone and phonation results separately; keep accuracy `null` while independent gold is zero.
+
+Do not infer accuracy from the language count, artifact presence, output fluency, or agreement with another engine trained on overlapping dictionary material.
+
