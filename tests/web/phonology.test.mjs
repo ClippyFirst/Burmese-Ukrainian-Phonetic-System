@@ -227,7 +227,7 @@ test("closed LA-YA-HA sequence remains withheld because source examples vary by 
 });
 
 
-test("independent vowels are recognized structurally but never given an invented onset IPA", () => {
+test("independent vowels receive source-backed provisional IPA but remain non-canonical", () => {
   const result = phonologizeSyllable({
     raw: "ဣ",
     onset: null,
@@ -244,5 +244,9 @@ test("independent vowels are recognized structurally but never given an invented
   });
   assert.equal(result.status, "NOT_ESTABLISHED");
   assert.equal(result.ipa, null);
-  assert.ok(result.unresolved_features.includes("independent_vowel_realization"));
+  assert.equal(result.provisional_ipa, "ʔḭ");
+  assert.equal(result.provisional_status, "PROVISIONAL_SEGMENTAL_ONLY");
+  assert.ok(result.unresolved_features.includes("profile_adjudication"));
+  assert.ok(result.unresolved_features.includes("independent_vowel_gold_validation"));
+  assert.ok(result.rule_ids.length);
 });

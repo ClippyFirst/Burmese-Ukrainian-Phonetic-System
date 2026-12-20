@@ -160,6 +160,15 @@ function parseCluster(raw,withholdBareInherent=false){
     sy.structure=projectStructure(sy);
     sy.phonology=phonologizeSyllable(sy);
     sy.ipa=sy.phonology.ipa;
+    if(!sy.ipa&&sy.phonology.provisional_ipa&&!googleWfstModel?.available){
+      sy.provisionalIpa=sy.phonology.provisional_ipa;
+      sy.provisionalUk=renderUkrainian(sy.provisionalIpa).text||"";
+      sy.provisionalStatus="PROVISIONAL_SEGMENTAL_ONLY";
+      sy.provisionalRuleId=sy.phonology.rule_ids?.[0]||"GOOGLE2020-INDEPENDENT-VOWEL";
+      sy.provisionalPosition="syllable";
+      sy.provisionalUnresolved=[];
+      sy.provisionalUnresolvedFeatures=sy.phonology.unresolved_features||[];
+    }
     if(!sy.ipa)sy.status="ANALYSIS_DEPENDENT";
     return sy;
   }

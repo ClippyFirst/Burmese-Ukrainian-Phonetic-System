@@ -34,13 +34,16 @@ def _provisional_preview(syllables: list[dict[str, Any]]) -> dict[str, Any] | No
                 "ukrainian": rendered.get("text") or "???",
                 "status": "PROVISIONAL_SEGMENTAL_ONLY",
                 "position": "syllable",
-                "rule_id": "BURMESE-ANALYSIS-DEPENDENT-SEGMENTAL-PREVIEW-V1" if is_provisional else None,
+                "rule_id": (phonology.get("rule_ids") or ["BURMESE-ANALYSIS-DEPENDENT-SEGMENTAL-PREVIEW-V1"])[0] if is_provisional else None,
+                "source_locator": phonology.get("source_locator"),
+                "profile_scope": phonology.get("profile_scope"),
                 "unresolved_graphemes": [],
                 "unresolved_features": list(dict.fromkeys(
-                    ["tone", "phonation", "quantity", "profile_adjudication"]
-                    + (["analysis_dependent_segmental_realization"] if is_provisional else [])
+                    (phonology.get("unresolved_features") or [])
+                    + (["analysis_dependent_segmental_realization"] if is_provisional and not phonology.get("unresolved_features") else [])
                 )),
-                "warnings": ["TONE_NOT_INFERRED", "PROFILE_NOT_INDEPENDENTLY_ADJUDICATED"]
+                "warnings": (["PROFILE_NOT_INDEPENDENTLY_ADJUDICATED"] if "profile_adjudication" in (phonology.get("unresolved_features") or []) else [])
+                    + (["TONE_NOT_INFERRED"] if any(feature in (phonology.get("unresolved_features") or []) for feature in ("tone", "phonation", "quantity")) else [])
                     + (["SOURCE_REGISTRY_ANALYSIS_DEPENDENT"] if is_provisional else [])
                     + (["SOURCE_ANALYSIS_CONFLICT"] if has_source_conflicts else []),
                 "confidence_tier": (
@@ -93,7 +96,7 @@ def _phonological_units(syllables: list[dict[str, Any]]) -> list[dict[str, Any]]
     """Exclude mixed-script passthrough runs, matching the browser's Myanmar boundary."""
     return [
         item for item in syllables
-        if any(is_myanmar(char) and not 0x1040 <= ord(char) <= 0x104B
+        if any(is_myanmar(char) and not 0x1040 <= ord(char) <= 0x104F
                for char in item.get("raw", ""))
     ]
 
@@ -119,7 +122,7 @@ def _phonology_layer_status(syllables: list[dict[str, Any]]) -> str:
     analyses = [item.get("phonology") or {} for item in units]
     if all(item.get("status") == "SEGMENTAL_ONLY" and item.get("ipa") for item in analyses):
         return "SEGMENTAL_ONLY"
-    if any(item.get("segments") for item in analyses):
+    if any(item.get("segments") or item.get("provisional_segments") for item in analyses):
         return "PARTIAL"
     return "NOT_ESTABLISHED"
 

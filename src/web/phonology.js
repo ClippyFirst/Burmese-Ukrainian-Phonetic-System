@@ -1,4 +1,4 @@
-import { ONSETS, VOWELS, SIGNS } from "./generated/data.js";
+import { ONSETS, VOWELS, SIGNS, IPA_INDEPENDENT_VOWELS } from "./generated/data.js";
 
 const VOWEL_IDS_BY_NAME = {
   "MYANMAR VOWEL SIGN E": "e",
@@ -34,6 +34,33 @@ export function phonologizeSyllable(syllable) {
   };
 
   if (syllable.independentVowel) {
+    const row = IPA_INDEPENDENT_VOWELS[syllable.independentVowel];
+    if (row?.ipa && row.status === "analysis_dependent" && evidence(row).length) {
+      const tokens = String(row.ipa_tokens || "").split(";").map(value => value.trim()).filter(Boolean);
+      const provisionalSegments = tokens.map((token, index) => ({
+        kind: index === 0 ? "onset" : "vowel",
+        source: syllable.independentVowel,
+        ipa: token,
+        status: "analysis_dependent",
+        evidence: evidence(row),
+        source_locator: row.source_locator || null,
+        rule_id: row.rule_id || null,
+      }));
+      return {
+        status: "NOT_ESTABLISHED",
+        ipa: null,
+        provisional_ipa: row.ipa,
+        provisional_status: "PROVISIONAL_SEGMENTAL_ONLY",
+        segments: [],
+        provisional_segments: provisionalSegments,
+        unresolved_features: String(row.unresolved_features || "").split(";").map(value => value.trim()).filter(Boolean),
+        represented_features: String(row.represented_features || "").split(";").map(value => value.trim()).filter(Boolean),
+        rule_ids: row.rule_id ? [row.rule_id] : [],
+        source_ids: evidence(row),
+        source_locator: row.source_locator || null,
+        profile_scope: row.profile_scope || null,
+      };
+    }
     return {
       status: "NOT_ESTABLISHED",
       ipa: null,

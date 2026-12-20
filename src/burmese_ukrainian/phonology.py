@@ -50,6 +50,10 @@ def _load_cached(data_dir: str) -> dict[str, dict[str, dict[str, Any]]]:
         "vowels": _read_registry(
             root / "ipa_vowels.csv", "id", {"id", "ipa", "status", "evidence"}
         ),
+        "independent_vowels": _read_registry(
+            root / "ipa_independent_vowels.csv", "character",
+            {"character", "ipa", "ipa_tokens", "status", "evidence"}
+        ),
     }
 
 
@@ -78,8 +82,42 @@ def phonologize_syllable(
     registry: dict[str, dict[str, dict[str, Any]]] | None = None,
 ) -> dict[str, Any]:
     """Return a typed, evidence-carrying segmental analysis without guessing gaps."""
-    independent_vowel = syllable.get("independent_vowel")
+    source = registry if registry is not None else load_phonology_registry()
+    independent_vowel = syllable.get("independent_vowel") or {}
     if independent_vowel:
+        character = independent_vowel.get("character", "")
+        row = source.get("independent_vowels", {}).get(character)
+        if row and row.get("ipa") and row.get("status") == "analysis_dependent" and row.get("evidence"):
+            tokens = [item.strip() for item in (row.get("ipa_tokens") or "").split(";") if item.strip()]
+            provisional_segments = []
+            for index, token in enumerate(tokens):
+                segment = {
+                    "kind": "onset" if index == 0 else "vowel",
+                    "source": character,
+                    "ipa": token,
+                    "status": "analysis_dependent",
+                    "evidence": list(row["evidence"]),
+                    "rule_id": row.get("rule_id"),
+                }
+                if row.get("source_locator"):
+                    segment["source_locator"] = row["source_locator"]
+                provisional_segments.append(segment)
+            unresolved = [item.strip() for item in (row.get("unresolved_features") or "").split(";") if item.strip()]
+            represented = [item.strip() for item in (row.get("represented_features") or "").split(";") if item.strip()]
+            return {
+                "status": "NOT_ESTABLISHED",
+                "ipa": None,
+                "provisional_ipa": row["ipa"],
+                "provisional_status": "PROVISIONAL_SEGMENTAL_ONLY",
+                "segments": [],
+                "provisional_segments": provisional_segments,
+                "unresolved_features": unresolved,
+                "represented_features": represented,
+                "rule_ids": [row["rule_id"]] if row.get("rule_id") else [],
+                "source_ids": list(row["evidence"]),
+                "source_locator": row.get("source_locator"),
+                "profile_scope": row.get("profile_scope"),
+            }
         return {
             "status": "NOT_ESTABLISHED",
             "ipa": None,
@@ -87,8 +125,6 @@ def phonologize_syllable(
             "unresolved_features": ["independent_vowel_realization", *_PROSODIC_GAPS],
             "rule_ids": [],
         }
-
-    source = registry if registry is not None else load_phonology_registry()
     segments: list[dict[str, Any]] = []
     blocking: list[str] = []
     unresolved: list[str] = []

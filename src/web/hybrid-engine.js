@@ -100,13 +100,17 @@ function adaptationForCandidate(candidate) {
 function projectCandidateMetadata(segment) {
   const phonology = segment.phonology || {};
   const unresolvedFeatures = [...(phonology.unresolved_features || [])];
+  const represented = new Set(phonology.represented_features || []);
   if (!["ESTABLISHED", "WELL_SUPPORTED"].includes(segment.prosodyStatus || segment.toneStatus || "")) {
     for (const feature of ["tone", "phonation", "quantity", "profile_adjudication"]) {
-      if (!unresolvedFeatures.includes(feature)) unresolvedFeatures.push(feature);
+      if (!represented.has(feature) && !unresolvedFeatures.includes(feature)) unresolvedFeatures.push(feature);
     }
   }
+  const sourceSegments = Array.isArray(phonology.segments) && phonology.segments.length
+    ? phonology.segments
+    : Array.isArray(phonology.provisional_segments) ? phonology.provisional_segments : [];
   return {
-    segments: Array.isArray(phonology.segments) ? phonology.segments : [],
+    segments: sourceSegments,
     unresolvedFeatures,
   };
 }
@@ -130,7 +134,14 @@ export function analyzeHybrid(segments, googleModel = null) {
     const projectCandidate = deterministicIpa ? typedCandidate(
       "PROJECT_RULES", deterministicIpa,
       deterministicEstablished ? segment.status : "PARTIAL",
-      { engine: "project deterministic browser rules", prosody_status: prosodyStatus },
+      {
+        engine: "project source-located browser rules",
+        prosody_status: prosodyStatus,
+        source_ids: segment.phonology?.source_ids || [],
+        source_locator: segment.phonology?.source_locator || null,
+        profile_scope: segment.phonology?.profile_scope || null,
+        rule_ids: segment.phonology?.rule_ids || [],
+      },
       profileId || "UNSPECIFIED",
       projectCandidateMetadata(segment),
     ) : null;

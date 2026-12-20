@@ -292,10 +292,23 @@ def test_lateralized_ya_ha_sequence_is_not_promoted_in_closed_syllables():
     assert phonology.get("rule_ids") != ["MEDIAL_HA_SIBILANT_FUSION"]
 
 
-def test_independent_vowels_are_recognized_but_ipa_is_withheld_without_a_source_mapping():
-    for source in ("ဣ", "ဤ", "ဥ", "ဦ", "ဧ", "ဩ", "ဪ"):
+def test_independent_vowels_receive_google_source_candidates_but_not_canonical_ipa():
+    expected = {
+        "ဣ": "ʔḭ",
+        "ဤ": "ʔì",
+        "ဥ": "ʔṵ",
+        "ဦ": "ʔù",
+        "ဧ": "ʔè",
+        "ဩ": "ʔɔ́",
+        "ဪ": "ʔɔ̀",
+    }
+    for source, candidate in expected.items():
         syllable = to_ipa(source)["syllables"][0]
         assert syllable["independent_vowel"]["character"] == source
         assert syllable["ipa"] is None
         assert syllable["phonology"]["status"] == "NOT_ESTABLISHED"
-        assert "independent_vowel_realization" in syllable["phonology"]["unresolved_features"]
+        assert syllable["phonology"]["provisional_ipa"] == candidate
+        assert syllable["phonology"]["provisional_status"] == "PROVISIONAL_SEGMENTAL_ONLY"
+        assert "profile_adjudication" in syllable["phonology"]["unresolved_features"]
+        assert "independent_vowel_gold_validation" in syllable["phonology"]["unresolved_features"]
+        assert syllable["phonology"]["rule_ids"]

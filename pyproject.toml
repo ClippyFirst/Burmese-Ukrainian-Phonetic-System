@@ -25,4 +25,5 @@ test = ["pytest>=8", "jsonschema>=4.23,<5"]
 "share/burmese-ukrainian-phonetic-system/data/burmese" = [
   "data/burmese/ipa_onsets.csv",
   "data/burmese/ipa_vowels.csv",
+  "data/burmese/ipa_independent_vowels.csv",
 ]
