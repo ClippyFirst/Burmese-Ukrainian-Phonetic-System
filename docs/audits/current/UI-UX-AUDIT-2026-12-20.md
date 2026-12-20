@@ -1,0 +1,57 @@
+# UI/UX source audit — 2026-12-20
+
+## Scope and evidence
+
+Target: public Burmese → Ukrainian converter and methodology pages.
+
+Reviewed current-main source: `index.html`, `system.html`, `methodology.html`, `src/web/styles.css`, `src/web/app.js`, `tests/browser/converter.spec.js`, `docs/DESIGN-SYSTEM.md`, `docs/PRODUCT-REQUIREMENTS.md`, `docs/ARCHITECTURE.md`, `docs/GLOSSARY.md`, `docs/agents/codebase-map.md` and the current execution handoff.
+
+This is a source-and-content audit. A fresh screenshot URL was produced by the available capture connector, but the environment did not provide a permitted way to retrieve and inspect the actual image in this run. Therefore no screenshot-based visual finding or claim of visual browser inspection is made. Interaction behavior and actual viewport rendering require CI/browser evidence and manual follow-up.
+
+## Findings
+
+### P1 — The first screen did not establish a strong task hierarchy
+
+The hero, dense beta notice, input workspace and result structure used broadly similar surfaces and visual weight. The primary action was present, but the page did not have a clear editorial focus that directed attention from input to result.
+
+**Change:** a restrained bilingual hero and clear numbered task sections; compact navigation; beta caveat collapsed by default.
+
+### P1 — The result hierarchy did not sufficiently distinguish primary output from supporting evidence
+
+Ukrainian practical output, MLCTS, IPA and diagnostics appeared as a dense set of comparable result cards. The research details were collapsed, but the first-level result layout did not sufficiently distinguish the user-facing result from supporting representations.
+
+**Change:** Ukrainian output is a full-width primary result; IPA and MLCTS are supporting cards; research diagnostics remain in a progressive disclosure.
+
+### P1 — Research diagnostics compete with everyday use when their purpose is not clear
+
+Provider outputs, output-level controls, romanization adaptation and structural analysis are valuable to researchers, but should not be the default visual destination for a first-time user.
+
+**Change:** preserve all existing diagnostics and controls, but group them under a single research drawer, closed by default.
+
+### P2 — Cultural identity was under-specified in the live interface
+
+The former mark and palette conveyed a general Myanmar identity, but there was little coherent relationship between the brand, typography, layout and material language. The design-system document described flag-derived accents but did not translate them into a distinctive visual system.
+
+**Change:** use a restrained Myanmar lacquerware-inspired material palette (warm paper, lacquer, jade, brass), Burmese script as a typographic accent and abstract ornamental geometry. Avoid generic pagoda art, sacred imagery and flag-like decorative stripes.
+
+### P2 — The methodology pages were not fully unified
+
+The service and system pages used a shared stylesheet, while the older `methodology.html` retained a separate inline visual system.
+
+**Change:** align both the current system page and legacy methodology page with the same palette and editorial treatment.
+
+### P2 — Responsive acceptance was documented but not represented as a focused UI regression
+
+Existing browser coverage concentrated on converter behavior and linguistic contracts. A dedicated test for the new service hierarchy and mobile page overflow was missing.
+
+**Change:** add browser acceptance coverage for primary task hierarchy, result-layer separation, collapsed research controls, mobile overflow/touch target and methodology-page styling.
+
+## Protected behavior
+
+No changes to parser, phonology, IPA, Ukrainian adaptation, MLCTS, provider logic, model assets, generated data, source evidence, or benchmark status. The visual redesign preserves the public DOM IDs and data attributes used by `src/web/app.js`.
+
+## Remaining verification limits
+
+- Screenshot-based visual acceptance is not yet evidenced in this run.
+- Manual keyboard, screen-reader, forced-colors, 200–400% zoom/reflow and real-device touch QA remain open.
+- A passing engineering suite does not establish Burmese pronunciation accuracy or WCAG conformance.
