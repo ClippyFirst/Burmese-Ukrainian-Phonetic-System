@@ -31,6 +31,9 @@ def test_unicode_18_inventory_covers_all_four_myanmar_blocks():
     assert manifest["row_count"] == 272
     assert manifest["assigned_count"] == 243
     assert manifest["independent_vowel_candidate_count"] == 7
+    assert manifest["myanmar_script_range_count"] == 51
+    assert manifest["myanmar_script_codepoint_count"] == 243
+    assert manifest["script_myanmar_outside_coverage_blocks"] == []
     assert Counter(row["coverage_class"] for row in rows) == Counter(manifest["class_counts"])
     assert all(is_myanmar(chr(codepoint)) for codepoint in expected)
 

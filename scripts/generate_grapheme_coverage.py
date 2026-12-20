@@ -140,6 +140,10 @@ def build_rows(unicode_data: Path, scripts: Path, blocks: Path) -> tuple[list[di
     }
     unicode_records = parse_unicode_data(unicode_data, target_codepoints)
     script_ranges = parse_script_ranges(scripts)
+    myanmar_script_ranges = [item for item in script_ranges if item[2] == "Myanmar"]
+    for start, end, _property in myanmar_script_ranges:
+        if not any(block_start <= start and end <= block_end for block_start, block_end in block_ranges.values()):
+            raise ValueError(f"Script=Myanmar range {start:04X}..{end:04X} is outside the four audited blocks")
     block_for = {
         codepoint: block_name
         for block_name, (start, end) in block_ranges.items()
@@ -173,6 +177,8 @@ def build_manifest(rows: list[dict[str, str]], block_ranges: dict[str, tuple[int
         name: sum(row["block"] == name for row in rows)
         for name in sorted(block_ranges, key=lambda key: block_ranges[key][0])
     }
+    script_ranges = parse_script_ranges(scripts)
+    myanmar_script_ranges = [item for item in script_ranges if item[2] == "Myanmar"]
     files = {
         "UnicodeData": {"path": SOURCE_PATHS["UnicodeData"], "git_blob_sha": git_blob_sha(unicode_data)},
         "Scripts": {"path": SOURCE_PATHS["Scripts"], "git_blob_sha": git_blob_sha(scripts)},
@@ -195,6 +201,9 @@ def build_manifest(rows: list[dict[str, str]], block_ranges: dict[str, tuple[int
         "class_counts": class_counts,
         "block_counts": block_counts,
         "independent_vowel_candidate_count": sum(row["ipa_status"] == "PROVISIONAL_PHONEMIC_CANDIDATE" for row in rows),
+        "myanmar_script_range_count": len(myanmar_script_ranges),
+        "myanmar_script_codepoint_count": sum(end - start + 1 for start, end, _property in myanmar_script_ranges),
+        "script_myanmar_outside_coverage_blocks": [],
         "note": "Unicode assignment and Script properties are inventory facts; project coverage_class/parser_status/ipa_status describe this repository's current implementation, not the Unicode standard.",
     }
 

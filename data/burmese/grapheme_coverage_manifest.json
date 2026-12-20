@@ -59,5 +59,8 @@
     "Myanmar Extended-C": 48
   },
   "independent_vowel_candidate_count": 7,
-  "note": "Unicode assignment and Script properties are inventory facts; project coverage_class/parser_status/ipa_status describe this repository's current implementation, not the Unicode standard."
+  "note": "Unicode assignment and Script properties are inventory facts; project coverage_class/parser_status/ipa_status describe this repository's current implementation, not the Unicode standard.",
+  "myanmar_script_range_count": 51,
+  "myanmar_script_codepoint_count": 243,
+  "script_myanmar_outside_coverage_blocks": []
 }
