@@ -258,7 +258,7 @@ test("hybrid exposes source-attested shared coda-onset links without inventing I
   ]);
   assert.deepEqual(result.sharedCodaOnsetBoundaries, [{
     left_syllable_index:0,right_syllable_index:1,character:"က",
-    status:"SOURCE_ATTESTED_ORTHOGRAPHIC_PATTERN",
+    status:"SOURCE_SCOPED_PATTERN_CANDIDATE",
     source_id:"R12A_BURMESE_ORTHOGRAPHY_2026",
     source_locator:"Consonant repetition, lines 896–918; examples ယောက်ျား and ကျွန်ုပ်",
     canonical_ipa:null,
