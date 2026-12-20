@@ -141,13 +141,12 @@ function projectStructure(sy){
     raw:sy.raw,
     codepoints:Array.from(sy.raw,ch=>"U+"+ch.codePointAt(0).toString(16).toUpperCase().padStart(4,"0")),
     onset:sy.onset||null,
-    onset_shared_from_previous_coda:Boolean(sy.sharedCodaOnset),
     kinzi:Boolean(sy.kinzi||sy.kinziCoda),
     conjunct:[...sy.conjunct],
     medials:sy.medials.map(m=>MEDIALS[m]?.id||null),
     vowel_signs:sy.vowels.map(v=>vowelIds[SIGNS[v]?.unicode_name]||null),
     inherent_vowel_status:sy.onset?(sy.vowels.length?"overridden":"present_or_contextually_suppressed"):null,
-    coda:coda?{...coda,shared_with_next_onset:Boolean(sy.sharedCodaOnsetTarget)}:null,
+    coda:coda?{...coda}:null,
     tone_mark:mark==="့"?"dot_below":mark==="း"?"visarga":null,
     analysis_status:sy.structureStatus||"established"
   };
