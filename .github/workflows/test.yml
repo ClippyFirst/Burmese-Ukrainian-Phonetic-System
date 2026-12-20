@@ -7,6 +7,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - name: Load Impeccable project context
+        if: github.ref == 'refs/heads/redesign/dual-path-ukrainian-transcription-2026-12-20'
+        run: sh agent-skills/upstream/impeccable/.agents/skills/impeccable/scripts/impeccable context --target index.html
+      - name: Generate Impeccable replacement-world assignment
+        if: github.ref == 'refs/heads/redesign/dual-path-ukrainian-transcription-2026-12-20'
+        run: sh agent-skills/upstream/impeccable/.agents/skills/impeccable/scripts/impeccable concept-seed --scope direction --mode operate --replace-world --print
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
