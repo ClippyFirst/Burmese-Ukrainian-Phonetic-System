@@ -81,3 +81,12 @@ GitHub Actions test workflow passed on `d719fd8005d29fe77da9962c881f2413a2cb6adc
 - Base-to-branch DOM comparison: all 36 IDs preserved; no duplicate or removed IDs; all `data-copy` and `data-method-panel` contracts preserved.
 
 The separate Pages workflow had not yet reported a final result at this checkpoint. No deployment is claimed. Screenshot-based visual sign-off and manual accessibility review remain open.
+
+
+## Final workflow status correction — exact PR head
+
+The exact redesign head `8d6d5f40546edd5baa3f83a4cb05a5f68e7b2161` passed the required PR test workflow [#50672409645](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50672409645): 412 Python tests + 68 subtests, zero npm audit vulnerabilities, build, generated-data drift check, Node tests and 86 Playwright built-site tests.
+
+The Pages workflow [#50672409602](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50672409602) also completed successfully at the workflow level. Its **build** job succeeded, including the pinned Google Burmese WFST generation, browser-model export/parity check, browser tests and Pages artifact upload. Its **deploy** job was skipped because GitHub Pages deployment is explicitly disabled for `pull_request` events in `.github/workflows/pages.yml`. This is a successful production-build validation, **not a live deployment**. PR #250 remains open and unmerged.
+
+Screenshot inspection and manual accessibility checks remain outstanding; do not infer WCAG conformance from automated tests.
