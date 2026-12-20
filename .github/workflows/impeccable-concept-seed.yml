@@ -1,0 +1,25 @@
+name: Impeccable replacement-world concept seed
+
+on:
+  push:
+    branches:
+      - redesign/dual-path-ukrainian-transcription-2026-12-20
+    paths:
+      - .github/workflows/impeccable-concept-seed.yml
+
+permissions:
+  contents: read
+
+jobs:
+  concept-seed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out project and pinned skill sources
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Load Impeccable project context
+        run: sh agent-skills/upstream/impeccable/.agents/skills/impeccable/scripts/impeccable context --target index.html
+      - name: Generate replacement visual-world assignment
+        run: sh agent-skills/upstream/impeccable/.agents/skills/impeccable/scripts/impeccable concept-seed --scope direction --mode operate --replace-world --print
