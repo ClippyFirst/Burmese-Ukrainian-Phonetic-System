@@ -97,3 +97,17 @@ Screenshot inspection and manual accessibility checks remain outstanding; do not
 Current PR head `fe39b1793ccbf292b1c8c8f1d4bc77f92fe0e50a` passed complete workflow [#50673293472](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50673293472), including Python/wheel checks, npm audit, production build, generated-data drift, Node and Playwright built-site tests.
 
 The UI PR #250 and the active pipeline PR #249 both modify `methodology.html` and the master execution handoff. Reconcile those shared files before merging; the UI PR remains open and unmerged. The Pages build is validated, but the PR event skips the deploy job. Screenshot inspection and manual accessibility checks remain outstanding.
+
+
+## Stacked integration audit — 2026-12-20
+
+The UI redesign is now reconciled with the parallel Burmese IPA pipeline branch rather than left as a conflicting main-based PR.
+
+- Integration branch: `integration/myanmar-heritage-ui-ux`.
+- Parent/base: `feat/burmese-full-ipa-pipeline-2026-12-20` (PR #249, still draft).
+- The dependent UI diff contains exactly 11 files. It introduces no parser, phonology, IPA registry, generated-data, provider, or benchmark changes.
+- `methodology.html` was reconciled by retaining the pipeline branch's source-backed independent-vowel candidate tables and Google WFST descriptions while applying the Myanmar heritage CSS design.
+- `docs/MASTER-EXECUTION-PLAN-AND-CHAT-HANDOFF.md` retains the pipeline branch's execution ledger and includes the UI redesign scope and integration disposition.
+- The UI change is now represented as a dependent PR against #249. It must not be merged to main before its parent PR is accepted and merged, unless it is explicitly rebased and retested against the resulting main.
+- The original standalone UI PR #250 is superseded by the stacked PR and should be closed after the replacement PR is confirmed.
+- Automated exact-head verification is required on this integrated branch. Screenshot-based visual sign-off and manual accessibility review remain outstanding; no WCAG claim is made.
