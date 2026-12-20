@@ -320,7 +320,6 @@ def project_syllable_structure(syllable: dict) -> dict:
         "raw": syllable.get("raw", ""),
         "codepoints": list(syllable.get("codepoints", [])),
         "onset": onset.get("character"),
-        "onset_shared_from_previous_coda": bool(onset.get("shared_from_previous_coda")),
         "kinzi": bool(kinzi),
         "conjunct": [item.get("character") for item in syllable.get("conjunct", [])],
         "medials": [item.get("id") for item in syllable.get("medials", [])],
@@ -330,11 +329,14 @@ def project_syllable_structure(syllable: dict) -> dict:
             "character": coda.get("character"),
             "marker": coda.get("marker"),
             "orthographic_function": coda.get("orthographic_function"),
-            "shared_with_next_onset": bool(coda.get("shared_with_next_onset")),
         } if coda else None),
         "tone_mark": tone_mark.get("marker"),
         "analysis_status": syllable.get("status", "established"),
     }
+    if onset.get("shared_from_previous_coda"):
+        projection["onset_shared_from_previous_coda"] = True
+    if coda.get("shared_with_next_onset") and projection["coda"]:
+        projection["coda"]["shared_with_next_onset"] = True
     independent_vowel = syllable.get("independent_vowel") or {}
     if independent_vowel:
         projection["independent_vowel"] = independent_vowel.get("character")
