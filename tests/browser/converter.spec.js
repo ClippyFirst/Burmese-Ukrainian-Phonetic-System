@@ -768,7 +768,8 @@ test("independent Burmese vowels can receive an external candidate but no canoni
   await expect(page.locator("#ipa")).toContainText("???");
   await expect(page.locator("#uk-status")).toContainText("IPA: ANALYSIS_DEPENDENT");
   await expect(page.locator("#hybrid-provider-results")).toContainText("Epitran");
-  await expect(page.locator("#syllables")).toContainText("ʔḭ");
+  await expect(page.locator("#syllables")).toContainText("ʔ");
+  await expect(page.locator("#syllables")).toContainText("ḭ");
   await expect(page.locator("#hybrid-candidate-preview-list")).toContainText("і");
 });
 
