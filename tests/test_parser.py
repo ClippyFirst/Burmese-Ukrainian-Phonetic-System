@@ -212,3 +212,47 @@ def test_myanmar_aforementioned_symbol_is_not_a_consonant_or_syllable_onset():
     assert middle["raw"] == symbol
     assert middle["onset"] == {}
     assert middle["status"] == "unsupported_or_malformed"
+
+
+def test_source_attested_shared_coda_onset_examples_are_linked_without_duplicating_text():
+    import json
+    from pathlib import Path
+
+    fixture_path = Path(__file__).resolve().parent / "fixtures" / "shared_coda_onset_cases.json"
+    fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
+
+    for case in fixture["cases"]:
+        parsed = parse_burmese(case["input"])
+        assert parsed["status"] == "ok", case["id"]
+        assert parsed["graphemes"] == case["expected_syllable_raw"], case["id"]
+        assert "".join(parsed["graphemes"]) == case["input"], case["id"]
+        assert len(parsed["syllables"]) == len(case["expected_syllable_raw"]), case["id"]
+        left = parsed["syllables"][case["left_syllable_index"]]
+        right = parsed["syllables"][case["right_syllable_index"]]
+        assert left["coda"]["character"] == case["shared_character"], case["id"]
+        assert left["coda"]["orthographic_function"] == "shared_coda_onset", case["id"]
+        assert left["coda"]["shared_with_next_onset"] is True, case["id"]
+        assert right["onset"]["character"] == case["shared_character"], case["id"]
+        assert right["onset"]["shared_from_previous_coda"] is True, case["id"]
+        assert parsed["shared_coda_onset_boundaries"][0]["canonical_ipa"] is None, case["id"]
+        assert parsed["shared_coda_onset_boundaries"][0]["source_id"] == fixture["source_id"], case["id"]
+        if case.get("next_medials"):
+            assert [item["id"] for item in right["medials"]] == case["next_medials"], case["id"]
+        if case.get("next_vowel_signs"):
+            assert [item["id"] for item in right["vowel"]["signs"]] == case["next_vowel_signs"], case["id"]
+        if case.get("next_coda"):
+            assert right["coda"]["character"] == case["next_coda"], case["id"]
+
+
+def test_shared_coda_onset_is_not_inferred_across_whitespace_or_at_word_start():
+    for source in ("ယော က်ျား", "က်ျား"):
+        parsed = parse_burmese(source)
+        assert parsed["shared_coda_onset_boundaries"] == [], source
+
+
+def test_ordinary_coda_followed_by_a_new_consonant_keeps_existing_segmentation():
+    parsed = parse_burmese("မြန်မာ")
+    assert parsed["graphemes"] == ["မြန်", "မာ"]
+    assert parsed["shared_coda_onset_boundaries"] == []
+    assert parsed["syllables"][0]["coda"]["character"] == "န"
+    assert parsed["syllables"][1]["onset"]["character"] == "မ"
