@@ -302,3 +302,60 @@ Current source registry after the SIGMORPHON candidate registration: **107 sourc
 - The tokenized API returns syllable phone tokens but does not preserve punctuation/whitespace spans; the raw string API preserves them. Do not treat the token list as aligned full-text output.
 - The harness records raw/NFD/NFC strings, token scope, residual code points, errors, package version, fixture/harness/wheel hashes and runtime. It explicitly reports independent gold=0 and accuracy=null.
 - **Decision:** keep Epitone as an optional diagnostic comparator only. The source implementation is rule-based and cites general Wikipedia pages for Burmese data; its output has a demonstrated unconsumed-asat case on the structural probes. No canonical IPA promotion, majority vote, accuracy claim or production dependency. Reconsider only after broader source-located coverage, expert profile review and independent gold evaluation.
+
+## myG2P / CRFsuite v2 dependency and split audit (2026-12-20)
+
+### Provenance chain
+
+- The upstream [myG2P v2.0 dictionary](https://github.com/ye-kyaw-thu/myG2P/tree/54b5c76bb5a87fdbaaeddc1892e6ebd8f97ee225/ver2) is a Myanmar Language Commission (MLC)-based pronunciation dictionary. Its README describes contextual pronunciation cases, names the contributors, and cites the 2021 journal paper *Grapheme-to-IPA Phoneme Conversion for Burmese (myG2P Version 2.0)*. The source repository declares **CC BY-NC-SA 4.0** in its README.
+- The separate [Burmese-G2P CRFsuite repository](https://github.com/kyaw-yethu/burmese-G2P/tree/de0f06056cf334b8cdd5a1efd1226f01c8162b77) explicitly says its v2 model is trained on `myg2p.ver2.0.txt` from the upstream myG2P repository. It therefore is a downstream model of the same dictionary, not an independent linguistic source.
+- The CRF repository README also declares **CC BY-NC-SA 4.0**. GitHub repository metadata has no separate SPDX license field; retain the README declaration and do not assume broader commercial rights.
+- The v2 package contains a 22,241,056-byte `g2p.model`, the dictionary copy, and committed `train` / `test` feature files. The README acknowledges a known limitation: sentence-level particles and post-positional markers may receive incorrect phonemes.
+
+### Exact source/model snapshot comparison
+
+The CRF repository's v2 dictionary copy has 24,797 rows; the current upstream myG2P v2 file at pinned commit `54b5c76bb5a87fdbaaeddc1892e6ebd8f97ee225` has 24,802 rows. A row-ID comparison found:
+
+- 5 IDs present upstream but absent from the CRF repository copy: 1, 2, 3, 4 and 12643.
+- 4 rows with changed pronunciation-field content: IDs 16807, 20660, 21158 and 24679.
+- The two files are therefore not byte-identical snapshots.
+
+The CRF repository is pinned to its initial 2024 commit, while the upstream dictionary repository continued to change through 2026. Treat these differences as **snapshot/version drift**, not as proof that the CRF authors altered labels incorrectly or trained on the 2026 source revision.
+
+### Train/test split audit
+
+The CRF repository's `scripts/preprocess.sh` for v2:
+
+1. selects the syllabified orthography and IPA columns from `myg2p.ver2.0.txt`;
+2. runs `shuf` without a recorded random seed;
+3. takes the first 19,830 rows as training data and the last 4,957 as test data;
+4. converts those rows into committed CRFsuite feature sequences.
+
+This is a **row-level random split**, not a group split by orthographic word. Reconstructing orthographic forms and labels from the committed feature files gives:
+
+| Measure | Observed |
+|---|---:|
+| Training sequences | 19,830 |
+| Test sequences | 4,957 |
+| Reconstructed orthographic strings shared across both splits | 265 |
+| Shared strings with at least one differing IPA sequence across splits | 263 |
+| Shared strings with an identical IPA sequence across splits | 2 |
+| Shared strings confirmed as duplicate orthographies in the model lexicon | 251 |
+| Shared strings not matching a lexicon key exactly in this reconstruction | 14 |
+
+The model-repository dictionary copy itself contains 24,797 rows, 24,005 unique orthographic forms, and 763 orthographies with multiple rows (1,555 rows in those groups). Of the 265 strings reconstructed from both feature splits, 251 exactly match duplicated orthographic keys in that dictionary; the remaining 14 do not match a dictionary key exactly and are excluded from the conservative overlap count. The confirmed overlap is therefore consistent with alternative IPA rows for the same spelling being split independently. This does not make the model unusable, but it means the committed test set is **not a word-disjoint held-out set**. Any accuracy computed from it must not be described as unseen-word generalization; it may benefit from the model having seen the same orthography with another pronunciation during training.
+
+### Evaluation implications
+
+- The repository does not publish a reproducible, version-2, word-disjoint accuracy report with a pinned split seed and independently adjudicated gold.
+- The available preprocessing script is unseeded, so regenerating the split does not reproduce the committed partition.
+- The existing diagnostic workflow's 100 source-concordant outputs are not independent gold: it compares the model with a dictionary on which the model was trained. The recorded result remains `84/100 source-concordant; independent gold=0; accuracy=null`.
+- The model's IPA-like output may still be useful for error discovery and candidate generation, but it must not be counted as an independent vote alongside myG2P.
+- Because the declared data/model license is CC BY-NC-SA 4.0, this source is not eligible for unrestricted commercial reuse. Keep any derived artifacts and model outputs within the applicable license/permission boundary.
+
+### Decision
+
+**Status: DEPENDENT_DIAGNOSTIC_ONLY; TEST_SPLIT_NOT_WORD_DISJOINT; NONCOMMERCIAL_LICENSE.**
+
+Keep the CRF v2 model as a diagnostic comparator only. Do not count CRF and myG2P as two independent engines. Do not use the current test split as an unbiased held-out accuracy estimate. If a future evaluation is justified, create a deterministic, word-grouped split with all pronunciations for a given orthography confined to one side, then evaluate against independent, rights-cleared, profile-matched IPA gold.
+
