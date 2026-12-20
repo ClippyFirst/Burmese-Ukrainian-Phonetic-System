@@ -90,3 +90,10 @@ The exact redesign head `8d6d5f40546edd5baa3f83a4cb05a5f68e7b2161` passed the re
 The Pages workflow [#50672409602](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50672409602) also completed successfully at the workflow level. Its **build** job succeeded, including the pinned Google Burmese WFST generation, browser-model export/parity check, browser tests and Pages artifact upload. Its **deploy** job was skipped because GitHub Pages deployment is explicitly disabled for `pull_request` events in `.github/workflows/pages.yml`. This is a successful production-build validation, **not a live deployment**. PR #250 remains open and unmerged.
 
 Screenshot inspection and manual accessibility checks remain outstanding; do not infer WCAG conformance from automated tests.
+
+
+## Current branch-head verification and integration note
+
+Current PR head `fe39b1793ccbf292b1c8c8f1d4bc77f92fe0e50a` passed complete workflow [#50673293472](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50673293472), including Python/wheel checks, npm audit, production build, generated-data drift, Node and Playwright built-site tests.
+
+The UI PR #250 and the active pipeline PR #249 both modify `methodology.html` and the master execution handoff. Reconcile those shared files before merging; the UI PR remains open and unmerged. The Pages build is validated, but the PR event skips the deploy job. Screenshot inspection and manual accessibility checks remain outstanding.
