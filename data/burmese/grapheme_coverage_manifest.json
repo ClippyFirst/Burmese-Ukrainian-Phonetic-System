@@ -1,19 +1,19 @@
 {
-  "unicode_version": "17.0.0",
+  "unicode_version": "18.0.0",
   "source_repository": "unicode-org/unicodetools",
   "source_commit": "2e3bb5013860aca6f16e24e29a46bcdd46327d28",
   "source_files": {
     "UnicodeData": {
-      "path": "unicodetools/data/ucd/17.0.0/UnicodeData.txt",
-      "git_blob_sha": "fca68e3e154e62e49727ecf69f1df442582bfa96"
+      "path": "unicodetools/data/ucd/18.0.0/UnicodeData.txt",
+      "git_blob_sha": "ebccf021c4fcf31c2ecbb9bd7da3f5eb7ed44851"
     },
     "Scripts": {
-      "path": "unicodetools/data/ucd/17.0.0/Scripts.txt",
-      "git_blob_sha": "5574fdd6ae35ddc074397fdc60fbe2e27e795713"
+      "path": "unicodetools/data/ucd/18.0.0/Scripts.txt",
+      "git_blob_sha": "56d341fce1e0d89aa431c849a7b5b21ef8fbff39"
     },
     "Blocks": {
-      "path": "unicodetools/data/ucd/17.0.0/Blocks.txt",
-      "git_blob_sha": "5c24ab60cb172f10f8b9b52090f8ca774a919394"
+      "path": "unicodetools/data/ucd/18.0.0/Blocks.txt",
+      "git_blob_sha": "6c8edd514aaae13469c22a05b9de90793eb17721"
     }
   },
   "coverage_blocks": [
