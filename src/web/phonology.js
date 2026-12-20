@@ -33,6 +33,16 @@ export function phonologizeSyllable(syllable) {
     if (!unresolved.includes(feature)) unresolved.push(feature);
   };
 
+  if (syllable.independentVowel) {
+    return {
+      status: "NOT_ESTABLISHED",
+      ipa: null,
+      segments: [],
+      unresolved_features: ["independent_vowel_realization", ...PROSODIC_GAPS],
+      rule_ids: [],
+    };
+  }
+
   if (syllable.structureStatus && syllable.structureStatus !== "established") {
     withhold("orthographic_structure");
   }

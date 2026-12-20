@@ -78,6 +78,16 @@ def phonologize_syllable(
     registry: dict[str, dict[str, dict[str, Any]]] | None = None,
 ) -> dict[str, Any]:
     """Return a typed, evidence-carrying segmental analysis without guessing gaps."""
+    independent_vowel = syllable.get("independent_vowel")
+    if independent_vowel:
+        return {
+            "status": "NOT_ESTABLISHED",
+            "ipa": None,
+            "segments": [],
+            "unresolved_features": ["independent_vowel_realization", *_PROSODIC_GAPS],
+            "rule_ids": [],
+        }
+
     source = registry if registry is not None else load_phonology_registry()
     segments: list[dict[str, Any]] = []
     blocking: list[str] = []

@@ -11,6 +11,7 @@ class Syllable:
     raw:str
     codepoints:list[str]
     onset:dict[str,Any]=field(default_factory=dict)
+    independent_vowel:dict[str,Any]|None=None
     kinzi:dict[str,Any]|None=None
     conjunct:list[dict[str,Any]]=field(default_factory=list)
     medials:list[dict[str,Any]]=field(default_factory=list)

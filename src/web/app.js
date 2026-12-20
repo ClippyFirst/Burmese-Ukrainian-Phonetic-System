@@ -1,4 +1,4 @@
-import { ONSETS, SIGNS, MEDIALS, ROMANIZATION_SUPPORTED, ROMANIZATION_BASES } from "./generated/data.js";
+import { ONSETS, SIGNS, MEDIALS, INDEPENDENT_VOWELS, ROMANIZATION_SUPPORTED, ROMANIZATION_BASES } from "./generated/data.js";
 import { renderUkrainian } from "./ukrainian-adapter.js";
 import { renderMlctsText } from "./romanization-ukrainian.js";
 import { analyzeHybrid } from "./hybrid-engine.js";
@@ -34,6 +34,8 @@ function setOutputMode(mode){
 
 const KINZI="င်္", VIRAMA="္", ASAT="်";
 const MEDIAL_CHARS=new Set(Object.keys(MEDIALS)), VOWEL_CHARS=new Set(Object.keys(SIGNS)), BASE=new Set(Object.keys(ONSETS));
+const INDEPENDENT_VOWEL_CHARS=new Set(Object.keys(INDEPENDENT_VOWELS));
+const SYLLABLE_BASES=new Set([...BASE,...INDEPENDENT_VOWEL_CHARS]);
 const ROMANIZATION_SUPPORTED_CHARS=new Set(ROMANIZATION_SUPPORTED), ROMANIZATION_BASE_CHARS=new Set(ROMANIZATION_BASES);
 function normalize(text){return text.normalize("NFC");}
 function isMyanmarCodePoint(n){
@@ -44,7 +46,7 @@ function isMyanmarCodePoint(n){
 }
 function isMyanmarTextAt(text,index){
   const cp=text.codePointAt(index);
-  return isMyanmarCodePoint(cp)&&!(cp>=0x1040&&cp<=0x104b);
+  return isMyanmarCodePoint(cp)&&!(cp>=0x1040&&cp<=0x104f);
 }
 function widthAt(text,index){return text.codePointAt(index)>0xffff?2:1;}
 function romanizeTextPreservingNonMyanmar(text,romanizer){
@@ -108,7 +110,7 @@ function segment(text){
       const isCodaBase=BASE.has(ch)&&s[i+ch.length]===ASAT;
       const followsKinzi=s.slice(Math.max(start,i-3),i)===KINZI;
       const startsWithKinzi=s.slice(start,i).startsWith(KINZI);
-      const isNewBase=BASE.has(ch)&&!isCodaBase&&(prev!==VIRAMA||(followsKinzi&&!startsWithKinzi));
+      const isNewBase=SYLLABLE_BASES.has(ch)&&!isCodaBase&&(prev!==VIRAMA||(followsKinzi&&!startsWithKinzi));
       if(isNewBase)break;
       prev=ch;i+=widthAt(s,i);
     }
@@ -131,7 +133,7 @@ function projectStructure(sy){
     "MYANMAR VOWEL SIGN TALL AA":"tall_aa","MYANMAR VOWEL SIGN AA":"aa",
     "MYANMAR SIGN ANUSVARA":"anusvara"
   };
-  return {
+  const projection = {
     raw:sy.raw,
     codepoints:Array.from(sy.raw,ch=>"U+"+ch.codePointAt(0).toString(16).toUpperCase().padStart(4,"0")),
     onset:sy.onset||null,
@@ -144,12 +146,23 @@ function projectStructure(sy){
     tone_mark:mark==="့"?"dot_below":mark==="း"?"visarga":null,
     analysis_status:sy.structureStatus||"established"
   };
+  if(sy.independentVowel) projection.independent_vowel=sy.independentVowel;
+  return projection;
 }
 
 function parseCluster(raw,withholdBareInherent=false){
-  const sy={raw,onset:null,kinzi:false,conjunct:[],medials:[],vowels:[],asat:false,status:"ESTABLISHED",ipa:null,uk:null,notes:[],prosodyMarks:[]};
+  const sy={raw,onset:null,independentVowel:null,kinzi:false,conjunct:[],medials:[],vowels:[],asat:false,status:"ESTABLISHED",ipa:null,uk:null,notes:[],prosodyMarks:[]};
   let i=0;
   if(raw.startsWith(KINZI)){sy.kinzi=true;i=3;}
+  if(i<raw.length&&INDEPENDENT_VOWEL_CHARS.has(raw[i])){
+    sy.independentVowel=raw[i++];
+    sy.structureStatus=i===raw.length?"established":"partially_unparsed";
+    sy.structure=projectStructure(sy);
+    sy.phonology=phonologizeSyllable(sy);
+    sy.ipa=sy.phonology.ipa;
+    if(!sy.ipa)sy.status="ANALYSIS_DEPENDENT";
+    return sy;
+  }
   if(i>=raw.length||!BASE.has(raw[i])){sy.status="UNSUPPORTED";sy.structureStatus="unsupported_or_malformed";sy.structure=projectStructure(sy);sy.notes.push("Не вдалося визначити початкову приголосну.");return sy;}
   sy.onset=raw[i++];
   while(i<raw.length&&raw[i]===VIRAMA){

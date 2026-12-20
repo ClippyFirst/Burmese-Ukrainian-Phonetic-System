@@ -1,6 +1,6 @@
 from .parser import parse_burmese
 from .phonology import load_phonology_registry, phonologize_syllable
-from .unicode import BASE_CONSONANTS, KINZI, MEDIALS, SPECIAL, VOWEL_SIGNS, normalize_burmese
+from .unicode import BASE_CONSONANTS, INDEPENDENT_VOWELS, KINZI, MEDIALS, SPECIAL, VOWEL_SIGNS, normalize_burmese
 from .numeric import NumericContextRequired, spellout_cardinal, expand_numeric_tokens
 
 
@@ -33,6 +33,7 @@ def _ipa(s, registry=None):
 def _is_myanmar_phonological_char(char: str) -> bool:
     return (
         char in BASE_CONSONANTS
+        or char in INDEPENDENT_VOWELS
         or char in VOWEL_SIGNS
         or char in MEDIALS
         or char in SPECIAL

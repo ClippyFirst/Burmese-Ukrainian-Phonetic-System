@@ -760,3 +760,18 @@ test("date-like numeric input is not guessed as a Burmese cardinal",async({page}
   await page.locator("#source").fill("၂၀၂၆-၁၂-၁၅");
   await expect(page.locator("#issues")).toContainText("Числові записи потребують контексту або виправлення");
 });
+
+
+test("independent Burmese vowels are retained as recognized source units without guessed IPA",async({page})=>{
+  await page.goto("/");
+  await page.locator("#source").fill("ဣ");
+  await expect(page.locator("#ipa")).toContainText("ဣ");
+  await expect(page.locator("#uk")).toContainText("ဣ");
+});
+
+test("Myanmar symbol U+104E is preserved as non-phonetic text, not parsed as an onset",async({page})=>{
+  await page.goto("/");
+  await page.locator("#source").fill("ကာ၎ကာ");
+  await expect(page.locator("#ipa")).toContainText("၎");
+  await expect(page.locator("#uk")).toContainText("၎");
+});
