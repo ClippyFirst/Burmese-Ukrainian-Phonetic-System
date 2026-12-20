@@ -1,106 +1,124 @@
 # Burmese → Ukrainian — Design System
 
-## Design direction
+## Product identity
 
-The interface is a **linguistic reference instrument**: restrained, typographic, information-dense but calm. The Chinese project is the structural reference; the Burmese project has its own visual identity.
+The interface is a **linguistic reference instrument**: a calm, precise workspace for converting Burmese text into a practical Ukrainian reading form while keeping phonetic evidence and uncertainty inspectable.
 
-## National identity
+The visual concept is **Myanmar lacquerware × contemporary research instrument**. It uses restrained material cues associated with Burmese craft and architecture—dark lacquer, warm paper, jade, aged brass, ornamental geometry and Burmese script—without turning the product into a tourism poster or using sacred imagery as decoration.
 
-The Myanmar national flag uses horizontal yellow, green and red fields with a white star. The interface derives a restrained accent palette from these colors rather than reproducing the flag as decoration.
+## Visual principles
 
-| Role | Value | Use |
-|---|---|---|
-| Paper | #F5F3EC | page background |
-| Surface | #FFFFFF | work surfaces |
-| Soft surface | #FAF9F4 | input/secondary surfaces |
-| Ink | #151719 | primary text |
-| Muted | #686B6F | secondary text |
-| Line | #D8D6CF | separators |
-| Strong line | #B9B7AF | borders |
-| Myanmar yellow | #F2D12E | identity / small markers |
-| Myanmar green | #3F7D3A | secondary identity / success |
-| Myanmar red | #D62828 | primary action / warning accent |
-| Red soft | #FBECEC | warning surface |
-| Green soft | #EEF6EE | established status |
-| Yellow soft | #FFF9DD | analysis-dependent status |
+1. **Task before explanation.** The input is the first obvious action. The Ukrainian practical output is the primary result.
+2. **Evidence in layers.** IPA and MLCTS remain visible as supporting representations. Provider diagnostics and structural detail are progressively disclosed.
+3. **Calm, not sterile.** Warm paper, ink-like surfaces and restrained metallic accents create a tactile identity without sacrificing legibility.
+4. **Culture as material, not costume.** Use abstract lacquer geometry, Burmese script as a typographic accent, and restrained architectural references. Do not use flag stripes as a background, generic pagoda clip art, Buddha imagery, or ornamental noise.
+5. **Uncertainty stays explicit.** Status labels remain textual; color is supplementary and never the only signal.
+6. **No functional regression.** Preserve every public selector, ID, data attribute, copy action, result layer, research control and local-only behavior.
 
-Color is never the only carrier of meaning.
+## Color tokens
+
+| Role | Token | Value | Use |
+|---|---|---|---|
+| Page | paper | #F5F0E6 | Warm paper background |
+| Main surface | surface | #FFFDF8 | Input, cards and document surfaces |
+| Ink | ink | #292521 | Primary text |
+| Muted | muted | #706960 | Secondary text |
+| Divider | line | #DED5C6 | Quiet borders |
+| Strong divider | line-strong | #C9BBA6 | Inputs and structural boundaries |
+| Lacquer | lacquer | #963B32 | Main action, key accent |
+| Deep lacquer | lacquer-dark | #702C28 | Hover/pressed primary action |
+| Jade | jade | #315F55 | Local processing, stable/secondary signals |
+| Jade soft | jade-soft | #EAF0E9 | Supporting status surface |
+| Brass | gold | #B78B48 | Fine identity details and markers |
+| Brass soft | gold-soft | #F4EAD6 | Number markers and provisional context |
+| Warning | warning | #865B27 | Cautionary text |
+| Warning surface | warning-soft | #FBF3E4 | Cautionary context |
+| Danger | danger | #983D38 | Error/attention |
+| Danger surface | danger-soft | #FBEFEC | Error/attention background |
+| Focus | focus | #2459A6 | Visible keyboard focus |
+
+The palette is inspired by lacquer, jade, warm paper and brass. It does not reproduce the national flag as a large decorative field. The Myanmar national colors remain part of the product context, but are not used as a competing traffic-light UI palette.
 
 ## Typography
 
 - UI: system sans stack with Cyrillic and Myanmar fallbacks.
-- Burmese: Myanmar-compatible sans fallback.
-- Main title: restrained serif/system serif.
-- IPA: readable sans with broad Unicode coverage.
-- Codepoints/rule IDs: monospace.
+- Burmese input and display: `"Noto Sans Myanmar", "Myanmar Text", system-ui, sans-serif`.
+- Hero and editorial headings: Georgia / Times serif, medium weight, restrained italic lacquer accent.
+- IPA: Charis SIL / Doulos SIL / DejaVu Sans / Noto Sans fallbacks with mark positioning enabled.
+- Codepoints and rule IDs: monospace.
+- Avoid display fonts, excessive uppercase, condensed UI text and decorative script fonts.
 
-Avoid decorative display fonts and excessive uppercase.
+## Layout and hierarchy
 
-## Layout
+### Service page
 
-The service follows the Chinese project's information hierarchy:
-1. bilingual brand line;
-2. restrained hero;
-3. input workspace;
-4. compact controls;
-5. results;
-6. feedback/provenance;
-7. footer.
+1. Compact bilingual brand and local-processing indicator.
+2. Editorial hero with one clear product promise and restrained Burmese visual motif.
+3. Simple navigation: Transcriber, Methodology, Source code.
+4. Collapsed research-beta notice.
+5. Prominent input workspace and character count.
+6. Primary Ukrainian result.
+7. Supporting IPA and MLCTS cards.
+8. Collapsed research drawer for provider diagnostics, output-level control and structural analysis.
+9. Short methodology reminder and footer.
 
-The scientific page uses the same header/footer but changes the main content to a long-form methodological layout.
+### Methodology page
 
-## Main service
+Use the same shell, typography, paper/ink palette, navigation and restrained accent language. Long-form tables remain readable, horizontally scrollable only when necessary, and semantically structured.
 
-Burmese input is immediately visible. Ukrainian output is the primary result. IPA and structural analysis are supporting evidence.
+## Component rules
 
-## Components
+### Input workspace
+- Burmese textarea is visually dominant and immediately discoverable.
+- Keep source text editable and visible; never clear or normalize the user's visible text as a side effect.
+- Primary action is visually distinct; clear remains secondary.
+- Local processing statement is factual and near the input.
+
+### Primary result
+- The Ukrainian result receives the strongest visual emphasis.
+- Keep copy action adjacent to its label.
+- Preserve status and explanation directly below the result.
+
+### Supporting results
+- IPA and MLCTS are separate cards with independent copy actions.
+- Never label MLCTS as phonetic output or use it as an IPA fallback.
+
+### Research disclosure
+- Closed by default.
+- Contains output mode, output detail level, provider diagnostics, Ukrainian-by-romanization route and structural segmentation.
+- Provider candidates remain explicitly provisional and separate from the canonical output.
 
 ### Status
-
-Compact textual labels:
-ESTABLISHED · WELL_SUPPORTED · PROPOSED · ANALYSIS_DEPENDENT · CONTEXT_DEPENDENT · UNCERTAIN · NOT_ESTABLISHED · UNSUPPORTED
-
-### Result panel
-
-Each result contains:
-- index;
-- title;
-- short methodological description;
-- copy action;
-- output;
-- status/provenance.
-
-### Rule explanation
-
-A compact disclosure may show:
-- IPA input;
-- Ukrainian candidate;
-- rule ID;
-- reason;
-- evidence IDs.
+- Keep the project's existing textual vocabulary and provenance.
+- Color is an additional cue only.
+- Do not imply linguistic accuracy from successful execution.
 
 ## Responsive behavior
 
-Desktop: max width ~1120–1160px.
+- Desktop content max width: 1160px.
+- Tablet: hero illustration moves out of the way before the input becomes cramped.
+- Mobile: 14px page gutters, one-column result cards, wrapped controls, no horizontal page overflow.
+- Input remains comfortable for Myanmar script; copy controls remain reachable.
+- Scientific tables may scroll inside their own wrapper, never the entire page.
 
-Tablet: controls wrap.
+## Accessibility and motion
 
-Mobile:
-- 11–16px side margins;
-- one-column results;
-- no horizontal scrolling;
-- large touch targets;
-- scientific tables become stacked/scrollable only when unavoidable.
+- Semantic landmarks, native controls and labels.
+- Visible focus with a 3px outline and offset.
+- Preserve skip link, live region and status semantics.
+- Minimum 44px control height for primary touch targets.
+- Respect `prefers-reduced-motion`.
+- Maintain readable contrast; do not rely on accent color alone.
+- Do not claim WCAG conformance without the manual keyboard, screen-reader, zoom/reflow and contrast review.
 
-## Accessibility
+## QA checklist
 
-Semantic landmarks, native buttons, visible focus, aria-live conversion status, no color-only state, reduced-motion support, readable zoom and an appropriate Myanmar fallback stack are required.
-
-## Design QA
-
-1. Burmese input is discoverable immediately.
+1. Burmese input is the first obvious action.
 2. The Ukrainian result is visually primary.
-3. IPA is clearly identified as phonetic evidence, not translation.
-4. Uncertainty is visible without looking like an application failure.
-5. National colors identify the project without becoming decorative noise.
-6. Scientific page reads like a reference document.
+3. IPA and MLCTS are clearly distinguished.
+4. Research detail is available but not forced on first-time users.
+5. The Myanmar heritage language is visible but restrained.
+6. Mobile has no page-level horizontal overflow.
+7. Existing IDs, data attributes and copy controls continue to work.
+8. Local-only processing and uncertainty semantics remain unchanged.
+9. The interface remains understandable in forced colors / without color cues.
