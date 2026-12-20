@@ -795,3 +795,26 @@ test("Google WFST emits a provisional independent-vowel IPA candidate when the P
   await expect(page.locator("#hybrid-candidate-preview-list")).toContainText("і");
   await expect(page.locator("#uk-status")).toContainText("IPA: ANALYSIS_DEPENDENT");
 });
+
+
+test("single ASAT-marked consonant is shared by adjacent syllables in attested spellings",async({page})=>{
+  await page.goto("/");
+  await page.locator("#source").fill("ယောက်ျား");
+  const labels=await page.locator("#syllables .syllable strong").allTextContents();
+  expect(labels).toEqual(["01  ယော","02  က်ျား"]);
+  await expect(page.locator("#hybrid-provider-results")).toContainText("Спільна графема коди й початку: က");
+  await expect(page.locator("#syllables")).toContainText("та сама графема");
+  await page.locator("#source").fill("ကျွန်ုပ်");
+  const secondLabels=await page.locator("#syllables .syllable strong").allTextContents();
+  expect(secondLabels).toEqual(["01  ကျွ","02  န်ုပ်"]);
+  await expect(page.locator("#hybrid-provider-results")).toContainText("Спільна графема коди й початку: န");
+  await expect(page.locator("#ipa")).toContainText("???");
+});
+
+test("shared coda-onset recognition does not cross whitespace or apply at word start",async({page})=>{
+  await page.goto("/");
+  await page.locator("#source").fill("ယော က်ျား");
+  await expect(page.locator("#hybrid-provider-results")).not.toContainText("Спільна графема коди й початку");
+  await page.locator("#source").fill("က်ျား");
+  await expect(page.locator("#hybrid-provider-results")).not.toContainText("Спільна графема коди й початку");
+});
