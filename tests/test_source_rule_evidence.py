@@ -844,3 +844,15 @@ def test_voa_myanmar_voices_is_labeled_as_noisy_unverified_discovery_audio():
     assert "No human speaker IDs" in source["scope"]
     assert "internally inconsistent" in source["scope"]
     assert "not a gold transcript or speaker-linked phonological corpus" in source["scope"]
+
+
+def test_ishida_shared_coda_onset_is_a_limited_orthographic_pattern():
+    sources = {row["source_id"]: row for row in _rows(DATA / "sources.csv")}
+    claims = {row["claim_id"]: row for row in _rows(DATA / "source_claims.csv")}
+    source = sources["R12A_BURMESE_ORTHOGRAPHY_2026"]
+    assert "Consonant repetition" in source["scope"] or "orthography" in source["scope"].lower()
+    claim = claims["CLM-R12A-SHARED-CODA-ONSET-001"]
+    assert claim["source_id"] == "R12A_BURMESE_ORTHOGRAPHY_2026"
+    assert claim["status"] == "DOCUMENTARY"
+    assert "ယောက်ျား" in claim["claim"] and "ကျွန်ုပ်" in claim["claim"]
+    assert "not a general rule" in claim["claim"]
