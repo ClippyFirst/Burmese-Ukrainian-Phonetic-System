@@ -34,6 +34,9 @@ const sharedUnicodeContract = JSON.parse(
 const sharedPhonologyContract = JSON.parse(
   readFileSync(new URL("../fixtures/shared_phonology_contract.json", import.meta.url), "utf8")
 );
+const sharedCodaOnsetContract = JSON.parse(
+  readFileSync(new URL("../fixtures/shared_coda_onset_cases.json", import.meta.url), "utf8")
+);
 
 test("service loads with empty state",async({page})=>{await page.goto("/");await expect(page.locator("h1")).toContainText("Бірманський текст");await expect(page.locator("#empty")).toBeVisible();});
 test("example produces result",async({page})=>{await page.goto("/");await page.click("#example");await expect(page.locator("#results")).toBeVisible();await expect(page.locator("#uk")).toBeVisible();await expect(page.locator("#ipa")).toBeVisible();});
@@ -797,18 +800,16 @@ test("Google WFST emits a provisional independent-vowel IPA candidate when the P
 });
 
 
-test("single ASAT-marked consonant is shared by adjacent syllables in attested spellings",async({page})=>{
+test("shared coda-onset spellings match the cross-runtime source fixture",async({page})=>{
   await page.goto("/");
-  await page.locator("#source").fill("ယောက်ျား");
-  const labels=await page.locator("#syllables .syllable strong").allTextContents();
-  expect(labels).toEqual(["01  ယော","02  က်ျား"]);
-  await expect(page.locator("#hybrid-provider-results")).toContainText("Спільна графема коди й початку: က");
-  await expect(page.locator("#syllables")).toContainText("та сама графема");
-  await page.locator("#source").fill("ကျွန်ုပ်");
-  const secondLabels=await page.locator("#syllables .syllable strong").allTextContents();
-  expect(secondLabels).toEqual(["01  ကျွ","02  န်ုပ်"]);
-  await expect(page.locator("#hybrid-provider-results")).toContainText("Спільна графема коди й початку: န");
-  await expect(page.locator("#ipa")).toContainText("???");
+  for(const fixture of sharedCodaOnsetContract.cases){
+    await page.locator("#source").fill(fixture.input);
+    const labels=await page.locator("#syllables .syllable strong").allTextContents();
+    expect(labels,fixture.id).toEqual(fixture.expected_syllable_raw.map((raw,index)=>String(index+1).padStart(2,"0")+"  "+raw));
+    await expect(page.locator("#hybrid-provider-results"),fixture.id).toContainText("Спільна графема коди й початку: "+fixture.shared_character);
+    await expect(page.locator("#syllables"),fixture.id).toContainText("та сама графема");
+    await expect(page.locator("#ipa"),fixture.id).toContainText("???");
+  }
 });
 
 test("shared coda-onset recognition does not cross whitespace or apply at word start",async({page})=>{
