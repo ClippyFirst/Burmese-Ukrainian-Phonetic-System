@@ -1,0 +1,63 @@
+{
+  "unicode_version": "17.0.0",
+  "source_repository": "unicode-org/unicodetools",
+  "source_commit": "2e3bb5013860aca6f16e24e29a46bcdd46327d28",
+  "source_files": {
+    "UnicodeData": {
+      "path": "unicodetools/data/ucd/17.0.0/UnicodeData.txt",
+      "git_blob_sha": "fca68e3e154e62e49727ecf69f1df442582bfa96"
+    },
+    "Scripts": {
+      "path": "unicodetools/data/ucd/17.0.0/Scripts.txt",
+      "git_blob_sha": "5574fdd6ae35ddc074397fdc60fbe2e27e795713"
+    },
+    "Blocks": {
+      "path": "unicodetools/data/ucd/17.0.0/Blocks.txt",
+      "git_blob_sha": "5c24ab60cb172f10f8b9b52090f8ca774a919394"
+    }
+  },
+  "coverage_blocks": [
+    {
+      "name": "Myanmar",
+      "start": "U+1000",
+      "end": "U+109F"
+    },
+    {
+      "name": "Myanmar Extended-B",
+      "start": "U+A9E0",
+      "end": "U+A9FF"
+    },
+    {
+      "name": "Myanmar Extended-A",
+      "start": "U+AA60",
+      "end": "U+AA7F"
+    },
+    {
+      "name": "Myanmar Extended-C",
+      "start": "U+116D0",
+      "end": "U+116FF"
+    }
+  ],
+  "row_count": 272,
+  "assigned_count": 243,
+  "class_counts": {
+    "BURMESE_CONSONANT": 35,
+    "RECOGNIZED_UNSUPPORTED_MYANMAR": 168,
+    "INDEPENDENT_VOWEL": 7,
+    "DEPENDENT_VOWEL_SIGN": 9,
+    "PROSODIC_MARK": 2,
+    "VIRAMA": 1,
+    "ASAT": 1,
+    "MEDIAL": 4,
+    "NON_PHONOLOGICAL_TEXT": 16,
+    "UNASSIGNED_RESERVED": 29
+  },
+  "block_counts": {
+    "Myanmar": 160,
+    "Myanmar Extended-B": 32,
+    "Myanmar Extended-A": 32,
+    "Myanmar Extended-C": 48
+  },
+  "independent_vowel_candidate_count": 7,
+  "note": "Unicode assignment and Script properties are inventory facts; project coverage_class/parser_status/ipa_status describe this repository's current implementation, not the Unicode standard."
+}
