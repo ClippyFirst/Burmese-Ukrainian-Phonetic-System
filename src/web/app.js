@@ -151,6 +151,8 @@ function projectStructure(sy){
     analysis_status:sy.structureStatus||"established"
   };
   if(sy.independentVowel) projection.independent_vowel=sy.independentVowel;
+  if(sy.sharedCodaOnset) projection.onset_shared_from_previous_coda=true;
+  if(sy.sharedCodaOnsetTarget&&projection.coda) projection.coda.shared_with_next_onset=true;
   return projection;
 }
 
