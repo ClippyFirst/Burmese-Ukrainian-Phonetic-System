@@ -44,5 +44,5 @@ test("methodology page shares the heritage design tokens and retains document co
   await expect(page.locator(".document")).toBeVisible();
   const paper = await page.locator("body").evaluate(element => getComputedStyle(element).backgroundColor);
   expect(paper).not.toBe("rgba(0, 0, 0, 0)");
-  await expect(page.getByRole("link", { name: "Сервіс" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Сервіс", exact: true })).toBeVisible();
 });
