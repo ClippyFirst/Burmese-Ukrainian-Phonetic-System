@@ -4569,3 +4569,13 @@ No independent adjudicated IPA gold exists; pronunciation accuracy remains NOT_A
 - PR #249 remains a draft and is not merged or promoted by this UI task. The dependent UI PR must merge only after #249 is accepted/merged, or be rebased onto the then-current main with both files revalidated.
 - UI implementation source, design docs and Playwright acceptance coverage are included in the dependent branch. No phonology or linguistic logic from #249 was rewritten by this styling integration.
 - Manual screenshot review and accessibility checks remain a human release gate; automated tests do not establish WCAG conformance.
+
+
+## Final stacked UI verification — 2026-12-20
+
+- Dependent UI PR: [#251](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/pull/251), branch `integration/myanmar-heritage-ui-ux`, based on the still-draft parent PR #249. Standalone PR #250 is closed as superseded. PR #249 was not modified, promoted or merged by the UI task.
+- Latest exact UI-branch test run [#50674740343](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50674740343): **SUCCESS** — 430 Python tests + 68 subtests, npm audit 0 vulnerabilities, production build, generated-data drift, Node tests and Playwright **90 passed / 1 skipped**.
+- Stacked Pages build [#50674602440](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50674602440): **SUCCESS** for the build job. Pinned Google Burmese WFST/OpenFst, symbol-table and input-alphabet checks, model export, upstream Thrax parity, production build, Node/browser tests (89 passed) and Pages artifact upload all passed. Artifact ID `17385647457`, SHA-256 `585ab874f08fafdc06ac800d8ffab9e18c22d028194137d7ec29e986e6eb4099`. The deploy job was skipped because the run was a pull request; this does not publish to production.
+- The Pages artifact was inspected structurally. Rendered screenshot review and manual keyboard/screen-reader/forced-colors/zoom/reflow/real-device checks remain incomplete; no WCAG conformance is claimed.
+- Only docs and browser assertions changed after the Pages artifact's source commit; no application runtime source changed. The later exact-head test workflow covers those latest assertions.
+- Release order remains: merge/accept #249 first, then rebase/retarget #251 to main and rerun full CI/Pages. No PR merge, production deployment, linguistic accuracy claim or WCAG certification is made by this UI task.
