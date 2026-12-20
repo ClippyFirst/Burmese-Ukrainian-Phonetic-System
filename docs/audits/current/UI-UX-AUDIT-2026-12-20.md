@@ -55,3 +55,15 @@ No changes to parser, phonology, IPA, Ukrainian adaptation, MLCTS, provider logi
 - Screenshot-based visual acceptance is not yet evidenced in this run.
 - Manual keyboard, screen-reader, forced-colors, 200–400% zoom/reflow and real-device touch QA remain open.
 - A passing engineering suite does not establish Burmese pronunciation accuracy or WCAG conformance.
+
+
+## Post-change structural regression check
+
+A direct comparison of the base-branch and redesign-branch `index.html` was performed through the repository source:
+- 36 original element IDs remain present.
+- 0 original IDs were removed.
+- 0 duplicate IDs were introduced.
+- All existing `data-copy` and `data-method-panel` attribute values and counts are preserved.
+- The restrictive Content Security Policy remains present; no external font, image, analytics or script dependency was added.
+
+This verifies DOM hook preservation, not visual correctness or runtime behavior. The current PR workflow is the source for automated runtime/browser evidence.
