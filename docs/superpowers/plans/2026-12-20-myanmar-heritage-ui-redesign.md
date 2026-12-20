@@ -85,8 +85,8 @@
 - Create: `docs/superpowers/specs/2026-12-20-myanmar-heritage-ui-redesign.md`
 
 - [x] Record source-level audit findings and evidence limitations.
-- [ ] Run full Python suite, build, Node tests and Playwright browser suite on the exact branch head.
-- [ ] Inspect screenshots at desktop and mobile sizes.
-- [ ] Review full diff for selector regressions, accidental behavior changes and content accuracy.
-- [ ] Create a pull request after verification.
-- [ ] Confirm required GitHub Actions checks before merge/deployment.
+- [x] Run full Python suite, build, Node tests and Playwright browser suite on the exact branch head.
+- [ ] Inspect screenshots at desktop and mobile sizes (not available in this environment; do not claim visual sign-off).
+- [x] Review full diff for selector regressions, accidental behavior changes and content accuracy.
+- [x] Create a pull request after verification.
+- [x] Confirm required test workflow checks before merge; Pages workflow status is tracked separately.
