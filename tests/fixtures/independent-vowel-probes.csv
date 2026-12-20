@@ -1,0 +1,8 @@
+case_id,codepoint,orthography,evidence_status,expected_ipa,source_id,source_locator,ipa_convention,scope,analysis_level,reviewer,uncertainty_notes
+independent-vowel-i,U+1023,ဣ,STRUCTURAL_ONLY,,U18,Unicode 18.0 character name list U+1023,,Burmese-core independent vowel letter,orthographic,none,No IPA label; structural probe only
+independent-vowel-ii,U+1024,ဤ,STRUCTURAL_ONLY,,U18,Unicode 18.0 character name list U+1024,,Burmese-core independent vowel letter,orthographic,none,No IPA label; structural probe only
+independent-vowel-u,U+1025,ဥ,STRUCTURAL_ONLY,,U18,Unicode 18.0 character name list U+1025,,Burmese-core independent vowel letter,orthographic,none,No IPA label; structural probe only
+independent-vowel-uu,U+1026,ဦ,STRUCTURAL_ONLY,,U18,Unicode 18.0 character name list U+1026,,Burmese-core independent vowel letter,orthographic,none,No IPA label; structural probe only
+independent-vowel-e,U+1027,ဧ,STRUCTURAL_ONLY,,U18,Unicode 18.0 character name list U+1027,,Burmese-core independent vowel letter,orthographic,none,No IPA label; structural probe only
+independent-vowel-o,U+1029,ဩ,STRUCTURAL_ONLY,,U18,Unicode 18.0 character name list U+1029,,Burmese-core independent vowel letter,orthographic,none,No IPA label; structural probe only
+independent-vowel-au,U+102A,ဪ,STRUCTURAL_ONLY,,U18,Unicode 18.0 character name list U+102A,,Burmese-core independent vowel letter,orthographic,none,No IPA label; structural probe only
