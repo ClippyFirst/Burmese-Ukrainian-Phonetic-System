@@ -53,7 +53,7 @@ The machine-readable cases are in `tests/fixtures/burmese-orthographic-sequence-
 | Composite vowel signs | ကို | Table example: i + u |
 | Asat after aa | ကာ် | Table sequence |
 | Medial ya + asat | ကျ် | Table sequence |
-| Dot-below/asat normalization | ကေ့် / ကေ့် | Canonical-equivalence probe |
+| Dot-below/asat normalization | U+1000 U+1031 U+1037 U+103A / U+1000 U+1031 U+103A U+1037 | Canonical-equivalence probe |
 | Medial after vowel | ကေျ | Out-of-order probe; not promoted to a valid parse |
 | Virama after vowel | ကေ္က | Invalid structural placement in this parser |
 
