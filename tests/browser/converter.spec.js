@@ -776,3 +776,18 @@ test("Myanmar symbol U+104E is preserved as non-phonetic text, not parsed as an 
   await expect(page.locator("#ipa")).toContainText("၎");
   await expect(page.locator("#uk")).toContainText("၎");
 });
+
+
+test("Google WFST emits a provisional independent-vowel IPA candidate when the Pages model is available",async({page})=>{
+  await page.goto("/");
+  const model=await page.evaluate(async()=>{
+    const response=await fetch("./models/google-burmese-wfst.json");
+    return response.ok?response.json():null;
+  });
+  test.skip(!model?.available,"Google WFST is generated only by the Pages build workflow.");
+  await page.locator("#source").fill("ဣ");
+  await expect(page.locator("#hybrid-provider-results")).toContainText("Google WFST");
+  await expect(page.locator("#hybrid-candidate-preview-list")).toContainText("ʔ");
+  await expect(page.locator("#hybrid-candidate-preview-list")).toContainText("ḭ");
+  await expect(page.locator("#uk-status")).toContainText("IPA: ANALYSIS_DEPENDENT");
+});
