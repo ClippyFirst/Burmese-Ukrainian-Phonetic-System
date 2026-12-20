@@ -5,12 +5,12 @@
 
 ## Finding
 
-Richard Ishida's *Myanmar (Burmese) Orthography Notes* §Consonant repetition documents a limited spelling pattern: where the same consonant occurs at the end of one syllable and the beginning of the next, it is usually represented with a consonant cluster; in a few words, a single consonant plus ASAT represents both positions. The source examples are:
+Richard Ishida's *Myanmar (Burmese) Orthography Notes* §Consonant repetition and the Unicode Consortium's *Unicode Standard 18.0.0* §16.3.1, subsection “Contractions”, independently document a limited spelling pattern: where the same consonant occurs at the end of one syllable and the beginning of the next, it is usually represented with a consonant cluster; in a few words, a single consonant plus ASAT represents both positions. The source examples are:
 
 - `ယောက်ျား`, segmented in the source as `ယော,က်ျား`;
 - `ကျွန်ုပ်`, segmented in the source as `ကျွ,န်ု,ပ်`.
 
-The source explicitly notes the unusual position of ASAT between the consonant and a following medial or vowel sign. Source locator: §Consonant repetition, lines 896–918, updated 2026-04-28.
+Both sources give the same two lexical examples. Unicode calls the consonant “double-acting” and supplies encoded sequences plus broad IPA examples. Ishida additionally notes the unusual position of ASAT between the consonant and a following medial or vowel sign. Source locators: Ishida §Consonant repetition, lines 896–918, updated 2026-04-28; Unicode 18.0.0 §16.3.1, “Contractions”.
 
 ## Parser representation
 
@@ -22,7 +22,7 @@ The parser emits a shared coda-onset structural candidate only when all of these
 4. A preceding, structurally established Myanmar syllable exists in the same uninterrupted Myanmar run and has no other coda.
 5. The candidate syllable parses successfully after the shared letter and ASAT are treated as the next syllable's shared onset prefix.
 
-The source text is not duplicated. The preceding syllable's coda and following syllable's onset point to the same source character and carry reciprocal metadata. The two listed forms are the directly attested examples; matches in other words remain source-scoped structural candidates, not lexically verified spellings:
+The source text is not duplicated. The preceding syllable's coda and following syllable's onset point to the same source character and carry reciprocal metadata. The two listed forms are the complete directly attested inventory in the two inspected sources; no third lexical example has been established in this review. Matches in other words remain source-scoped structural candidates, not lexically verified spellings:
 
 - preceding coda: `orthographic_function=shared_coda_onset`, `shared_with_next_onset=true`;
 - following onset: `shared_from_previous_coda=true`.
@@ -30,6 +30,10 @@ The source text is not duplicated. The preceding syllable's coda and following s
 The parse result also exposes `shared_coda_onset_boundaries` with source ID, syllable indices, status `SOURCE_SCOPED_PATTERN_CANDIDATE` and `canonical_ipa=null`.
 
 The source's comma-separated notation for `ကျွန်ုပ်` is `ကျွ,န်ု,ပ်`. This parser groups the final `ပ်` with the second syllable's rime and records two syllable records, `ကျွ` and `န်ုပ်`; the complete input code-point sequence is preserved. This is an explicit parser grouping choice, not a change to the source example.
+
+## Distinction from ordinary written consonant repetition
+
+Ishida also gives `ပိန္နဲသီး` as an example where a consonant repeated across adjacent syllables is written in the usual cluster form, with separate written consonant occurrences. That ordinary representation is not the exceptional single-letter-plus-ASAT contraction implemented here. The parser must not collapse ordinary written clusters into a shared single grapheme.
 
 ## Why this is not a phonetic gemination rule
 
