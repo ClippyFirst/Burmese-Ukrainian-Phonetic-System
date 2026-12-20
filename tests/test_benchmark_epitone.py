@@ -15,7 +15,9 @@ def _output(raw="kə˨˩"):
         "nfd": unicodedata.normalize("NFD", raw),
         "nfc": unicodedata.normalize("NFC", raw),
         "tokens": ["k", "ə", "˨˩"],
-        "error_type": None,\n        "unconverted_myanmar": [],\n        "tokens_scope": "SYLLABLE_PHONE_TOKENS_NO_TEXT_SPANS",
+        "error_type": None,
+        "unconverted_myanmar": [],
+        "tokens_scope": "SYLLABLE_PHONE_TOKENS_NO_TEXT_SPANS",
     }
 
 
@@ -49,7 +51,8 @@ def test_report_flags_residual_myanmar_letters_or_marks_without_losing_raw_outpu
 def test_report_keeps_provider_errors_as_records():
     failed = {
         "status": "ERROR", "raw_output": None, "nfd": None, "nfc": None,
-        "tokens": None, "error_type": "ValueError",\n        "unconverted_myanmar": [], "tokens_scope": "SYLLABLE_PHONE_TOKENS_NO_TEXT_SPANS",
+        "tokens": None, "error_type": "ValueError",
+        "unconverted_myanmar": [], "tokens_scope": "SYLLABLE_PHONE_TOKENS_NO_TEXT_SPANS",
     }
     report = build_report(
         ["ကေ၊ ကော်။"], [failed], engine_version="0.1.0",
@@ -64,6 +67,7 @@ def test_report_never_scores_structural_probes_as_gold():
         ["ကေ", "ကော်"], [_output(), _output()], engine_version="0.1.0",
         fixture_sha256="a" * 64, harness_sha256="b" * 64,
     )
+    assert report["returned_output_count"] == 2
     assert report["eligible_verified_gold_count"] == 0
     assert report["exact_match_count"] is None
     assert report["exact_match_accuracy"] is None
