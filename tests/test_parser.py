@@ -183,3 +183,33 @@ def test_kinzi_is_attached_as_final_nasal_to_preceding_syllable():
     assert first["coda"]["character"] == "င"
     assert first["coda"]["orthographic_function"] == "kinzi_final_nasal"
     assert first["analysis"]["status"] == "established"
+
+
+def test_independent_vowels_are_structural_vowels_not_consonant_onsets():
+    from burmese_ukrainian.unicode import BASE_CONSONANTS, INDEPENDENT_VOWELS
+
+    for codepoint in (0x1023, 0x1024, 0x1025, 0x1026, 0x1027, 0x1029, 0x102A):
+        character = chr(codepoint)
+        assert character in INDEPENDENT_VOWELS
+        assert character not in BASE_CONSONANTS
+        result = parse_burmese(character)
+        assert result["graphemes"] == [character]
+        syllable = result["syllables"][0]
+        assert syllable["onset"] == {}
+        assert syllable["independent_vowel"]["character"] == character
+        assert syllable["independent_vowel"]["codepoint"] == f"U+{codepoint:04X}"
+        assert syllable["analysis"]["status"] == "established"
+
+
+def test_myanmar_aforementioned_symbol_is_not_a_consonant_or_syllable_onset():
+    from burmese_ukrainian import segment_graphemes
+
+    symbol = "\u104e"
+    source = "က" + symbol + "က"
+    assert segment_graphemes(source) == ["က", symbol, "က"]
+    result = parse_burmese(source)
+    assert result["graphemes"] == ["က", symbol, "က"]
+    middle = result["syllables"][1]
+    assert middle["raw"] == symbol
+    assert middle["onset"] == {}
+    assert middle["status"] == "unsupported_or_malformed"
