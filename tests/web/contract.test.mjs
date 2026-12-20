@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { ONSETS, VOWELS, SIGNS, MEDIALS, PRACTICAL, RULES } from "../../src/web/generated/data.js";
+import { ONSETS, VOWELS, SIGNS, MEDIALS, INDEPENDENT_VOWELS, PRACTICAL, RULES } from "../../src/web/generated/data.js";
 import { spelloutBurmeseCardinal, expandBurmeseNumericTokens } from "../../src/web/numeric.js";
 test("generated inventories",()=>{assert.equal(ONSETS["က"].ipa,"k");assert.equal(ONSETS["င"].ipa,"ŋ");assert.equal(ONSETS["ဉ"].ipa,"ɲ");assert.equal(VOWELS.i?.ipa,"i");assert.ok(SIGNS["ေ"]);assert.equal(MEDIALS["ျ"].id,"medial_ya");});
 test("practical data is source-backed",()=>{assert.equal(PRACTICAL["k"][0].ukrainian_candidate,"к");assert.equal(PRACTICAL["kʰ"][0].ukrainian_candidate,"к\u0027");assert.ok(RULES["kʰ"]);});
@@ -39,7 +39,6 @@ test("Burmese browser spellout follows every pinned CLDR place-value boundary",(
 
 
 test("independent vowel registry is generated from the canonical orthographic inventory", () => {
-  const { INDEPENDENT_VOWELS } = await import("../../src/web/generated/data.js");
   assert.deepEqual(Object.keys(INDEPENDENT_VOWELS).sort(), ["ဣ", "ဤ", "ဥ", "ဦ", "ဧ", "ဩ", "ဪ"].sort());
   assert.equal(INDEPENDENT_VOWELS["ဣ"].codepoint, "U+1023");
 });
