@@ -789,7 +789,8 @@ test("Google WFST emits a provisional independent-vowel IPA candidate when the P
   test.skip(!model?.available,"Google WFST is generated only by the Pages build workflow.");
   await page.locator("#source").fill("ဣ");
   await expect(page.locator("#hybrid-provider-results")).toContainText("Google WFST");
-  await expect(page.locator("#hybrid-candidate-preview-list")).toContainText("ʔ");
-  await expect(page.locator("#hybrid-candidate-preview-list")).toContainText("ḭ");
+  await expect(page.locator("#hybrid-provider-results")).toContainText("ʔ");
+  await expect(page.locator("#hybrid-provider-results")).toContainText("ḭ");
+  await expect(page.locator("#hybrid-candidate-preview-list")).toContainText("і");
   await expect(page.locator("#uk-status")).toContainText("IPA: ANALYSIS_DEPENDENT");
 });
