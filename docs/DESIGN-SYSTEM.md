@@ -2,123 +2,90 @@
 
 ## Product identity
 
-The interface is a **linguistic reference instrument**: a calm, precise workspace for converting Burmese text into a practical Ukrainian reading form while keeping phonetic evidence and uncertainty inspectable.
+The service is a **Burmese-first linguistic instrument** for rendering Burmese text in Ukrainian through two independent routes: phonetic IPA adaptation and orthographic MLCTS adaptation. Its visual identity is **premium Myanmar lacquer**: dark lacquer, deep Burmese red, warm ivory and restrained aged gold.
 
-The visual concept is **Myanmar lacquerware × contemporary research instrument**. It uses restrained material cues associated with Burmese craft and architecture—dark lacquer, warm paper, jade, aged brass, ornamental geometry and Burmese script—without turning the product into a tourism poster or using sacred imagery as decoration.
+This is a material and typographic direction, not a tourist theme. Use Burmese script and abstract geometry as genuine identity cues. Do not use sacred imagery, generic pagoda illustrations, pseudo-Burmese glyphs or decorative noise.
 
-## Visual principles
-
-1. **Task before explanation.** The input is the first obvious action. The Ukrainian practical output is the primary result.
-2. **Evidence in layers.** IPA and MLCTS remain visible as supporting representations. Provider diagnostics and structural detail are progressively disclosed.
-3. **Calm, not sterile.** Warm paper, ink-like surfaces and restrained metallic accents create a tactile identity without sacrificing legibility.
-4. **Culture as material, not costume.** Use abstract lacquer geometry, Burmese script as a typographic accent, and restrained architectural references. Do not use flag stripes as a background, generic pagoda clip art, Buddha imagery, or ornamental noise.
-5. **Uncertainty stays explicit.** Status labels remain textual; color is supplementary and never the only signal.
-6. **No functional regression.** Preserve every public selector, ID, data attribute, copy action, result layer, research control and local-only behavior.
-
-## Color tokens
+## Approved palette
 
 | Role | Token | Value | Use |
 |---|---|---|---|
-| Page | paper | #F5F0E6 | Warm paper background |
-| Main surface | surface | #FFFDF8 | Input, cards and document surfaces |
-| Ink | ink | #292521 | Primary text |
-| Muted | muted | #706960 | Secondary text |
-| Divider | line | #DED5C6 | Quiet borders |
-| Strong divider | line-strong | #C9BBA6 | Inputs and structural boundaries |
-| Lacquer | lacquer | #963B32 | Main action, key accent |
-| Deep lacquer | lacquer-dark | #702C28 | Hover/pressed primary action |
-| Jade | jade | #315F55 | Local processing, stable/secondary signals |
-| Jade soft | jade-soft | #EAF0E9 | Supporting status surface |
-| Brass | gold | #B78B48 | Fine identity details and markers |
-| Brass soft | gold-soft | #F4EAD6 | Number markers and provisional context |
-| Warning | warning | #865B27 | Cautionary text |
-| Warning surface | warning-soft | #FBF3E4 | Cautionary context |
-| Danger | danger | #983D38 | Error/attention |
-| Danger surface | danger-soft | #FBEFEC | Error/attention background |
-| Focus | focus | #2459A6 | Visible keyboard focus |
+| Lacquer shell | lacquer-black | #211918 | Hero, navigation, footer accents |
+| Deep lacquer | lacquer-black-deep | #171312 | Dark surfaces |
+| Burmese red | lacquer | #982C36 | Primary action, active state, IPA path |
+| Deep red | lacquer-dark | #681D28 | Hover/pressed action |
+| Warm ivory | paper | #EEE5D8 | Page background |
+| Main surface | surface | #FFFAF1 | Input and result surfaces |
+| Raised surface | surface-raised | #FFFDF7 | Cards and reading areas |
+| Primary ink | ink | #211918 | Main text |
+| Muted ink | muted | #756A62 | Secondary text |
+| Aged gold | gold | #C3A064 | Fine borders, separators, small markers |
+| Gold wash | gold-soft | #F2E7D1 | Secondary MLCTS route and metadata |
+| Jade | jade | #315B50 | Limited functional status only |
+| Focus | focus | #1756A5 | Keyboard focus |
 
-The palette is inspired by lacquer, jade, warm paper and brass. It does not reproduce the national flag as a large decorative field. The Myanmar national colors remain part of the product context, but are not used as a competing traffic-light UI palette.
+Gold is a detail, not body text. Red is an action/identity accent, not a warning color. Status meaning remains textual and accessible without color.
+
+## Visual principles
+
+1. **Burmese identity first.** The visual language comes from lacquer craft, Burmese script and restrained geometry.
+2. **A premium shell, a calm workspace.** The dark lacquer header frames a warm ivory working surface; the conversion task remains immediate and readable.
+3. **Material, not ornament.** Use subtle layered borders, square seal-like marks, concentric geometry and tonal depth. Avoid heavy textures and ornamental overload.
+4. **Two routes, two identities.** IPA/phonetic is keyed with Burmese red; MLCTS/orthographic uses aged gold. Their meaning is also stated in labels and explanatory text.
+5. **Task before explanation.** Input and primary Ukrainian output lead. Research diagnostics remain progressively disclosed.
+6. **Uncertainty stays explicit.** Preserve existing textual statuses, provenance and unsupported markers.
+7. **No functional regression.** Keep all public selectors, IDs, data attributes, copy actions, local-only processing and linguistic invariants.
 
 ## Typography
 
 - UI: system sans stack with Cyrillic and Myanmar fallbacks.
-- Burmese input and display: `"Noto Sans Myanmar", "Myanmar Text", system-ui, sans-serif`.
-- Hero and editorial headings: Georgia / Times serif, medium weight, restrained italic lacquer accent.
+- Burmese text: Noto Sans Myanmar / Myanmar Text / system fallback.
+- Hero and editorial headings: restrained serif, with a warm-gold accent on the second phrase.
 - IPA: Charis SIL / Doulos SIL / DejaVu Sans / Noto Sans fallbacks with mark positioning enabled.
 - Codepoints and rule IDs: monospace.
-- Avoid display fonts, excessive uppercase, condensed UI text and decorative script fonts.
+- No external fonts or network-loaded assets.
 
-## Layout and hierarchy
+## Layout
 
-### Service page
+### Service
 
-1. Compact bilingual brand and local-processing indicator.
-2. Editorial hero with one clear product promise and restrained Burmese visual motif.
-3. Simple navigation: Transcriber, Methodology, Source code.
-4. Collapsed research-beta notice.
-5. Prominent input workspace and character count.
-6. Primary Ukrainian result.
-7. Supporting IPA and MLCTS cards.
-8. Collapsed research drawer for provider diagnostics, output-level control and structural analysis.
-9. Short methodology reminder and footer.
+1. Dark lacquer brand and hero shell.
+2. Compact navigation integrated into the dark shell.
+3. Collapsed beta notice.
+4. Ivory Burmese input workspace.
+5. Primary Ukrainian result.
+6. Supporting IPA and MLCTS panels with distinct accent treatments.
+7. Collapsed diagnostics drawer.
+8. Concise methodology bridge and footer.
 
-### Methodology page
+### Methodology
 
-Use the same shell, typography, paper/ink palette, navigation and restrained accent language. Long-form tables remain readable, horizontally scrollable only when necessary, and semantically structured.
+Use the same dark lacquer masthead, ivory paper surface, Burmese red section markers and gold fine rules. Tables remain locally scrollable and readable.
 
 ## Component rules
 
-### Input workspace
-- Burmese textarea is visually dominant and immediately discoverable.
-- Keep source text editable and visible; never clear or normalize the user's visible text as a side effect.
-- Primary action is visually distinct; clear remains secondary.
-- Local processing statement is factual and near the input.
+- Controls remain rectangular or subtly squared; avoid pill-heavy generic SaaS styling.
+- Primary CTA uses Burmese red with strong contrast.
+- Copy and secondary controls use ivory surfaces and quiet gold/ink borders.
+- Result statuses are visible text, never color-only.
+- Keep the Burmese input generous enough for stacked marks and Myanmar line height.
+- Avoid gradients as decoration except subtle tonal depth in the lacquer shell.
 
-### Primary result
-- The Ukrainian result receives the strongest visual emphasis.
-- Keep copy action adjacent to its label.
-- Preserve status and explanation directly below the result.
+## Responsive and accessibility
 
-### Supporting results
-- IPA and MLCTS are separate cards with independent copy actions.
-- Never label MLCTS as phonetic output or use it as an IPA fallback.
-
-### Research disclosure
-- Closed by default.
-- Contains output mode, output detail level, provider diagnostics, Ukrainian-by-romanization route and structural segmentation.
-- Provider candidates remain explicitly provisional and separate from the canonical output.
-
-### Status
-- Keep the project's existing textual vocabulary and provenance.
-- Color is an additional cue only.
-- Do not imply linguistic accuracy from successful execution.
-
-## Responsive behavior
-
-- Desktop content max width: 1160px.
-- Tablet: hero illustration moves out of the way before the input becomes cramped.
-- Mobile: 14px page gutters, one-column result cards, wrapped controls, no horizontal page overflow.
-- Input remains comfortable for Myanmar script; copy controls remain reachable.
-- Scientific tables may scroll inside their own wrapper, never the entire page.
-
-## Accessibility and motion
-
-- Semantic landmarks, native controls and labels.
-- Visible focus with a 3px outline and offset.
-- Preserve skip link, live region and status semantics.
-- Minimum 44px control height for primary touch targets.
-- Respect `prefers-reduced-motion`.
-- Maintain readable contrast; do not rely on accent color alone.
-- Do not claim WCAG conformance without the manual keyboard, screen-reader, zoom/reflow and contrast review.
+- Keep 44px minimum primary touch targets.
+- Preserve visible 3px keyboard focus.
+- Respect reduced motion.
+- Preserve semantic landmarks, labels, live regions and skip navigation.
+- Prevent page-level horizontal overflow at 320px and 390px.
+- Do not claim WCAG conformance without manual keyboard, screen-reader, zoom/reflow and contrast review.
 
 ## QA checklist
 
-1. Burmese input is the first obvious action.
-2. The Ukrainian result is visually primary.
-3. IPA and MLCTS are clearly distinguished.
-4. Research detail is available but not forced on first-time users.
-5. The Myanmar heritage language is visible but restrained.
-6. Mobile has no page-level horizontal overflow.
-7. Existing IDs, data attributes and copy controls continue to work.
-8. Local-only processing and uncertainty semantics remain unchanged.
-9. The interface remains understandable in forced colors / without color cues.
+- [ ] Burmese input remains the first obvious task.
+- [ ] Ukrainian result remains the primary result.
+- [ ] IPA and MLCTS remain distinct.
+- [ ] Research detail is collapsed by default.
+- [ ] Premium lacquer identity appears consistently across all three pages.
+- [ ] No new runtime dependency, external asset or network request.
+- [ ] Existing IDs, selectors, data attributes and conversion behavior remain intact.
