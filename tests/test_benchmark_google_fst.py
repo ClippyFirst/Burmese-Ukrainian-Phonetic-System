@@ -22,8 +22,12 @@ def test_google_fst_report_is_raw_output_only_without_accuracy():
         fst_sha256="c" * 64,
         bazel_version="7.4.1",
         corpus_sha256="d" * 64,
+        corpus_path="tests/fixtures/independent-vowel-probes.csv",
     )
 
+    assert report["corpus"] == "tests/fixtures/independent-vowel-probes.csv"
+    assert report["provenance"]["corpus_path"] == "tests/fixtures/independent-vowel-probes.csv"
+    assert report["provenance"]["corpus_sha256"] == "d" * 64
     assert report["input_count"] == 2
     assert report["successful_outputs"] == 2
     assert report["independent_gold_count"] == 0
