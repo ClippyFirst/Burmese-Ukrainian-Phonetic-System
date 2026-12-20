@@ -204,7 +204,64 @@
 <tr><td>္</td><td>U+1039</td><td>VIRAMA</td><td>Знак з'єднання/підрядного написання; самостійного IPA немає.</td><td>Окремо не передається.</td><td>Не вимовляється як сегмент.</td></tr>
 <tr><td>င်္</td><td>U+1004 U+103A U+1039</td><td>KINZI</td><td>Фінальний носовий компонент; у фонологічному описі може бути абстрактним /N/, не тотожним [ŋ] чи [ɴ].</td><td>За обраним IPA-профілем; не фіксувати універсальне «нг».</td><td>Потрібні римова й просодична інтерпретації.</td></tr>
 <tr><td>း</td><td>U+1038</td><td>VISARGA</td><td>Просодична/орфографічна ознака рими; окремого приголосного IPA немає.</td><td>Самостійної приголосної передачі немає.</td><td>Не перетворювати на звук без контексту.</td></tr>
-<tr><td>င်္ (складена графема)</td><td>U+1004 U+103A U+1039</td><td>KINZI</td><td>Фінальна носова частина складу.</td><td>Передача визначається конкретною римою.</td><td>Це комбінація, не проста послідовність трьох вимовлених сегментів.</td></tr></tbody></table></div>
+</tbody></table></div>
+<h3>Повний реєстр IPA-сегментів і відповідників українського адаптера</h3>
+<p>Це повний перелік сегментних ключів українського адаптера з реєстру <code>ukrainian_practical.csv</code>, згрупований без дублювання. Він відповідає саме на перехід <strong>IPA → українська форма</strong>. Статус <code>PROPOSED</code> означає практичне рішення адаптера, а не доказ того, що відповідний IPA-сегмент автоматично встановлюється для кожної бірманської графеми. <code>ANALYSIS_DEPENDENT</code> зберігає невизначеність вихідного фонологічного аналізу. Просодичні позначки не перетворюються на українські наголоси: вони зберігаються в IPA/метаданих.</p>
+<div class="table-wrap"><table><thead><tr><th>IPA</th><th>Український вихід</th><th>Умова / пояснення</th><th>Статус правила</th></tr></thead><tbody><tr><td>/k/</td><td>к</td><td>Приголосний</td><td>PROPOSED</td></tr>
+<tr><td>/kʰ/</td><td>к'</td><td>Придиховий приголосний</td><td>PROPOSED</td></tr>
+<tr><td>/ɡ/</td><td>ґ</td><td>Дзвінкий велярний проривний</td><td>PROPOSED</td></tr>
+<tr><td>/t/</td><td>т</td><td>Приголосний</td><td>PROPOSED</td></tr>
+<tr><td>/tʰ/</td><td>т'</td><td>Придиховий приголосний</td><td>PROPOSED</td></tr>
+<tr><td>/p/</td><td>п</td><td>Приголосний</td><td>PROPOSED</td></tr>
+<tr><td>/pʰ/</td><td>п'</td><td>Придиховий приголосний</td><td>PROPOSED</td></tr>
+<tr><td>/d/</td><td>д</td><td>Приголосний</td><td>PROPOSED</td></tr>
+<tr><td>/dʰ/</td><td>д'</td><td>Придиховий приголосний</td><td>PROPOSED</td></tr>
+<tr><td>/b/</td><td>б</td><td>Приголосний</td><td>PROPOSED</td></tr>
+<tr><td>/bʰ/</td><td>б'</td><td>Придиховий приголосний</td><td>PROPOSED</td></tr>
+<tr><td>/s/</td><td>с</td><td>Фрикативний</td><td>PROPOSED</td></tr>
+<tr><td>/sʰ/</td><td>с'</td><td>Придиховий фрикативний</td><td>PROPOSED</td></tr>
+<tr><td>/z/</td><td>з</td><td>Фрикативний</td><td>PROPOSED</td></tr>
+<tr><td>/h/</td><td>г</td><td>Не ототожнювати з /x/</td><td>PROPOSED</td></tr>
+<tr><td>/x/</td><td>х</td><td>Велярний фрикативний</td><td>PROPOSED</td></tr>
+<tr><td>/ŋ/</td><td>нг</td><td>Велярний носовий</td><td>PROPOSED</td></tr>
+<tr><td>/ɴ/</td><td>нг</td><td>Носовий у фіналі; контекстний</td><td>PROPOSED</td></tr>
+<tr><td>/ɲ/</td><td>нь</td><td>Палатальний носовий</td><td>PROPOSED</td></tr>
+<tr><td>/m/</td><td>м</td><td>Носовий</td><td>PROPOSED</td></tr>
+<tr><td>/n/</td><td>н</td><td>Носовий</td><td>PROPOSED</td></tr>
+<tr><td>/l/</td><td>л</td><td>Боковий сонорний</td><td>PROPOSED</td></tr>
+<tr><td>/r/</td><td>р</td><td>Ротичний; адаптаційне рішення</td><td>PROPOSED</td></tr>
+<tr><td>/ɹ/</td><td>р</td><td>Аппроксимант; практичне наближення</td><td>PROPOSED</td></tr>
+<tr><td>/w/</td><td>в</td><td>Приголосна позиція; голосний /u/ окремо</td><td>PROPOSED</td></tr>
+<tr><td>/ʋ/</td><td>в</td><td>Губно-зубний апроксимант</td><td>PROPOSED</td></tr>
+<tr><td>/j/</td><td>й</td><td>На початку складу можливе йотування</td><td>PROPOSED</td></tr>
+<tr><td>/θ/</td><td>т</td><td>Міжзубний фрикативний; наближення</td><td>ANALYSIS_DEPENDENT</td></tr>
+<tr><td>/ð/</td><td>з</td><td>Дзвінкий міжзубний; наближення</td><td>ANALYSIS_DEPENDENT</td></tr>
+<tr><td>/ɦ/</td><td>г</td><td>Дзвінкий глотковий фрикативний</td><td>PROPOSED</td></tr>
+<tr><td>/ʔ/</td><td>∅</td><td>Гортанна зімкненість; не придих</td><td>PROPOSED</td></tr>
+<tr><td>/ʃ/</td><td>ш</td><td>Лише для підтверджених послідовностей</td><td>PROPOSED</td></tr>
+<tr><td>/ʒ/</td><td>ж</td><td>Дзвінкий постальвеолярний фрикативний</td><td>PROPOSED</td></tr>
+<tr><td>/t͡s/</td><td>ц</td><td>Африката</td><td>PROPOSED</td></tr>
+<tr><td>/d͡z/</td><td>дз</td><td>Африката</td><td>PROPOSED</td></tr>
+<tr><td>/t͡ʃ/</td><td>ч</td><td>Африката</td><td>PROPOSED</td></tr>
+<tr><td>/d͡ʒ/</td><td>дж</td><td>Африката</td><td>PROPOSED</td></tr>
+<tr><td>/t͡ɕ/</td><td>ч</td><td>Альвеоло-палатальна африката</td><td>PROPOSED</td></tr>
+<tr><td>/t͡ɕʰ/</td><td>ч'</td><td>Придихова африката</td><td>PROPOSED</td></tr>
+<tr><td>/d͡ʑ/</td><td>дж</td><td>Дзвінка альвеоло-палатальна африката</td><td>PROPOSED</td></tr>
+<tr><td>/a/</td><td>а</td><td>Голосний</td><td>PROPOSED</td></tr>
+<tr><td>/e/</td><td>е</td><td>Голосний</td><td>PROPOSED</td></tr>
+<tr><td>/i/</td><td>і</td><td>Українська /і/</td><td>PROPOSED</td></tr>
+<tr><td>/ɪ/</td><td>и</td><td>Короткий /ɪ/; аналізозалежно</td><td>ANALYSIS_DEPENDENT</td></tr>
+<tr><td>/u/</td><td>у</td><td>Голосний</td><td>PROPOSED</td></tr>
+<tr><td>/ʊ/</td><td>у</td><td>Короткий /ʊ/; аналізозалежно</td><td>ANALYSIS_DEPENDENT</td></tr>
+<tr><td>/o/</td><td>о</td><td>Голосний</td><td>PROPOSED</td></tr>
+<tr><td>/ɔ/</td><td>о</td><td>Злиття в українському виході; IPA зберігається</td><td>PROPOSED</td></tr>
+<tr><td>/ɛ/</td><td>е</td><td>Українська не має окремої /ɛ/ графеми</td><td>PROPOSED</td></tr>
+<tr><td>/ɯ/</td><td>и</td><td>Немає точного українського відповідника</td><td>ANALYSIS_DEPENDENT</td></tr>
+<tr><td>/eɪ/</td><td>ей</td><td>Дифонг; попередній кандидат</td><td>ANALYSIS_DEPENDENT</td></tr>
+<tr><td>/oʊ/</td><td>оу</td><td>Дифонг; попередній кандидат</td><td>ANALYSIS_DEPENDENT</td></tr>
+<tr><td>/aɪ/</td><td>ай</td><td>Дифонг; попередній кандидат</td><td>ANALYSIS_DEPENDENT</td></tr>
+<tr><td>/aʊ/</td><td>ау</td><td>Дифонг; попередній кандидат</td><td>ANALYSIS_DEPENDENT</td></tr></tbody></table></div>
+<p><strong>Позиційне правило адаптера:</strong> /j/ на початку складу перед голосним може передаватися йотованою українською голосною (наприклад, /ja/ → «я», /je/ → «є», /ju/ → «ю»); поза цією позицією застосовується окремий відповідник «й». Довгота, тон, наголос і фонаційні діакритики збираються як просодичні дані й не додаються до українського рядка як самостійні літери. Якщо IPA містить непідтримуваний сегмент, адаптер повертає статус невстановленого результату, а не вгадує написання.</p>
 <h3>Повний реєстр графемних рим та їхньої орфографічної передачі</h3>
 <p>Наведені нижче 94 комбінації взято з інвентарю <code>romanization_rimes_inventory.csv</code>. Це відповідники графічної рими через MLCTS, а не незалежні IPA-значення: джерельний реєстр прямо позначає їх як обмежені орфографічні свідчення. IPA для конкретної комбінації слід брати лише з фонологічного аналізу слова й профілю вимови.</p>
 <div class="table-wrap"><table><thead><tr><th>Рима Myanmar</th><th>MLCTS</th><th>Українська графемна передача</th><th>Статус</th><th>Примітка джерельного реєстру</th></tr></thead><tbody><tr><td>ိုင်း</td><td>uing:</td><td>уйнгː</td><td>PROPOSED</td><td>Project letter-level MLCTS-to-Ukrainian rendering: uing: → уйнгː. The source key is the vendored Mya2Rom inventory; ':' is retained as ː (length notation), '.' as · (checked-syllable marker), and no pronunciation is inferred.</td></tr>
