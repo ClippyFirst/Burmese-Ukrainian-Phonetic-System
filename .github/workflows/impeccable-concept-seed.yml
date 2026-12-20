@@ -24,6 +24,6 @@ jobs:
       - name: Generate replacement visual-world assignment
         run: sh agent-skills/upstream/impeccable/.agents/skills/impeccable/scripts/impeccable concept-seed --scope direction --mode operate --replace-world --print
       - name: Generate UI UX Pro Max design-system recommendation
-        run: python agent-skills/upstream/ui-ux-pro-max/.claude/skills/ui-ux-pro-max/scripts/search.py "Burmese transcription research tool two independent Ukrainian output methods" --design-system --project-name "Burmese Ukrainian Transcription" --format markdown --tokens css
+        run: python agent-skills/upstream/ui-ux-pro-max/.claude/skills/ui-ux-pro-max/scripts/search.py "Burmese transcription research tool two independent Ukrainian output methods" --design-system --project-name "Burmese Ukrainian Transcription" --format markdown --full
       - name: Search targeted UX guidance for mode selection
         run: python agent-skills/upstream/ui-ux-pro-max/.claude/skills/ui-ux-pro-max/scripts/search.py "two mode selector distinct output states" --domain ux
