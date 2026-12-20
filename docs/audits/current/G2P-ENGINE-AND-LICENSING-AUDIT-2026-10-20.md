@@ -337,11 +337,13 @@ This is a **row-level random split**, not a group split by orthographic word. Re
 |---|---:|
 | Training sequences | 19,830 |
 | Test sequences | 4,957 |
-| Distinct orthographic forms shared across both splits | 265 |
-| Shared forms with at least one differing IPA sequence across splits | 263 |
-| Shared forms with an identical IPA sequence across splits | 2 |
+| Reconstructed orthographic strings shared across both splits | 265 |
+| Shared strings with at least one differing IPA sequence across splits | 263 |
+| Shared strings with an identical IPA sequence across splits | 2 |
+| Shared strings confirmed as duplicate orthographies in the model lexicon | 251 |
+| Shared strings not matching a lexicon key exactly in this reconstruction | 14 |
 
-The model-repository dictionary copy itself contains 24,797 rows, 24,005 unique orthographic forms, and 763 orthographies with multiple rows (1,555 rows in those groups). The cross-split overlap is therefore consistent with alternative IPA rows for the same spelling being split independently. This does not make the model unusable, but it means the committed test set is **not a word-disjoint held-out set**. Any accuracy computed from it must not be described as unseen-word generalization; it may benefit from the model having seen the same orthography with another pronunciation during training.
+The model-repository dictionary copy itself contains 24,797 rows, 24,005 unique orthographic forms, and 763 orthographies with multiple rows (1,555 rows in those groups). Of the 265 strings reconstructed from both feature splits, 251 exactly match duplicated orthographic keys in that dictionary; the remaining 14 do not match a dictionary key exactly and are excluded from the conservative overlap count. The confirmed overlap is therefore consistent with alternative IPA rows for the same spelling being split independently. This does not make the model unusable, but it means the committed test set is **not a word-disjoint held-out set**. Any accuracy computed from it must not be described as unseen-word generalization; it may benefit from the model having seen the same orthography with another pronunciation during training.
 
 ### Evaluation implications
 
