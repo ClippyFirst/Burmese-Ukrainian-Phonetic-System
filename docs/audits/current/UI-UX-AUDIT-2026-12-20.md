@@ -111,3 +111,10 @@ The UI redesign is now reconciled with the parallel Burmese IPA pipeline branch 
 - The UI change is now represented as a dependent PR against #249. It must not be merged to main before its parent PR is accepted and merged, unless it is explicitly rebased and retested against the resulting main.
 - The original standalone UI PR #250 is superseded by the stacked PR and should be closed after the replacement PR is confirmed.
 - Automated exact-head verification is required on this integrated branch. Screenshot-based visual sign-off and manual accessibility review remain outstanding; no WCAG claim is made.
+
+
+### Automated design-token contrast spot-check
+
+A contrast-ratio calculation was run against the actual CSS hex tokens on this integration branch. The tested foreground tokens were ink, muted, lacquer, lacquer-dark, jade, warning, danger and focus; backgrounds were paper, surface, raised surface, jade-soft, gold-soft, warning-soft and danger-soft. The lowest tested pair was muted text on gold-soft at **4.53:1**; no tested pair fell below **4.5:1**.
+
+This is a limited token-pair calculation, not a rendered-component audit: it does not verify every actual text/background combination, font size/weight, opacity, image overlay, focus visibility in all contexts, or assistive-technology behavior. Manual review remains required.
