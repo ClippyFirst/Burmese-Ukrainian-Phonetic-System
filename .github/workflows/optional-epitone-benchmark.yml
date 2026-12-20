@@ -1,0 +1,44 @@
+name: Optional Epitone Burmese diagnostic
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "feat/burmese-full-ipa-pipeline-2026-12-20"
+    paths:
+      - "scripts/benchmark_epitone.py"
+      - "tests/fixtures/goruut-probes.txt"
+      - ".github/workflows/optional-epitone-benchmark.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  raw-output:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install exact Epitone wheel without dependencies
+        run: |
+          python -m pip install --disable-pip-version-check --no-deps --require-hashes \
+            "epitone==0.1.0 --hash=sha256:371f5633855664173b4349cf2495318827a6883769645b25a49d1c1ea656b965"
+      - name: Capture raw Burmese outputs
+        run: |
+          mkdir -p artifacts
+          python scripts/benchmark_epitone.py \
+            --fixture tests/fixtures/goruut-probes.txt \
+            --output artifacts/epitone-burmese-raw-output.json
+      - name: Upload raw report and checksum
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: epitone-burmese-raw-output
+          path: artifacts/epitone-burmese-raw-output.json*
+          if-no-files-found: warn
+          retention-days: 30
