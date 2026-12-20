@@ -67,3 +67,17 @@ A direct comparison of the base-branch and redesign-branch `index.html` was perf
 - The restrictive Content Security Policy remains present; no external font, image, analytics or script dependency was added.
 
 This verifies DOM hook preservation, not visual correctness or runtime behavior. The current PR workflow is the source for automated runtime/browser evidence.
+
+
+## Automated verification result — exact branch head
+
+GitHub Actions test workflow passed on `d719fd8005d29fe77da9962c881f2413a2cb6adc`:
+- 412 Python tests + 68 subtests passed.
+- npm audit reported 0 vulnerabilities.
+- Production build passed.
+- Generated web data drift check passed.
+- Node tests passed.
+- Playwright built-site suite: 86 passed (including all four new redesign tests).
+- Base-to-branch DOM comparison: all 36 IDs preserved; no duplicate or removed IDs; all `data-copy` and `data-method-panel` contracts preserved.
+
+The separate Pages workflow had not yet reported a final result at this checkpoint. No deployment is claimed. Screenshot-based visual sign-off and manual accessibility review remain open.
