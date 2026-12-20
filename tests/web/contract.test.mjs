@@ -36,3 +36,10 @@ test("Burmese browser spellout follows every pinned CLDR place-value boundary",(
   };
   for (const [source,expected] of Object.entries(cases)) assert.equal(spelloutBurmeseCardinal(source),expected,source);
 });
+
+
+test("independent vowel registry is generated from the canonical orthographic inventory", () => {
+  const { INDEPENDENT_VOWELS } = await import("../../src/web/generated/data.js");
+  assert.deepEqual(Object.keys(INDEPENDENT_VOWELS).sort(), ["ဣ", "ဤ", "ဥ", "ဦ", "ဧ", "ဩ", "ဪ"].sort());
+  assert.equal(INDEPENDENT_VOWELS["ဣ"].codepoint, "U+1023");
+});
