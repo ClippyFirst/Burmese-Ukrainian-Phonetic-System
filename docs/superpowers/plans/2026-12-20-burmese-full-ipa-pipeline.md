@@ -36,7 +36,7 @@
 **Files:**
 - Create: `scripts/benchmark_epitone.py`
 - Create: `tests/test_benchmark_epitone.py`
-- Create: `.github/workflows/optional-epitone-benchmark.yml`
+- Modify: `.github/workflows/optional-epitran-benchmark.yml`
 - Modify: `docs/audits/current/G2P-ENGINE-AND-LICENSING-AUDIT-2026-10-20.md`
 
 **Interfaces:**
@@ -47,7 +47,7 @@
 - [ ] Write tests for output-count validation, preservation of raw/NFD/NFC output, explicit provider errors, zero-gold/null-accuracy reporting, and provenance fields.
 - [ ] Run `pytest tests/test_benchmark_epitone.py -q`; expected failure because the benchmark module does not yet exist.
 - [ ] Implement the benchmark using `epitone.BurmeseG2P(include_tones=True, include_phonation=True)`; catch each probe error independently and preserve it.
-- [ ] Add a manual/push-triggered isolated workflow. Install only `epitone==0.1.0` with `--no-deps --require-hashes` and wheel SHA-256 `371f5633855664173b4349cf2495318827a6883769645b25a49d1c1ea656b965`. Grant only `contents: read`; do not expose repository secrets; upload raw report and checksum.
+- [ ] Add an isolated Epitone job to the existing optional G2P workflow. Install only `epitone==0.1.0` with `--no-deps --require-hashes` and wheel SHA-256 `371f5633855664173b4349cf2495318827a6883769645b25a49d1c1ea656b965`. Grant only `contents: read`; do not expose repository secrets; upload raw report and checksum.
 - [ ] Run the focused test and inspect the exact Actions artifact. Expected: every probe has a raw result or explicit error; gold count 0; accuracy null.
 - [ ] Document package metadata, missing PyPI provenance, claimed Burmese features, observed probe coverage and the decision whether deeper source review is justified.
 
