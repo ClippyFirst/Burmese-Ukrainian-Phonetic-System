@@ -68,7 +68,7 @@ function sharedCodaOnsetBoundaries(segments) {
       left_syllable_index: index - 1,
       right_syllable_index: index,
       character: coda.character,
-      status: "SOURCE_ATTESTED_ORTHOGRAPHIC_PATTERN",
+      status: "SOURCE_SCOPED_PATTERN_CANDIDATE",
       source_id: "R12A_BURMESE_ORTHOGRAPHY_2026",
       source_locator: "Consonant repetition, lines 896–918; examples ယောက်ျား and ကျွန်ုပ်",
       canonical_ipa: null,
