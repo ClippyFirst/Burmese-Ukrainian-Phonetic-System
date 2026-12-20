@@ -850,7 +850,7 @@ def test_ishida_shared_coda_onset_is_a_limited_orthographic_pattern():
     sources = {row["source_id"]: row for row in _rows(DATA / "sources.csv")}
     claims = {row["claim_id"]: row for row in _rows(DATA / "source_claims.csv")}
     source = sources["R12A_BURMESE_ORTHOGRAPHY_2026"]
-    assert "Consonant repetition" in source["scope"] or "orthography" in source["scope"].lower()
+    assert "Orthography Notes" in source["title"]
     claim = claims["CLM-R12A-SHARED-CODA-ONSET-001"]
     assert claim["source_id"] == "R12A_BURMESE_ORTHOGRAPHY_2026"
     assert claim["status"] == "DOCUMENTARY"
