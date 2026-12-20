@@ -4573,3 +4573,12 @@ This addendum supersedes earlier pending-status statements above.
 - External skill repositories could not be installed into this runtime because outbound GitHub DNS was unavailable and the Superdesign CLI preflight timed out; available Superpowers guidance was used instead.
 
 **Disposition:** implementation and automated engineering verification are complete; Pages build artifact is verified; production deployment and manual visual/accessibility sign-off are not complete. Linguistic accuracy was not evaluated by this UI-only change.
+
+
+## Current branch-head verification and integration note
+
+- Current PR head `fe39b1793ccbf292b1c8c8f1d4bc77f92fe0e50a` passed the complete push test workflow [#50673293472](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50673293472): Python/wheel validation, npm audit, production build, generated-data drift, Node and Playwright built-site tests all succeeded.
+- The changes after implementation commit `8d6d5f40546edd5baa3f83a4cb05a5f68e7b2161` are documentation-only corrections; application source and browser tests are unchanged.
+- UI PR #250 and pipeline PR #249 both touch `methodology.html` and this handoff document. Keep #250 open until the shared files are reconciled in the intended integration order; do not merge blindly.
+- Pages build artifact validation passed, but the pull-request Pages workflow skips the deploy job. Production deployment remains pending merge/reconciliation.
+- Screenshot inspection and manual accessibility review remain open; no WCAG conformance claim is made.
