@@ -762,11 +762,12 @@ test("date-like numeric input is not guessed as a Burmese cardinal",async({page}
 });
 
 
-test("independent Burmese vowels are retained as recognized source units without guessed IPA",async({page})=>{
+test("independent Burmese vowels can receive an external candidate but no canonical IPA",async({page})=>{
   await page.goto("/");
   await page.locator("#source").fill("ဣ");
-  await expect(page.locator("#ipa")).toContainText("ဣ");
-  await expect(page.locator("#uk")).toContainText("ဣ");
+  await expect(page.locator("#ipa")).toContainText("???");
+  await expect(page.locator("#uk-status")).toContainText("IPA: ANALYSIS_DEPENDENT");
+  await expect(page.locator("#hybrid-provider-results")).toContainText("Epitran");
 });
 
 test("Myanmar symbol U+104E is preserved as non-phonetic text, not parsed as an onset",async({page})=>{
