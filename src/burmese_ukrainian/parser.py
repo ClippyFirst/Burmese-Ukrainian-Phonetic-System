@@ -11,6 +11,7 @@ from dataclasses import asdict
 from .model import Syllable
 from .unicode import (
     BASE_CONSONANTS,
+    CODA_CONSONANTS,
     INDEPENDENT_VOWELS,
     SYLLABLE_BASES,
     KINZI,
@@ -64,8 +65,18 @@ def segment_graphemes(text: str) -> list[str]:
         start = i
         i += 1
         while i < len(s) and _is_myanmar_text(s[i]):
-            # A base consonant followed by ASAT is a final of the current syllable,
-            # not the onset of a new syllable. Keep Python aligned with the browser.
+            # In a source-attested repeated-consonant spelling, C+ASAT
+            # starts the next syllable as well as closing the previous one.
+            is_shared_coda_onset = (
+                i > start
+                and s[i] in CODA_CONSONANTS
+                and i + 2 < len(s)
+                and s[i + 1] == "\u103a"
+                and (s[i + 2] in MEDIALS or s[i + 2] in VOWEL_SIGNS)
+            )
+            if is_shared_coda_onset:
+                break
+            # Otherwise C+ASAT remains the coda of the current syllable.
             is_coda_base = (
                 i + 1 < len(s)
                 and s[i] in BASE_CONSONANTS
@@ -86,7 +97,7 @@ def segment_graphemes(text: str) -> list[str]:
     return out
 
 
-def _parse_cluster(cluster: str) -> Syllable:
+def _parse_cluster(cluster: str, *, shared_coda_onset: bool = False) -> Syllable:
     sy = Syllable(raw=cluster, codepoints=[f"U+{ord(c):04X}" for c in cluster])
     i = 0
 
@@ -102,7 +113,26 @@ def _parse_cluster(cluster: str) -> Syllable:
         sy.analysis.status = "invalid"
         return sy
 
-    if cluster[i] in INDEPENDENT_VOWELS:
+    if shared_coda_onset:
+        if not (
+            len(cluster) >= 3
+            and cluster[0] in CODA_CONSONANTS
+            and cluster[1] == chr(0x103A)
+            and (cluster[2] in MEDIALS or cluster[2] in VOWEL_SIGNS)
+        ):
+            sy.analysis.status = "partially_unparsed"
+            return sy
+        ch = cluster[0]
+        sy.onset = {
+            "character": ch,
+            "codepoint": f"U+{ord(ch):04X}",
+            "unicode_name": codepoint_name(ch),
+            "orthographic_function": "shared_coda_onset",
+            "shared_from_previous_coda": True,
+            "asat_codepoint": "U+103A",
+        }
+        i = 2  # ASAT belongs to the shared coda/onset grapheme, not this rime.
+    elif cluster[i] in INDEPENDENT_VOWELS:
         ch = cluster[i]
         sy.independent_vowel = {
             "character": ch,
@@ -113,8 +143,7 @@ def _parse_cluster(cluster: str) -> Syllable:
         if i != len(cluster):
             sy.analysis.status = "partially_unparsed"
         return sy
-
-    if cluster[i] in BASE_CONSONANTS:
+    elif cluster[i] in BASE_CONSONANTS:
         ch = cluster[i]
         sy.onset = {
             "character": ch,
@@ -232,8 +261,45 @@ def _parse_cluster(cluster: str) -> Syllable:
     return sy
 
 
+def _has_shared_coda_onset_prefix(cluster: str) -> bool:
+    return (
+        len(cluster) >= 3
+        and cluster[0] in CODA_CONSONANTS
+        and cluster[1] == chr(0x103A)
+        and (cluster[2] in MEDIALS or cluster[2] in VOWEL_SIGNS)
+    )
+
+
 def segment_syllables(text: str) -> list[Syllable]:
-    return [_parse_cluster(g) for g in segment_graphemes(text) if g]
+    clusters = [cluster for cluster in segment_graphemes(text) if cluster]
+    syllables: list[Syllable] = []
+    for cluster in clusters:
+        previous = syllables[-1] if syllables else None
+        shared = bool(
+            previous
+            and previous.onset
+            and previous.analysis.status == "established"
+            and previous.coda is None
+            and _has_shared_coda_onset_prefix(cluster)
+        )
+        current = _parse_cluster(cluster, shared_coda_onset=shared)
+        if shared and current.analysis.status == "established":
+            character = current.onset["character"]
+            codepoint = current.onset["codepoint"]
+            previous.coda = {
+                "character": character,
+                "codepoint": codepoint,
+                "marker": "asat",
+                "asat_codepoint": "U+103A",
+                "orthographic_function": "shared_coda_onset",
+                "shared_with_next_onset": True,
+                "shared_onset_syllable_index": len(syllables),
+                "source_id": "R12A_BURMESE_ORTHOGRAPHY_2026",
+            }
+            previous.analysis.sources.append("R12A_BURMESE_ORTHOGRAPHY_2026")
+            current.analysis.sources.append("R12A_BURMESE_ORTHOGRAPHY_2026")
+        syllables.append(current)
+    return syllables
 
 
 def _serialize_syllable(syllable: Syllable) -> dict:
@@ -267,6 +333,10 @@ def project_syllable_structure(syllable: dict) -> dict:
         "tone_mark": tone_mark.get("marker"),
         "analysis_status": syllable.get("status", "established"),
     }
+    if onset.get("shared_from_previous_coda"):
+        projection["onset_shared_from_previous_coda"] = True
+    if coda.get("shared_with_next_onset") and projection["coda"]:
+        projection["coda"]["shared_with_next_onset"] = True
     independent_vowel = syllable.get("independent_vowel") or {}
     if independent_vowel:
         projection["independent_vowel"] = independent_vowel.get("character")
@@ -283,15 +353,36 @@ def parse_burmese(text: str) -> dict:
             "normalized": normalized,
             "graphemes": [],
             "syllables": [],
+            "shared_coda_onset_boundaries": [],
             "status": "empty_input",
         }
     syllables = segment_syllables(normalized)
     records = [_serialize_syllable(s) for s in syllables]
     ok = all(s.analysis.status == "established" for s in syllables)
+    shared_boundaries = [
+        {
+            "left_syllable_index": index - 1,
+            "right_syllable_index": index,
+            "character": syllable.onset.get("character"),
+            "codepoint": syllable.onset.get("codepoint"),
+            "status": "SOURCE_SCOPED_PATTERN_CANDIDATE",
+            "source_id": "R12A_BURMESE_ORTHOGRAPHY_2026",
+            "source_locator": "Consonant repetition, lines 896–918; examples ယောက်ျား and ကျွန်ုပ်",
+            "canonical_ipa": None,
+        }
+        for index, syllable in enumerate(syllables)
+        if (
+            index > 0
+            and syllable.onset.get("shared_from_previous_coda")
+            and syllables[index - 1].coda
+            and syllables[index - 1].coda.get("shared_with_next_onset")
+        )
+    ]
     return {
         "input": text,
         "normalized": normalized,
         "graphemes": [s.raw for s in syllables],
         "syllables": records,
+        "shared_coda_onset_boundaries": shared_boundaries,
         "status": "ok" if ok else "contains_uncertainty_or_invalid_input",
     }

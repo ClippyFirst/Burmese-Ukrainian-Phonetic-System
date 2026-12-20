@@ -247,3 +247,21 @@ test("browser typed IPA candidate preserves source segments, syllable boundaries
   assert.ok(candidate.unresolved_features.includes("tone"));
   assert.equal(result.records[0].provisionalAdaptation.text, "ка");
 });
+
+
+test("hybrid exposes source-attested shared coda-onset links without inventing IPA", () => {
+  const result = analyzeHybrid([
+    {raw:"ယော",nonMyanmar:false,ipa:null,status:"ANALYSIS_DEPENDENT",
+      structure:{onset:"ယ",coda:{character:"က",marker:"asat",orthographic_function:"shared_coda_onset",shared_with_next_onset:true}}},
+    {raw:"က်ျား",nonMyanmar:false,ipa:null,status:"ANALYSIS_DEPENDENT",
+      structure:{onset:"က",onset_shared_from_previous_coda:true}},
+  ]);
+  assert.deepEqual(result.sharedCodaOnsetBoundaries, [{
+    left_syllable_index:0,right_syllable_index:1,character:"က",
+    status:"SOURCE_SCOPED_PATTERN_CANDIDATE",
+    source_id:"R12A_BURMESE_ORTHOGRAPHY_2026",
+    source_locator:"Consonant repetition, lines 896–918; examples ယောက်ျား and ကျွန်ုပ်",
+    canonical_ipa:null,
+  }]);
+  assert.equal(result.ipa, "??");
+});

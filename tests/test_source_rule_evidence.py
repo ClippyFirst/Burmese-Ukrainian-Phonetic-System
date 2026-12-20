@@ -844,3 +844,31 @@ def test_voa_myanmar_voices_is_labeled_as_noisy_unverified_discovery_audio():
     assert "No human speaker IDs" in source["scope"]
     assert "internally inconsistent" in source["scope"]
     assert "not a gold transcript or speaker-linked phonological corpus" in source["scope"]
+
+
+
+def test_unicode_18_independently_corroborates_both_shared_coda_onset_examples():
+    sources = {row["source_id"]: row for row in _rows(DATA / "sources.csv")}
+    claims = {row["claim_id"]: row for row in _rows(DATA / "source_claims.csv")}
+
+    source = sources["U18"]
+    assert source["type"] == "standard"
+    assert "double-acting consonant contractions" in source["scope"]
+
+    claim = claims["CLM-U18-CONTRACTION-001"]
+    assert claim["source_id"] == "U18"
+    assert claim["status"] == "DOCUMENTARY"
+    assert "ယောက်ျား" in claim["claim"] and "ကျွန်ုပ်" in claim["claim"]
+    assert "does not establish a productive rule" in claim["claim"]
+
+
+def test_ishida_shared_coda_onset_is_a_limited_orthographic_pattern():
+    sources = {row["source_id"]: row for row in _rows(DATA / "sources.csv")}
+    claims = {row["claim_id"]: row for row in _rows(DATA / "source_claims.csv")}
+    source = sources["R12A_BURMESE_ORTHOGRAPHY_2026"]
+    assert "Orthography Notes" in source["title"]
+    claim = claims["CLM-R12A-SHARED-CODA-ONSET-001"]
+    assert claim["source_id"] == "R12A_BURMESE_ORTHOGRAPHY_2026"
+    assert claim["status"] == "DOCUMENTARY"
+    assert "ယောက်ျား" in claim["claim"] and "ကျွန်ုပ်" in claim["claim"]
+    assert "not a general rule" in claim["claim"]

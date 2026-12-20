@@ -55,11 +55,12 @@ The machine-readable cases are in `tests/fixtures/burmese-orthographic-sequence-
 | Asat after aa | ကာ် | Table sequence |
 | Medial ya + asat | ကျ် | Table sequence |
 | Dot-below/asat normalization | U+1000 U+1031 U+1037 U+103A / U+1000 U+1031 U+103A U+1037 | Canonical-equivalence probe |
-| Contraction example | ယောက်ျား | Unicode worked example; current parser remains partially unparsed |
+| Contraction example | ယောက်ျား | Unicode 18 worked example; shared coda-onset structure represented by PR #255; no IPA gold |
+| Contraction example | ကျွန်ုပ် | Unicode 18 worked example; shared coda-onset structure represented by PR #255; no IPA gold |
 | Medial after vowel | ကေျ | Out-of-order probe; not promoted to a valid parse |
 | Virama after vowel | ကေ္က | Invalid structural placement in this parser |
 
-The positive controls are deliberately few and source-anchored. The negative controls test only clear ordering/placement violations; they do not establish that every unlisted combination is invalid. The contraction example is intentionally a gap detector: Unicode documents it as a valid spelling, while this parser snapshot currently returns `partially_unparsed`. This is a concrete coverage gap, not a claim that the Unicode example is malformed.
+The positive controls are deliberately few and source-anchored. The negative controls test only clear ordering/placement violations; they do not establish that every unlisted combination is invalid. The two Unicode contraction examples were initially gap detectors. The stacked follow-up PR #255 now recognizes the documented shared coda-onset structure for both forms while preserving the original code-point sequence. This closes the structural parsing gap only; it does not supply pronunciation gold or settle the surface realization.
 
 ## Known limitations and next acceptance gates
 

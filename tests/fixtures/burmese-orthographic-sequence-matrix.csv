@@ -10,4 +10,5 @@ case_id,input,input_codepoints,classification,expected_parser_status,comparison_
 "DOT_ASAT_B","ကေ့်","U+1000 U+1031 U+103A U+1037","CANONICAL_EQUIVALENCE","established","DOT_ASAT","Canonically equivalent ordering probe"
 "MEDIAL_AFTER_VOWEL","ကေျ","U+1000 U+1031 U+103B","ORDER_CONTRARY","partially_unparsed","","Medial follows vowel instead of preceding it"
 "VIRAMA_AFTER_VOWEL","ကေ္က","U+1000 U+1031 U+1039 U+1000","ORDER_CONTRARY","invalid","","Virama is not licensed after vowel signs"
-"UNICODE_CONTRACTION_YEOKYAW","ယောက်ျား","U+101A U+1031 U+102C U+1000 U+103A U+103B U+102C U+1038","UNICODE_WORKED_EXAMPLE","partially_unparsed","","Unicode 18 contraction example; source-valid sequence remains only partially represented by current parser"
+"UNICODE_CONTRACTION_YEOKYAW","ယောက်ျား","U+101A U+1031 U+102C U+1000 U+103A U+103B U+102C U+1038","UNICODE_WORKED_EXAMPLE","established","","Unicode 18 worked example; shared coda-onset is now structurally represented; no IPA gold"
+"UNICODE_CONTRACTION_KYUNOP","ကျွန်ုပ်","U+1000 U+103B U+103D U+1014 U+103A U+102F U+1015 U+103A","UNICODE_WORKED_EXAMPLE","established","","Unicode 18 worked example; shared coda-onset is structurally represented; no IPA gold"

@@ -56,6 +56,27 @@ function graphemicLayerStatus(records) {
   if (statuses.some(status => status !== "established")) return "PARTIAL";
   return "ESTABLISHED";
 }
+function sharedCodaOnsetBoundaries(segments) {
+  const boundaries = [];
+  for (let index = 1; index < segments.length; index++) {
+    const left = segments[index - 1], right = segments[index];
+    const coda = left?.structure?.coda;
+    if (left?.nonMyanmar || right?.nonMyanmar || !coda?.shared_with_next_onset
+        || coda.orthographic_function !== "shared_coda_onset"
+        || !right?.structure?.onset_shared_from_previous_coda) continue;
+    boundaries.push({
+      left_syllable_index: index - 1,
+      right_syllable_index: index,
+      character: coda.character,
+      status: "SOURCE_SCOPED_PATTERN_CANDIDATE",
+      source_id: "R12A_BURMESE_ORTHOGRAPHY_2026",
+      source_locator: "Consonant repetition, lines 896–918; examples ယောက်ျား and ကျွန်ုပ်",
+      canonical_ipa: null,
+    });
+  }
+  return boundaries;
+}
+
 function phonologyLayerStatus(records) {
   if (!records.length) return "NOT_APPLICABLE";
   const statuses = records.map(({ segment, deterministicIpa }) => {
@@ -272,6 +293,7 @@ export function analyzeHybrid(segments, googleModel = null) {
   const status = aggregate([ipaStatus, ukrainianStatus],
     phonetic.length ? "NOT_ESTABLISHED" : "UNSUPPORTED");
   const hasGoogle = googleModel?.available === true;
+  const sharedCodaOnset = sharedCodaOnsetBoundaries(segments);
   return {
     // Public result fields are canonical-only. Segmental and provider candidates
     // remain available in candidateAdaptations and are rendered in the explicitly
@@ -288,6 +310,7 @@ export function analyzeHybrid(segments, googleModel = null) {
     }).join(""),
     status, graphemicStatus: graphemicLayerStatus(phonetic),
     phonologyStatus: phonologyLayerStatus(phonetic), ipaStatus, ukrainianStatus, records,
+    sharedCodaOnsetBoundaries: sharedCodaOnset,
     providers: {
       project: "ACTIVE · conservative deterministic browser rules",
       epitran: "ACTIVE · Epitran 1.35.3 Burmese mapping port · diagnostic candidate",
