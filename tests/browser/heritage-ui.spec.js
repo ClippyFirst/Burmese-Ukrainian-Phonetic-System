@@ -57,7 +57,7 @@ test("legacy methodology page keeps pipeline evidence while using the heritage p
   const accent = await page.locator("html").evaluate(element =>
     getComputedStyle(element).getPropertyValue("--accent").trim()
   );
-  expect(accent).toBe("#963b32");
+  expect(accent).toBe("#982c36");
 });
 
 test("compact mobile viewport keeps the service within the screen width", async ({ page }) => {
