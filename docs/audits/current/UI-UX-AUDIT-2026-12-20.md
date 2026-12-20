@@ -118,3 +118,14 @@ The UI redesign is now reconciled with the parallel Burmese IPA pipeline branch 
 A contrast-ratio calculation was run against the actual CSS hex tokens on this integration branch. The tested foreground tokens were ink, muted, lacquer, lacquer-dark, jade, warning, danger and focus; backgrounds were paper, surface, raised surface, jade-soft, gold-soft, warning-soft and danger-soft. The lowest tested pair was muted text on gold-soft at **4.53:1**; no tested pair fell below **4.5:1**.
 
 This is a limited token-pair calculation, not a rendered-component audit: it does not verify every actual text/background combination, font size/weight, opacity, image overlay, focus visibility in all contexts, or assistive-technology behavior. Manual review remains required.
+
+
+## Final integrated verification — 2026-12-20
+
+- Stacked UI PR: [#251](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/pull/251), base PR #249's branch. Standalone UI PR #250 is closed as superseded; parent PR #249 remains a draft.
+- Exact integrated branch test run [#50674740343](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50674740343): **SUCCESS** — 430 Python tests and 68 subtests passed; npm audit reported 0 vulnerabilities; production build and generated-data drift check passed; Node tests passed; Playwright built-site suite **90 passed, 1 skipped**.
+- Pages production-build workflow [#50674602440](https://github.com/ClippyFirst/Burmese-Ukrainian-Phonetic-System/actions/runs/50674602440): build job **SUCCESS**. The pinned Google Burmese WFST/OpenFst build, symbol-table invariants, browser input-alphabet parity, static browser-model export, upstream Thrax parity, production build, Node tests, compiled-model browser tests (**89 passed**) and Pages artifact upload all succeeded. Artifact ID: `17385647457`; SHA-256: `585ab874f08fafdc06ac800d8ffab9e18c22d028194137d7ec29e986e6eb4099`.
+- Pages deploy job was **SKIPPED BY DESIGN** because the run was triggered by `pull_request`. This is a verified Pages build artifact, not a live production deployment. The workflow artifact was inspected structurally; a rendered screenshot-based sign-off could not be completed in this environment.
+- The Pages build was produced at commit `5f5c7d896cbe7b7c822d8051fa623670739dd88e`. Subsequent branch commits added only audit text and two Playwright assertions; the latest test workflow at `607dfe88d4d54f0ea1a70a02c3886ea0a188b5c3` passed those additions. No application runtime source changed after the Pages build.
+- Manual keyboard, screen-reader, forced-colors, zoom/reflow and real-device touch review remain outstanding. The contrast calculation is limited to CSS token pairs and does not certify the rendered interface or WCAG conformance.
+- Merge order: accept/merge #249 first, then retarget/rebase #251 onto resulting main and rerun exact-head Tests and Pages. Do not merge the dependent UI PR ahead of its draft parent.
