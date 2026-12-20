@@ -1,0 +1,15 @@
+[submodule "agent-skills/upstream/ui-ux-pro-max"]
+	path = agent-skills/upstream/ui-ux-pro-max
+	url = https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git
+[submodule "agent-skills/upstream/impeccable"]
+	path = agent-skills/upstream/impeccable
+	url = https://github.com/pbakaus/impeccable.git
+[submodule "agent-skills/upstream/emil-kowalski"]
+	path = agent-skills/upstream/emil-kowalski
+	url = https://github.com/emilkowalski/skills.git
+[submodule "agent-skills/upstream/vercel-agent-skills"]
+	path = agent-skills/upstream/vercel-agent-skills
+	url = https://github.com/vercel-labs/agent-skills.git
+[submodule "agent-skills/upstream/addy-osmani"]
+	path = agent-skills/upstream/addy-osmani
+	url = https://github.com/addyosmani/agent-skills.git
