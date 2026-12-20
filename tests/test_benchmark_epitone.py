@@ -4,7 +4,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "benchmark_epitone.py"
-build_report = runpy.run_path(str(SCRIPT))["build_report"]
+_benchmark = runpy.run_path(str(SCRIPT))
+build_report = _benchmark["build_report"]
+capture_outputs = _benchmark["capture_outputs"]
 
 
 def _output(raw="kə˨˩"):
@@ -46,6 +48,21 @@ def test_report_flags_residual_myanmar_letters_or_marks_without_losing_raw_outpu
     assert record["status"] == "PARTIAL"
     assert record["unconverted_myanmar"] == ["U+103A"]
     assert report["partial_output_count"] == 1
+
+
+def test_capture_outputs_marks_unconsumed_asat_as_partial_and_preserves_punctuation():
+    class FakeEpitone:
+        def transliterate(self, text):
+            return "ke˨˩၊ kɔ˨˩်။"
+
+        def transliterate_tokenized(self, text):
+            return ["k", "e", "˨˩", "k", "ɔ", "˨˩"]
+
+    record = capture_outputs(["ကေ၊ ကော်။"], FakeEpitone())[0]
+    assert record["status"] == "PARTIAL"
+    assert record["raw_output"] == "ke˨˩၊ kɔ˨˩်။"
+    assert record["unconverted_myanmar"] == ["U+103A"]
+    assert record["tokens_scope"] == "SYLLABLE_PHONE_TOKENS_NO_TEXT_SPANS"
 
 
 def test_report_keeps_provider_errors_as_records():
