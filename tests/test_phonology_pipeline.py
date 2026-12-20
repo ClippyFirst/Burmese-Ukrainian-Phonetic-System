@@ -290,3 +290,12 @@ def test_lateralized_ya_ha_sequence_is_not_promoted_in_closed_syllables():
     assert phonology["ipa"] is None
     assert "coda" in phonology["unresolved_features"]
     assert phonology.get("rule_ids") != ["MEDIAL_HA_SIBILANT_FUSION"]
+
+
+def test_independent_vowels_are_recognized_but_ipa_is_withheld_without_a_source_mapping():
+    for source in ("ဣ", "ဤ", "ဥ", "ဦ", "ဧ", "ဩ", "ဪ"):
+        syllable = to_ipa(source)["syllables"][0]
+        assert syllable["independent_vowel"]["character"] == source
+        assert syllable["ipa"] is None
+        assert syllable["phonology"]["status"] == "NOT_ESTABLISHED"
+        assert "independent_vowel_realization" in syllable["phonology"]["unresolved_features"]
