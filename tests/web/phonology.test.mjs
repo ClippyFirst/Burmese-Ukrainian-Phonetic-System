@@ -225,3 +225,24 @@ test("closed LA-YA-HA sequence remains withheld because source examples vary by 
   assert.ok(result.unresolved_features.includes("coda"));
   assert.notDeepEqual(result.rule_ids, ["MEDIAL_HA_SIBILANT_FUSION"]);
 });
+
+
+test("independent vowels are recognized structurally but never given an invented onset IPA", () => {
+  const result = phonologizeSyllable({
+    raw: "ဣ",
+    onset: null,
+    independentVowel: "ဣ",
+    kinzi: false,
+    conjunct: [],
+    medials: [],
+    vowels: [],
+    asat: false,
+    coda: null,
+    prosodyMarks: [],
+    structureStatus: "established",
+    status: "ESTABLISHED",
+  });
+  assert.equal(result.status, "NOT_ESTABLISHED");
+  assert.equal(result.ipa, null);
+  assert.ok(result.unresolved_features.includes("independent_vowel_realization"));
+});
