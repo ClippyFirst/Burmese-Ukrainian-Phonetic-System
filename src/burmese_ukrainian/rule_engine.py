@@ -40,7 +40,7 @@ def _provisional_preview(syllables: list[dict[str, Any]]) -> dict[str, Any] | No
                 "unresolved_graphemes": [],
                 "unresolved_features": list(dict.fromkeys(
                     (phonology.get("unresolved_features") or [])
-                    + (["analysis_dependent_segmental_realization"] if is_provisional and not phonology.get("unresolved_features") else [])
+                    + (["analysis_dependent_segmental_realization"] if is_provisional and not phonology.get("rule_ids") else [])
                 )),
                 "warnings": (["PROFILE_NOT_INDEPENDENTLY_ADJUDICATED"] if "profile_adjudication" in (phonology.get("unresolved_features") or []) else [])
                     + (["TONE_NOT_INFERRED"] if any(feature in (phonology.get("unresolved_features") or []) for feature in ("tone", "phonation", "quantity")) else [])

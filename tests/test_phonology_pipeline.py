@@ -53,6 +53,10 @@ def test_registry_override_changes_real_ipa_output_without_editing_runtime_table
         vowel_rows.replace("aa,a,established", "aa,ɑ,established"),
         encoding="utf-8",
     )
+    (tmp_path / "ipa_independent_vowels.csv").write_text(
+        (ROOT / "data/burmese/ipa_independent_vowels.csv").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
 
     registry = load_phonology_registry(tmp_path)
     result = to_ipa("ကာ", registry=registry)
@@ -87,7 +91,7 @@ def test_installed_registry_data_is_used_without_a_source_checkout(tmp_path, mon
         / "burmese"
     )
     installed.mkdir(parents=True)
-    for name in ("ipa_onsets.csv", "ipa_vowels.csv"):
+    for name in ("ipa_onsets.csv", "ipa_vowels.csv", "ipa_independent_vowels.csv"):
         shutil.copyfile(ROOT / "data" / "burmese" / name, installed / name)
 
     monkeypatch.setattr(phonology, "_DEFAULT_DATA_DIR", tmp_path / "missing-source-tree")
