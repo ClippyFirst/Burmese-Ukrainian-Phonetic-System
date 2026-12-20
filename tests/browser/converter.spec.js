@@ -807,7 +807,7 @@ test("shared coda-onset spellings match the cross-runtime source fixture",async(
     const labels=await page.locator("#syllables .syllable strong").allTextContents();
     expect(labels,fixture.id).toEqual(fixture.expected_syllable_raw.map((raw,index)=>String(index+1).padStart(2,"0")+"  "+raw));
     await expect(page.locator("#hybrid-provider-results"),fixture.id).toContainText("Спільна графема коди й початку: "+fixture.shared_character);
-    await expect(page.locator("#syllables"),fixture.id).toContainText("та сама графема");
+    await expect(page.locator("#syllables"),fixture.id).toContainText("ту саму графему");
     await expect(page.locator("#ipa"),fixture.id).toContainText("???");
   }
 });
