@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "source_id": "R12A_BURMESE_ORTHOGRAPHY_2026",
   "source_locator": "§ Consonant repetition, lines 896–918; examples ယောက်ျား and ကျွန်ုပ်",
-  "interpretation": "A single consonant letter plus ASAT can be shared by the preceding syllable as coda and the following syllable as onset. This is an orthographic pattern, not an IPA or gemination rule.",
+  "interpretation": "A single consonant letter plus ASAT can be shared by the preceding syllable as coda and the following syllable as onset. This is an orthographic pattern, not an IPA or gemination rule. Unicode 18.0.0 independently documents the same two examples and calls the consonant double-acting.",
   "cases": [
     {
       "id": "R12A-CR-001",
@@ -37,5 +37,7 @@
       ],
       "next_coda": "ပ"
     }
-  ]
+  ],
+  "corroborating_source_id": "U18",
+  "corroborating_source_locator": "Unicode Standard 18.0.0 §16.3.1, subsection Contractions; both worked examples"
 }
