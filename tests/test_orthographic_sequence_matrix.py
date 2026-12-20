@@ -27,13 +27,14 @@ def test_unicode18_sequence_matrix_preserves_source_and_expected_structure():
         assert source == case["input"], case["case_id"]
         result = parse_burmese(source)
         assert result["normalized"] == "".join(result["graphemes"]), case["case_id"]
-        expected_count = 2 if case["case_id"] == "UNICODE_CONTRACTION_YEOKYAW" else 1
+        shared_examples = {"UNICODE_CONTRACTION_YEOKYAW": "က", "UNICODE_CONTRACTION_KYUNOP": "န"}
+        expected_count = 2 if case["case_id"] in shared_examples else 1
         assert len(result["syllables"]) == expected_count, case["case_id"]
         assert all(item["status"] == case["expected_parser_status"] for item in result["syllables"]), case["case_id"]
         assert "".join(item["raw"] for item in result["syllables"]) == result["normalized"], case["case_id"]
-        if case["case_id"] == "UNICODE_CONTRACTION_YEOKYAW":
+        if case["case_id"] in shared_examples:
             assert len(result["shared_coda_onset_boundaries"]) == 1
-            assert result["shared_coda_onset_boundaries"][0]["character"] == "က"
+            assert result["shared_coda_onset_boundaries"][0]["character"] == shared_examples[case["case_id"]]
         else:
             assert result["shared_coda_onset_boundaries"] == [], case["case_id"]
 
