@@ -16,7 +16,7 @@ def is_myanmar(ch:str)->bool:
     cp=ord(ch)
     return (0x1000<=cp<=0x109F or 0xA9E0<=cp<=0xA9FF
             or 0xAA60<=cp<=0xAA7F or 0x116D0<=cp<=0x116FF)
-BASE_CONSONANTS=set(chr(cp) for cp in range(0x1000,0x1022))|{"\\u103f"}
+BASE_CONSONANTS=set(chr(cp) for cp in range(0x1000,0x1022))|{chr(0x103F)}
 # Nine Modern Burmese coda letters: five nasals and four stops.
 CODA_CONSONANTS=set("ငဉညနမကစတပ")
 INDEPENDENT_VOWELS={"\u1023","\u1024","\u1025","\u1026","\u1027","\u1029","\u102a"}
