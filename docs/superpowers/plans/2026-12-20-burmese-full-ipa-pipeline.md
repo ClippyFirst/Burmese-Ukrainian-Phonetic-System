@@ -65,7 +65,8 @@
 - Existing injectable provider contract remains backward-compatible where possible.
 - Aliases sharing training data count as one family; provider disagreement or insufficient independent sources abstains.
 
-- [ ] Audit exact source, model/data lineage, license and runtime behavior for Epitone, Epitran, Google WFST, Goruut and myG2P/CRF.
+- [ ] Audit exact source, model/data lineage, license and runtime behavior for Epitran, Google WFST, Goruut and myG2P/CRF.
+- [x] Audit Epitone 0.1.0 source/metadata and run it on the seven independent vowels; keep it diagnostic only after 7/7 pass-through results.
 - [ ] Add tests that reject non-IPA output, missing provenance, unknown-script pass-through, provider-family double counting, ambiguous alignment and exceptions.
 - [ ] Integrate only providers that pass source/license gates; keep unsupported candidates diagnostic.
 - [ ] Verify exact provider provenance survives through Python API and browser-facing contract.
@@ -136,6 +137,6 @@
 - Modify: `docs/architecture/burmese-ipa-pipeline.md`, `docs/limitations.md`, `docs/MASTER-EXECUTION-PLAN-AND-CHAT-HANDOFF.md`, `README.md`, methodology page only after runtime behavior is verified
 
 - [ ] Update structural and phonetic coverage separately with evidence-backed counts.
-- [x] Run `python -m pytest -q`, `npm run build`, generated-data drift check, `npm test`, and `npm run test:browser:built` through the verified CI workflow.
+- [x] Run `python -m pytest -q`, `npm run build`, generated-data drift check, `npm test`, and `npm run test:browser:built` through the verified CI workflow (424 Python tests +68 subtests, 84 browser tests).
 - [ ] Inspect final diff, provider rights, generated data, browser asset paths, Actions and Pages deployment.
 - [ ] Report verified coverage, unresolved features, gold count, accuracy status and deferred research blockers without overstating completeness.

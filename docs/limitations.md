@@ -57,3 +57,6 @@ Python and browser now use the same canonical CSV-backed onset/vowel corresponde
 The parser now distinguishes the seven registry-listed independent vowel letters (U+1023, U+1024, U+1025, U+1026, U+1027, U+1029, U+102A) from consonant onsets. Their structure is recognized, but their IPA realization remains NOT_ESTABLISHED until source-backed phonetic mappings and profile conditions are added.
 
 Myanmar digits, punctuation and symbols U+1040–U+104F are preserved as non-phonetic text boundaries rather than interpreted as syllable onsets. This does not imply support for all Myanmar Extended-A/B/C letters or all legal grapheme combinations. Full phonetic coverage and independent gold evaluation remain outstanding.
+
+
+External G2P probes for all seven independent vowels (2026-12-20) show Epitran returning broad candidates (`ʔi`, `ʔu`, `ʔe`, `ʔɔ`) while Epitone 0.1.0 passes all seven through as Myanmar text. These are unscored outputs from structural-only probes, not pronunciation gold. The project therefore keeps independent-vowel IPA as NOT_ESTABLISHED; see `docs/audits/current/INDEPENDENT-VOWEL-G2P-PROBE-2026-12-20.md`.
