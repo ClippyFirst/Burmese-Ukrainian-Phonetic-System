@@ -9,6 +9,7 @@ It is **not** a complete grammar of Burmese orthography. Unicode explicitly desc
 - `TABLE_SEQUENCE`: a sequence explicitly represented by Table 16-4 or its examples;
 - `CANONICAL_EQUIVALENCE`: an ordering variation Unicode says can arise through canonical normalization and must be treated as equivalent;
 - `ORDER_CONTRARY`: a deliberately out-of-order structural probe, expected to remain unparsed/invalid rather than be silently accepted;
+- `UNICODE_WORKED_EXAMPLE`: an explicit Unicode example that is structurally valid in the standard but is not yet fully represented by the current parser;
 - `UNSPECIFIED`: a combination for which this source does not license a valid/invalid conclusion;
 - `OUTSIDE_MODERN_BURMESE_SCOPE`: Myanmar-script material belonging to other language-specific inventories.
 
@@ -54,10 +55,11 @@ The machine-readable cases are in `tests/fixtures/burmese-orthographic-sequence-
 | Asat after aa | ကာ် | Table sequence |
 | Medial ya + asat | ကျ် | Table sequence |
 | Dot-below/asat normalization | U+1000 U+1031 U+1037 U+103A / U+1000 U+1031 U+103A U+1037 | Canonical-equivalence probe |
+| Contraction example | ယောက်ျား | Unicode worked example; current parser remains partially unparsed |
 | Medial after vowel | ကေျ | Out-of-order probe; not promoted to a valid parse |
 | Virama after vowel | ကေ္က | Invalid structural placement in this parser |
 
-The positive controls are deliberately few and source-anchored. The negative controls test only clear ordering/placement violations; they do not establish that every unlisted combination is invalid.
+The positive controls are deliberately few and source-anchored. The negative controls test only clear ordering/placement violations; they do not establish that every unlisted combination is invalid. The contraction example is intentionally a gap detector: Unicode documents it as a valid spelling, while this parser snapshot currently returns `partially_unparsed`. This is a concrete coverage gap, not a claim that the Unicode example is malformed.
 
 ## Known limitations and next acceptance gates
 
