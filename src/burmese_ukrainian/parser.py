@@ -365,7 +365,7 @@ def parse_burmese(text: str) -> dict:
             "right_syllable_index": index,
             "character": syllable.onset.get("character"),
             "codepoint": syllable.onset.get("codepoint"),
-            "status": "SOURCE_ATTESTED_ORTHOGRAPHIC_PATTERN",
+            "status": "SOURCE_SCOPED_PATTERN_CANDIDATE",
             "source_id": "R12A_BURMESE_ORTHOGRAPHY_2026",
             "source_locator": "Consonant repetition, lines 896–918; examples ယောက်ျား and ကျွန်ုပ်",
             "canonical_ipa": None,
