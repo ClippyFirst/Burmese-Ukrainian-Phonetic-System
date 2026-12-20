@@ -22,15 +22,15 @@ def _output(raw="kə˨˩"):
 
 
 def test_report_preserves_raw_and_both_unicode_normalizations():
-    raw = "ka\u0303\u0323˧"
+    raw = "kạ̃˧"
     report = build_report(
         ["ကံ"], [_output(raw)], engine_version="0.1.0",
         fixture_sha256="a" * 64, harness_sha256="b" * 64,
     )
     record = report["records"][0]
     assert record["raw_output"] == raw
-    assert record["nfd"] == "ka\u0323\u0303˧"
-    assert record["nfc"] == "kạ\u0303˧"
+    assert record["nfd"] == "kạ̃˧"
+    assert record["nfc"] == "kạ̃˧"
 
 
 def test_report_flags_residual_myanmar_letters_or_marks_without_losing_raw_output():
