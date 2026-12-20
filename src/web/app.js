@@ -34,6 +34,7 @@ function setOutputMode(mode){
 
 const KINZI="င်္", VIRAMA="္", ASAT="်";
 const MEDIAL_CHARS=new Set(Object.keys(MEDIALS)), VOWEL_CHARS=new Set(Object.keys(SIGNS)), BASE=new Set(Object.keys(ONSETS));
+const CODA_CONSONANT_CHARS=new Set(["င","ဉ","ည","န","မ","က","စ","တ","ပ"]);
 const INDEPENDENT_VOWEL_CHARS=new Set(Object.keys(INDEPENDENT_VOWELS));
 const SYLLABLE_BASES=new Set([...BASE,...INDEPENDENT_VOWEL_CHARS]);
 const ROMANIZATION_SUPPORTED_CHARS=new Set(ROMANIZATION_SUPPORTED), ROMANIZATION_BASE_CHARS=new Set(ROMANIZATION_BASES);
@@ -108,6 +109,9 @@ function segment(text){
     while(i<s.length&&isMyanmarTextAt(s,i)){
       const ch=String.fromCodePoint(s.codePointAt(i));
       const isCodaBase=BASE.has(ch)&&s[i+ch.length]===ASAT;
+      const afterAsat=s[i+ch.length]===ASAT?s[i+ch.length+1]||"":"";
+      const isSharedCodaOnset=i>start&&CODA_CONSONANT_CHARS.has(ch)&&s[i+ch.length]===ASAT&&(MEDIAL_CHARS.has(afterAsat)||VOWEL_CHARS.has(afterAsat));
+      if(isSharedCodaOnset)break;
       const followsKinzi=s.slice(Math.max(start,i-3),i)===KINZI;
       const startsWithKinzi=s.slice(start,i).startsWith(KINZI);
       const isNewBase=SYLLABLE_BASES.has(ch)&&!isCodaBase&&(prev!==VIRAMA||(followsKinzi&&!startsWithKinzi));
@@ -137,12 +141,13 @@ function projectStructure(sy){
     raw:sy.raw,
     codepoints:Array.from(sy.raw,ch=>"U+"+ch.codePointAt(0).toString(16).toUpperCase().padStart(4,"0")),
     onset:sy.onset||null,
+    onset_shared_from_previous_coda:Boolean(sy.sharedCodaOnset),
     kinzi:Boolean(sy.kinzi||sy.kinziCoda),
     conjunct:[...sy.conjunct],
     medials:sy.medials.map(m=>MEDIALS[m]?.id||null),
     vowel_signs:sy.vowels.map(v=>vowelIds[SIGNS[v]?.unicode_name]||null),
     inherent_vowel_status:sy.onset?(sy.vowels.length?"overridden":"present_or_contextually_suppressed"):null,
-    coda,
+    coda:coda?{...coda,shared_with_next_onset:Boolean(sy.sharedCodaOnsetTarget)}:null,
     tone_mark:mark==="့"?"dot_below":mark==="း"?"visarga":null,
     analysis_status:sy.structureStatus||"established"
   };
@@ -150,7 +155,7 @@ function projectStructure(sy){
   return projection;
 }
 
-function parseCluster(raw,withholdBareInherent=false){
+function parseCluster(raw,withholdBareInherent=false,sharedCodaOnset=false){
   const sy={raw,onset:null,independentVowel:null,kinzi:false,conjunct:[],medials:[],vowels:[],asat:false,status:"ESTABLISHED",ipa:null,uk:null,notes:[],prosodyMarks:[]};
   let i=0;
   if(raw.startsWith(KINZI)){sy.kinzi=true;i=3;}
@@ -172,8 +177,13 @@ function parseCluster(raw,withholdBareInherent=false){
     if(!sy.ipa)sy.status="ANALYSIS_DEPENDENT";
     return sy;
   }
-  if(i>=raw.length||!BASE.has(raw[i])){sy.status="UNSUPPORTED";sy.structureStatus="unsupported_or_malformed";sy.structure=projectStructure(sy);sy.notes.push("Не вдалося визначити початкову приголосну.");return sy;}
-  sy.onset=raw[i++];
+  if(sharedCodaOnset){
+    if(raw.length<3||!CODA_CONSONANT_CHARS.has(raw[0])||raw[1]!==ASAT||(!MEDIAL_CHARS.has(raw[2])&&!VOWEL_CHARS.has(raw[2]))){sy.status="UNCERTAIN";sy.structureStatus="partially_unparsed";sy.structure=projectStructure(sy);return sy;}
+    sy.onset=raw[0];sy.sharedCodaOnset=true;sy.sharedCodaOnsetCodepoint="U+"+raw[0].codePointAt(0).toString(16).toUpperCase().padStart(4,"0");i=2;
+  }else{
+    if(i>=raw.length||!BASE.has(raw[i])){sy.status="UNSUPPORTED";sy.structureStatus="unsupported_or_malformed";sy.structure=projectStructure(sy);sy.notes.push("Не вдалося визначити початкову приголосну.");return sy;}
+    sy.onset=raw[i++];
+  }
   while(i<raw.length&&raw[i]===VIRAMA){
     if(i+1<raw.length&&BASE.has(raw[i+1])){sy.conjunct.push(raw[i+1]);i+=2;}
     else{sy.status="UNCERTAIN";sy.notes.push("Неповна послідовність virama.");break;}
@@ -285,7 +295,24 @@ function convert(text){
   const numeric=expandBurmeseNumericTokens(normalized);
   const analysisText=numeric.text;
   const segments=segment(analysisText);
-  const parsed=segments.map((s,index)=>s.nonMyanmar?s:parseCluster(s.raw,isStandaloneBareConsonant(segments,index)));
+  const parsed=[];
+  segments.forEach((segmentItem,index)=>{
+    if(segmentItem.nonMyanmar){parsed.push(segmentItem);return;}
+    const previous=parsed[index-1];
+    const sharedPrefix=segmentItem.raw.length>=3&&CODA_CONSONANT_CHARS.has(segmentItem.raw[0])&&segmentItem.raw[1]===ASAT&&(MEDIAL_CHARS.has(segmentItem.raw[2])||VOWEL_CHARS.has(segmentItem.raw[2]));
+    const shared=Boolean(sharedPrefix&&previous&&!previous.nonMyanmar&&previous.onset&&!previous.coda&&previous.structureStatus==="established");
+    const current=parseCluster(segmentItem.raw,isStandaloneBareConsonant(segments,index),shared);
+    if(shared&&current.structureStatus==="established"){
+      previous.coda={character:current.onset,marker:"asat",orthographic_function:"shared_coda_onset",shared_with_next_onset:true};
+      previous.sharedCodaOnsetTarget=true;
+      previous.notes.push("Ця графема також є початком наступного складу; ASAT спільно позначає межу двох складів.");
+      previous.structure=projectStructure(previous);
+      previous.phonology=phonologizeSyllable(previous);
+      previous.ipa=previous.phonology.ipa;
+      current.notes.push("Початок складу використовує ту саму графему, що й кода попереднього складу; символ не дублюється в початковому тексті.");
+    }
+    parsed.push(current);
+  });
   const numericExpansion=numeric.tokens.length?{
     status:!numeric.tokens.some(item=>item.status==="EXPANDED")?(numeric.tokens.every(item=>item.status==="CONTEXT_REQUIRED")?"CONTEXT_REQUIRED":"INVALID"):numeric.tokens.some(item=>item.status!=="EXPANDED")?"PARTIAL":"EXPANDED",
     source:normalized,expandedText:analysisText,tokens:numeric.tokens,
@@ -320,6 +347,7 @@ function render(){
   hybridProviderResults.replaceChildren();
   const providerIntro=document.createElement("p");providerIntro.className="status-line";providerIntro.textContent="Усі провайдери виконуються локально в браузері. Результати не надсилаються на сервер і не голосують між собою.";hybridProviderResults.append(providerIntro);
   const providerStatus=document.createElement("p");providerStatus.className="status-line";providerStatus.textContent="Наш рушій: "+hybrid.providers.project+" · Epitran: "+hybrid.providers.epitran+" · Google WFST: "+hybrid.providers.google;hybridProviderResults.append(providerStatus);
+  if(hybrid.sharedCodaOnsetBoundaries?.length){const shared=document.createElement("p");shared.className="status-line";shared.textContent="Спільна графема коди й початку: "+hybrid.sharedCodaOnsetBoundaries.map(item=>item.character+" (склади "+(item.left_syllable_index+1)+" → "+(item.right_syllable_index+1)+")").join("; ")+". Це джерельно засвідчена орфографічна структура, а не готова вимова чи автоматичне подвоєння IPA.";hybridProviderResults.append(shared);}
   hybrid.records.forEach((item)=>{if(item.passthrough)return;const row=document.createElement("div");row.className="syllable";const head=document.createElement("strong");const selectionLabel=item.selectedSource==="PROJECT_RULES_SEGMENTAL_PREVIEW"?"сегментний кандидат":"канонічний вибір";head.textContent=item.segment.raw+" · "+selectionLabel+": "+item.selectedSource;const detail=document.createElement("span");const ukrainianCandidates=item.candidateAdaptations.map(candidate=>candidate.provider+" → "+(candidate.ukrainian.text||"—")+" [PROVISIONAL]").join(" · ");detail.textContent="Наші правила: "+(item.deterministicIpa||"не встановлено")+" · Epitran: "+(item.epitranCandidate||"немає повного кандидата")+" · Google WFST: "+(item.googleCandidate||item.googleRunCandidate||item.google.status)+" · вирівнювання Google WFST: "+(item.google?.alignment||"NOT_AVAILABLE")+" · повнота: "+item.phoneticCompleteness+" · просодія: "+item.prosodyStatus+" · причина вибору: "+item.selectionReason+" · порівняння: "+item.agreement+(item.comparison?.prosody&&item.comparison.prosody!=="NOT_COMPARABLE"?" ("+item.comparison.prosody+")":"")+" · профіль: "+item.comparisonScope+(ukrainianCandidates?" · українські кандидати: "+ukrainianCandidates:"")+" · "+item.promotionPolicy;row.append(head,detail);hybridProviderResults.append(row);});
   const level=outputLevel?.value||"exploratory";
   const previewProviders=level==="exploratory"
