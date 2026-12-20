@@ -369,7 +369,12 @@ def parse_burmese(text: str) -> dict:
             "canonical_ipa": None,
         }
         for index, syllable in enumerate(syllables)
-        if index > 0 and syllable.onset.get("shared_from_previous_coda")
+        if (
+            index > 0
+            and syllable.onset.get("shared_from_previous_coda")
+            and syllables[index - 1].coda
+            and syllables[index - 1].coda.get("shared_with_next_onset")
+        )
     ]
     return {
         "input": text,
