@@ -13,6 +13,7 @@ test("phonetic mode keeps IPA and Ukrainian IPA-adapted output together", async 
   await page.locator("#source").fill("ကာ");
   await expect(page.locator("#ua-panel")).toBeVisible();
   await expect(page.locator("#ipa-panel")).toBeVisible();
+  await expect(page.locator("#romanization-panel")).toBeVisible();
   await expect(page.locator("#ua-romanization-panel")).toBeHidden();
   await expect(page.locator("#uk")).toContainText("???");
 });
@@ -37,6 +38,7 @@ test("switching back to phonetic mode does not overwrite the romanization result
   await page.locator("#mode-phonetic").click();
   await expect(page.locator("#ua-panel")).toBeVisible();
   await expect(page.locator("#ipa-panel")).toBeVisible();
+  await expect(page.locator("#romanization-panel")).toBeVisible();
   await expect(page.locator("#ua-romanization-panel")).toBeHidden();
   await expect(page.locator("#ua-romanization-result")).toHaveText(romanized || "");
 });
