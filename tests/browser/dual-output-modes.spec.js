@@ -17,13 +17,13 @@ test("phonetic mode keeps IPA and Ukrainian IPA-adapted output together", async 
   await expect(page.locator("#uk")).toContainText("???");
 });
 
-test("romanization mode presents its own Ukrainian result and hides IPA output", async ({ page }) => {
+test("romanization mode presents its own Ukrainian result while preserving raw IPA and MLCTS diagnostics", async ({ page }) => {
   await page.goto("/");
   await page.locator("#source").fill("ကာ");
   await page.locator("#mode-romanization").click();
   await expect(page.locator("#ua-romanization-panel")).toBeVisible();
   await expect(page.locator("#ua-panel")).toBeHidden();
-  await expect(page.locator("#ipa-panel")).toBeHidden();
+  await expect(page.locator("#ipa-panel")).toBeVisible();
   await expect(page.locator("#romanization-panel")).toBeVisible();
   await expect(page.locator("#ua-romanization-result")).not.toBeEmpty();
   await expect(page.locator("#ua-romanization-status")).toContainText(/PROPOSED|PARTIAL|UNSUPPORTED|PASSTHROUGH/);
