@@ -2,7 +2,7 @@ name: Deploy site to GitHub Pages
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "redesign/dual-path-ukrainian-transcription-2026-12-20"]
   pull_request:
   workflow_dispatch:
 
@@ -12,8 +12,8 @@ permissions:
   id-token: write
 
 concurrency:
-  # Pull-request validation must not occupy/cancel the production Pages queue.
-  # Keep each PR isolated; all main pushes share the production deployment group.
+  # Pull-request validation must not occupy/cancel the Pages deployment queue.
+  # Keep each PR isolated; main and the active redesign branch deploy independently by ref.
   group: pages-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: false
 
