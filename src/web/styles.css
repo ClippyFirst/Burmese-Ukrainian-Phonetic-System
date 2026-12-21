@@ -150,6 +150,8 @@ textarea::placeholder{color:var(--muted);opacity:1}
 .research-drawer[open] .drawer-action:after{content:"Згорнути −";font-size:.72rem}
 .research-drawer-content{display:grid;gap:12px;padding:0 17px 18px}
 .research-drawer-content>.result-card{margin:0}
+.mode-control{display:grid;gap:7px;margin-top:16px}
+.mode-control-label{color:var(--muted);font-size:.73rem;font-weight:750;letter-spacing:.055em;text-transform:uppercase}
 .method-switch{display:flex;flex-wrap:wrap;gap:5px;padding:5px;border:1px solid var(--line);background:#f3eee4}
 .method-button{min-height:40px;padding:8px 14px;border:1px solid transparent;background:transparent;color:var(--muted);font-size:.8rem;font-weight:750;cursor:pointer}
 .method-button.is-active{border-color:var(--line);background:var(--surface);color:var(--lacquer-dark);box-shadow:0 2px 5px rgba(42,34,25,.06)}
@@ -218,6 +220,9 @@ textarea::placeholder{color:var(--muted);opacity:1}
   textarea{min-height:145px;padding:17px 15px 46px;font-size:1.35rem}
   .input-hint{right:11px;left:12px;font-size:.64rem}
   .controls{align-items:stretch}
+  .mode-control{margin-top:14px}
+  .method-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .method-button{padding:8px 10px}
   .control-actions{width:100%}
   .control-actions>*{flex:1 1 130px}
   .input-tip{width:100%}
